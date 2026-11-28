@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T21:10:20Z",
+  "generated_at": "2026-11-28T19:57:16Z",
   "event_count": 9,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -1178,7 +1178,7 @@
         "社會工作管理 > 成效評估與證據 > 社會工作 > 貧窮、社會排除與社會正義",
         "社會工作管理 > 成效評估與證據 > 社會政策與社會立法 > 社會救助、所得保障與居住權"
       ],
-      "trend_state": "one-off",
+      "trend_state": "cooling",
       "trend_score": 3.2,
       "why": [
         "1 個官方來源",
