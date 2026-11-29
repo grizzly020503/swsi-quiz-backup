@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T19:57:16Z",
+  "generated_at": "2026-11-29T07:15:54Z",
   "event_count": 9,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -325,7 +325,7 @@
         "社會工作管理 > 方案與資源管理 > 社會工作 > 勞動權益、社會正義與弱勢支持",
         "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
-      "trend_state": "one-off",
+      "trend_state": "cooling",
       "trend_score": 6.0,
       "why": [
         "1 個官方來源",
