@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T07:15:54Z",
+  "generated_at": "2026-11-29T20:26:50Z",
   "event_count": 9,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -71,7 +71,7 @@
         "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度"
       ],
       "trend_state": "sustained",
-      "trend_score": 8.6,
+      "trend_score": 8.3,
       "why": [
         "2 個來源交叉確認",
         "2 個官方來源",
@@ -95,7 +95,7 @@
         "persistence": 1.4,
         "essay_value": 0.55,
         "mcq_density": 0.45,
-        "recency": 1.0
+        "recency": 0.6
       },
       "source_count": 2,
       "official_source_count": 2,
