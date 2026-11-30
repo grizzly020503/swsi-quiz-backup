@@ -1,14 +1,43 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-23T11:12:03Z",
+  "checked_at": "2026-11-30T12:14:54Z",
   "baseline": false,
   "source_label": "全國法規資料庫",
-  "watch_count": 52,
-  "matched_count": 52,
+  "watch_count": 81,
+  "matched_count": 81,
   "missing_count": 0,
-  "changed_count": 0,
-  "changes": [],
+  "changed_count": 1,
+  "changes": [
+    {
+      "name": "中華民國刑法",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+      "official_modified_date": "2026-11-20",
+      "previous_modified_date": "2026-07-22",
+      "changed": true
+    }
+  ],
   "recently_modified": [
+    {
+      "name": "中華民國刑法",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+      "official_modified_date": "2026-11-20",
+      "previous_modified_date": "2026-07-22",
+      "changed": true
+    },
+    {
+      "name": "偏遠地區學校教育發展條例",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070073",
+      "official_modified_date": "2026-09-23",
+      "previous_modified_date": null,
+      "changed": false
+    },
+    {
+      "name": "所得稅法",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003",
+      "official_modified_date": "2026-09-11",
+      "previous_modified_date": null,
+      "changed": false
+    },
     {
       "name": "民法",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001",
@@ -17,10 +46,10 @@
       "changed": false
     },
     {
-      "name": "中華民國刑法",
-      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
-      "official_modified_date": "2026-07-22",
-      "previous_modified_date": "2026-07-22",
+      "name": "刑事訴訟法",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0010001",
+      "official_modified_date": "2026-05-13",
+      "previous_modified_date": null,
       "changed": false
     },
     {
@@ -38,31 +67,10 @@
       "changed": false
     },
     {
-      "name": "老人福利法",
-      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050037",
-      "official_modified_date": "2025-08-01",
-      "previous_modified_date": "2025-08-01",
-      "changed": false
-    },
-    {
-      "name": "身心障礙者權益保障法",
-      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050046",
-      "official_modified_date": "2025-08-01",
-      "previous_modified_date": "2025-08-01",
-      "changed": false
-    },
-    {
-      "name": "全民健康保險醫療服務給付項目及支付標準",
-      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060032",
-      "official_modified_date": "2025-03-24",
-      "previous_modified_date": "2025-03-24",
-      "changed": false
-    },
-    {
-      "name": "學生輔導法",
-      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070058",
-      "official_modified_date": "2024-12-18",
-      "previous_modified_date": "2024-12-18",
+      "name": "就業安定基金收支保管及運用辦法",
+      "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090007",
+      "official_modified_date": "2026-01-02",
+      "previous_modified_date": null,
       "changed": false
     }
   ]
