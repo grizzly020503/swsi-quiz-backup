@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T12:21:41Z",
+  "generated_at": "2026-12-01T01:52:51Z",
   "source_item_count": 10,
   "event_count": 10,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
@@ -449,11 +449,11 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 120,
+        "matched_question_count": 122,
         "weighted_match_count": 12.0,
         "match_breakdown": {
           "strong": 20,
-          "medium": 8,
+          "medium": 10,
           "concept": 92
         },
         "matched_year_count": 12,
@@ -477,7 +477,7 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 12,
-          "社會政策與社會立法": 108
+          "社會政策與社會立法": 110
         },
         "subject_count": 2,
         "law_match_count": 26,
@@ -1285,12 +1285,12 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 176,
+        "matched_question_count": 177,
         "weighted_match_count": 5.5,
         "match_breakdown": {
           "strong": 3,
           "medium": 3,
-          "concept": 170
+          "concept": 171
         },
         "matched_year_count": 12,
         "matched_years": [
@@ -1313,7 +1313,7 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 10,
-          "社會政策與社會立法": 166
+          "社會政策與社會立法": 167
         },
         "subject_count": 2,
         "law_match_count": 0,
