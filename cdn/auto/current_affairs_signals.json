@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T02:09:04Z",
-  "item_count": 7,
+  "generated_at": "2026-12-04T20:44:12Z",
+  "item_count": 5,
   "questions_loaded": 4800,
   "question_source": "cdn/question-shards",
   "law_link_rules_schema": 1,
@@ -234,256 +234,22 @@
       }
     },
     {
-      "id": "topic:8a78c45fb12f0b68f8bab75f0c793f6a",
-      "title": "立法院三讀通過《性別平等工作法》與《就業保險法》修正案 友善職場修法工程『五大突破』--產假陪產假全延長、育兒照顧到8歲、升級育兒假60日、育兒津貼6+3、企業托育租稅優惠",
-      "summary": "立法院今(13)日三讀通過《性別平等工作法》及《就業保險法》修正草案，讓政府推動的【臺灣人口對策新戰略家庭支持篇】友善職場往前邁向一大步，兩部法修正案自行政院5月28日送請立法院審議至今，經歷近6個月審查，其中性別平等工作法修正案計有130案，就業保險法修正案計有100案，為社會關注重大修法案，經過立法院多次會議審查、協商會議及勞動部與立法委員無數次溝通與交換意見，終獲立法院各黨團支持，給予受僱者從懷孕、生產到育兒階段，全面升級保障。勞動部感謝立法院及各界支持，在經過與各民間團體、黨團及委員積極溝通與評估後，於今(13)日三讀通過兩部法修正案，性別平等工",
+      "id": "topic:843a4db7c5f71ca1193e4222436b6a48",
+      "title": "為推行育兒友善職場新制，勞動部預告《性別平等工作法》及《就業保險法》相關子法修正草案。",
+      "summary": "為因應《性別平等工作法》 (下稱性工法) 及《就業保險法》(下稱就保法)修正案，勞動部115年12月3日預告相關配套子法，期讓新制順利於116年上路，全面提升受僱者從懷孕、生產到育兒階段之友善職場保障。增修重點說明如下： 一、有關「 性別平等工作法施行細則 」部分 配合本次性工法修法，將流產產假及分娩產假提前銷假回復工作之申請程序與申請應記載事項；未休畢產檢假合併產假請休，應於產假期間屆滿後之工作日一次請畢；產假提前銷假不得再申請未請畢產檢假以及賸餘產假；陪產之請假不僅配偶分娩，包含流產前後也可申請，並應於配偶分娩或流產當日及其前後合計 60日期間內為之",
       "source_name": "綜合 2 個來源",
-      "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
-      "published_at": "2026-11-26T09:11:20Z",
-      "region": "taiwan",
-      "category": "性別與家庭政策",
-      "relevance_score": 8,
-      "exam_tags": [
-        "性別平等",
-        "育兒",
-        "修法",
-        "修正",
-        "政策",
-        "托育",
-        "制度"
-      ],
-      "subjects": [
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障",
-        "方案與資源管理"
-      ],
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
-      ],
-      "subject_topics": {
-        "社會政策與社會立法": [
-          "家庭政策、托育與性別制度"
-        ],
-        "人類行為與社會環境": [
-          "家庭系統、性別角色與生命歷程"
-        ],
-        "社會工作": [
-          "性別平等、照顧正義與家庭支持"
-        ],
-        "社會工作直接服務": [
-          "家庭工作與照顧支持"
-        ]
-      },
-      "knowledge_topics": [
-        "性別與家庭政策",
-        "性別平等",
-        "育兒",
-        "托育",
-        "修法",
-        "修正",
-        "制度"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 方案與資源管理",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭工作與照顧支持",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 家庭系統、性別角色與生命歷程",
-        "社會工作管理 > 方案與資源管理 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度"
-      ],
-      "policy_signal": "high",
-      "essay_value": "medium",
-      "mcq_fact_density": "medium",
-      "signal_confidence": "high",
-      "signal_score": 9,
-      "exam_point_summary": "立法院三讀通過《性別平等工作法》與《就業保險法》修正案 友善職場修法工程『五大突破』--產假陪產…。涉及「性別平等工作法、就業保險法」。制度或給付已有明確變動；申論可從性別權力、照顧負荷與家庭政策切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「性別平等工作法、就業保險法」的制度與實務影響分析；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "勞動部",
-        "行政院",
-        "性別平等工作法",
-        "就業保險法",
-        "性別平等",
-        "育兒",
-        "修法",
-        "修正"
-      ],
-      "related_laws": [
-        "性別平等工作法",
-        "就業保險法"
-      ],
-      "related_policy_instruments": [
-        {
-          "rule_id": "enterprise-childcare-subsidy-program-v1",
-          "name": "企業托育補助",
-          "kind": "subsidy_program",
-          "confidence": "high",
-          "reason": "事件直接描述勞動部企業托育補助或雇主托兒措施。",
-          "authoritative_reference": "https://childcare.mol.gov.tw/PageNew/default.aspx",
-          "inference": "deterministic_rule"
-        }
-      ],
-      "law_link_status": "law_linked",
-      "law_link_note": "已連到具體法律；規則僅表示制度關聯，不代表該法律因本事件而修正。",
-      "law_link_basis": [
-        {
-          "rule_id": "employer-childcare-gender-equality-work-act-v1",
-          "name": "性別平等工作法",
-          "kind": "law",
-          "confidence": "high",
-          "reason": "事件涉及雇主提供托兒設施／措施或主管機關補助，直接對應《性別平等工作法》第23條。",
-          "authoritative_reference": "https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=23&id=FL015149",
-          "inference": "deterministic_rule",
-          "article": "第23條"
-        }
-      ],
-      "law_link_rules_schema": 1,
-      "related_exam_questions": [
-        {
-          "id": "SP104-2-05",
-          "subject": "社會政策與社會立法",
-          "year": "104",
-          "round": "第二次",
-          "qno": "5",
-          "major": "婦女與性別法規",
-          "topic": "社會立法沿革 > 法案修正",
-          "match_reason": "事件詞：修正、性別平等；同法規「性別平等工作法」",
-          "match_score": 7.2
-        },
-        {
-          "id": "SP115-1-34",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "34",
-          "major": "婦女與性別法規",
-          "topic": "性別工作平等法 > 申訴報復罰則",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP-115-2-035",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第二次",
-          "qno": "35",
-          "major": "婦女與性別法規",
-          "topic": "性別平等工作法 > 產檢假權益",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP114-2-04",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第二次",
-          "qno": "4",
-          "major": "福利意識形態與理論",
-          "topic": "女性主義 > 自由主義女性主義",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP113-1-36",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "36",
-          "major": "婦女與性別法規",
-          "topic": "性別工作平等法 > 產假流產規定",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 122,
-        "weighted_match_count": 12.0,
-        "match_breakdown": {
-          "strong": 20,
-          "medium": 10,
-          "concept": 92
-        },
-        "matched_year_count": 12,
-        "matched_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "earliest_exam_year": 104,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會工作": 12,
-          "社會政策與社會立法": 110
-        },
-        "subject_count": 2,
-        "law_match_count": 26,
-        "law_match_year_count": 12,
-        "law_match_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "high_confidence_match_count": 20,
-        "matching_method": "event-evidence-v2.2"
-      }
-    },
-    {
-      "id": "b253527af54c65346c98f64684a2a692",
-      "title": "卓揆：儘速完成《性別平等工作法》及《就業保險法》子法及配套措施 確保116年元旦勞工與軍公教同步上路",
-      "summary": "行政院長卓榮泰今（19）日在行政院會聽取勞動部與行政院人事行政總處「《性別平等工作法》及《就業保險法》三讀後新制內容」報告後表示，《性別平等工作法》及《就業保險法》修正草案於11月13日三讀通過，本次修法讓「台灣人口對策新戰略-家庭支持篇」往前邁進一大步。首先，在《性別平等工作法》修正部分，卓院長指出，產假由8週增加為14週，這是歷經超過40年，首度對產假天數進行大幅度修正；陪產檢及陪產假也由原本的7日增加為14日；育兒留職停薪及育兒假的子女年齡由「滿3歲前」提高至「8歲以下，滿9歲前」，現行30日以日育嬰留停升級加倍為60日育兒假。卓院長進一步表示，《",
-      "source_name": "行政院本院新聞",
-      "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//719d0cf2-564f-4894-a0fd-31e12081cbe7",
-      "published_at": "2026-11-19T04:11:59Z",
+      "source_url": "https://www.mol.gov.tw/1607/1632/1633/102456/",
+      "published_at": "2026-12-04T14:24:13Z",
       "region": "taiwan",
       "category": "勞動與社會保障",
-      "relevance_score": 6,
+      "relevance_score": 7,
       "exam_tags": [
         "就業保險",
+        "育嬰留職停薪",
         "性別平等工作法",
         "修法",
         "修正",
+        "施行細則",
         "政策"
       ],
       "subjects": [
@@ -494,9 +260,7 @@
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
       "management_domains": [
         "規劃與政策執行",
-        "倫理與權利保障",
-        "人力與督導",
-        "方案與資源管理"
+        "倫理與權利保障"
       ],
       "exam_subject_axes": [
         "社會政策與社會立法",
@@ -519,39 +283,36 @@
       "knowledge_topics": [
         "勞動與社會保障",
         "就業保險",
+        "育嬰留職停薪",
         "性別平等工作法",
         "修法",
         "修正",
-        "政策"
+        "施行細則"
       ],
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
         "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 人力與督導",
-        "社會工作管理 > 方案與資源管理",
         "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策",
         "社會工作管理 > 規劃與政策執行 > 社會工作 > 勞動權益、社會正義與弱勢支持",
         "社會工作管理 > 倫理與權利保障 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策",
-        "社會工作管理 > 人力與督導 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 方案與資源管理 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
       "policy_signal": "high",
-      "essay_value": "medium",
-      "mcq_fact_density": "medium",
+      "essay_value": "low",
+      "mcq_fact_density": "high",
       "signal_confidence": "high",
       "signal_score": 9,
-      "exam_point_summary": "卓揆：儘速完成《性別平等工作法》及《就業保險法》子法及配套措施 確保116年元旦勞工與軍公教同步…。涉及「性別平等工作法、就業保險法」。制度或給付已有明確變動；申論可從社會保險、就業安全、勞動權益與弱勢就業支持切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
+      "exam_point_summary": "為推行育兒友善職場新制，勞動部預告《性別平等工作法》及《就業保險法》相關子法修正草案。。涉及「性別平等工作法、就業保險法」。制度或給付已有明確變動；含較具體數字、日期或法規事實，利於選擇題。此為命題訊號，非命題保證。",
       "essay_direction": "可從「社會保險、就業安全、勞動權益與弱勢就業支持」切入，並結合「性別平等工作法、就業保險法」的制度與實務影響分析；此為練習方向，不代表命題保證。",
       "mcq_focus": [
         "勞動部",
-        "行政院",
         "性別平等工作法",
         "就業保險法",
         "就業保險",
+        "育嬰留職停薪",
         "修法",
-        "修正"
+        "修正",
+        "施行細則"
       ],
       "related_laws": [
         "性別平等工作法",
@@ -620,12 +381,12 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 112,
+        "matched_question_count": 115,
         "weighted_match_count": 9.0,
         "match_breakdown": {
           "strong": 25,
           "medium": 0,
-          "concept": 87
+          "concept": 90
         },
         "matched_year_count": 12,
         "matched_years": [
@@ -648,7 +409,7 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 9,
-          "社會政策與社會立法": 103
+          "社會政策與社會立法": 106
         },
         "subject_count": 2,
         "law_match_count": 26,
@@ -672,21 +433,23 @@
       }
     },
     {
-      "id": "2dcd14cccd12dc2aaf8f0110129a551e",
-      "title": "教育部持續強化學生住宿支持措施，減輕住宿負擔並保障學生居住權益",
-      "summary": "針對今（18）日青年團體及國立臺灣大學、國立政治大學、國立臺灣師範大學學生會公布學生租屋調查結果，反映校內宿舍供給不足及宿舍抽籤等問題，教育部向來重視學生就學期間之住宿需求及居住權益，會持續透過新宿舍運動及校外租屋協助等多元措施，減輕學生住宿負擔，並將參考學生所提建議持續檢討精進。 教育部自108年起推動「新世代學生住宿環境提升計畫」（新宿舍運動），並自113年起精進推動第二期計畫，目前已核定約5.5萬床宿舍改善計畫。雖依現行法規，學生宿舍因具有收取住宿費之自償性質，原則上應由學校自行籌措興建經費，惟本部考量學生宿舍不僅是居住空間，更具有促進學習、同儕交",
-      "source_name": "教育部即時新聞",
-      "source_url": "https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=F0B3571EB94A86F5",
-      "published_at": "2026-11-18T11:02:00Z",
+      "id": "topic:a0269a2bb96d267d529732d42bd4a5fc",
+      "title": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照顧支持措施",
+      "summary": "行政院為落實賴清德總統「台灣人口對策新戰略—家庭支持篇」政策，營造友善生養及支持育兒的職場環境，遂提出《性別平等工作法》部分條文修正案，並於立法院115年11月13日三讀通過後，積極推動《公務人員請假規則》及《公務人員留職停薪辦法》相關修正作業，已於115年11月26日經考試院院會審議通過，調整娩假、陪產檢及陪產假、育兒假、育嬰（兒）留職停薪等規定，使公務人員亦能享有相應的育兒照顧支持，協助兼顧工作與家庭生活。行政院說明，公務人員是《性別平等工作法》的適用對象，本次修法重點包括公務人員娩假由42日延長至72日、陪產檢及陪產假由7日增加為14日、育嬰（兒）",
+      "source_name": "綜合 2 個來源",
+      "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
+      "published_at": "2026-11-26T09:11:20Z",
       "region": "taiwan",
-      "category": "社會救助與居住",
-      "relevance_score": 5,
+      "category": "性別與家庭政策",
+      "relevance_score": 6,
       "exam_tags": [
-        "租屋",
-        "居住權",
-        "補助",
-        "權益",
-        "法規"
+        "性別平等",
+        "育兒",
+        "修法",
+        "修正",
+        "政策",
+        "托育",
+        "制度"
       ],
       "subjects": [
         "社會政策與社會立法",
@@ -696,107 +459,191 @@
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
       "management_domains": [
         "規劃與政策執行",
-        "方案與資源管理",
         "倫理與權利保障",
-        "品質與風險管理",
-        "成效評估與證據"
+        "方案與資源管理"
       ],
       "exam_subject_axes": [
         "社會政策與社會立法",
+        "人類行為與社會環境",
         "社會工作",
-        "社會工作直接服務",
-        "社會工作研究方法"
+        "社會工作直接服務"
       ],
       "primary_exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作研究方法"
+        "社會政策與社會立法"
       ],
       "supporting_exam_subject_axes": [
+        "人類行為與社會環境",
         "社會工作",
         "社會工作直接服務"
       ],
       "subject_topics": {
         "社會政策與社會立法": [
-          "社會救助、所得保障與居住權"
+          "家庭政策、托育與性別制度"
+        ],
+        "人類行為與社會環境": [
+          "家庭系統、性別角色與生命歷程"
         ],
         "社會工作": [
-          "貧窮、社會排除與社會正義"
+          "性別平等、照顧正義與家庭支持"
         ],
         "社會工作直接服務": [
-          "需求評估與資源連結"
-        ],
-        "社會工作研究方法": [
-          "統計與資料解讀"
+          "家庭工作與照顧支持"
         ]
       },
       "knowledge_topics": [
-        "社會救助與居住",
-        "租屋",
-        "居住權",
-        "補助",
-        "權益",
-        "法規"
+        "性別與家庭政策",
+        "性別平等",
+        "育兒",
+        "修法",
+        "修正",
+        "政策"
       ],
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 方案與資源管理",
         "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 成效評估與證據",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 社會救助、所得保障與居住權",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 貧窮、社會排除與社會正義",
-        "社會工作管理 > 方案與資源管理 > 社會工作 > 貧窮、社會排除與社會正義",
-        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會救助、所得保障與居住權",
-        "社會工作管理 > 方案與資源管理 > 社會工作研究方法 > 統計與資料解讀",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 貧窮、社會排除與社會正義",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 需求評估與資源連結",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會救助、所得保障與居住權",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 需求評估與資源連結",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 貧窮、社會排除與社會正義",
-        "社會工作管理 > 品質與風險管理 > 社會工作研究方法 > 統計與資料解讀",
-        "社會工作管理 > 成效評估與證據 > 社會工作研究方法 > 統計與資料解讀",
-        "社會工作管理 > 成效評估與證據 > 社會工作 > 貧窮、社會排除與社會正義",
-        "社會工作管理 > 成效評估與證據 > 社會政策與社會立法 > 社會救助、所得保障與居住權"
+        "社會工作管理 > 方案與資源管理",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 規劃與政策執行 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭工作與照顧支持",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 家庭系統、性別角色與生命歷程",
+        "社會工作管理 > 方案與資源管理 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度"
       ],
       "policy_signal": "high",
-      "essay_value": "high",
+      "essay_value": "medium",
       "mcq_fact_density": "medium",
       "signal_confidence": "high",
-      "signal_score": 8,
-      "exam_point_summary": "教育部持續強化學生住宿支持措施，減輕住宿負擔並保障學生居住權益。制度或給付已有明確變動；申論可從最低生活保障、貧窮結構因素與居住權切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「最低生活保障、貧窮結構因素與居住權」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
+      "signal_score": 9,
+      "exam_point_summary": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照…。涉及「性別平等工作法、公務人員請假規則」。制度或給付已有明確變動；申論可從性別權力、照顧負荷與家庭政策切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
+      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「性別平等工作法、公務人員請假規則」的制度與實務影響分析；此為練習方向，不代表命題保證。",
       "mcq_focus": [
-        "教育部",
-        "租屋",
-        "居住權"
+        "行政院",
+        "考試院",
+        "性別平等工作法",
+        "公務人員請假規則",
+        "公務人員留職停薪辦法",
+        "性別平等",
+        "育兒",
+        "修法"
       ],
-      "related_laws": [],
+      "related_laws": [
+        "性別平等工作法",
+        "公務人員請假規則",
+        "公務人員留職停薪辦法"
+      ],
       "related_policy_instruments": [],
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
+      "law_link_status": "law_linked",
+      "law_link_note": "已連到具體法律；規則僅表示制度關聯，不代表該法律因本事件而修正。",
       "law_link_basis": [],
       "law_link_rules_schema": 1,
-      "related_exam_questions": [],
-      "historical_exam_stats": {
-        "matched_question_count": 0,
-        "weighted_match_count": 0.0,
-        "match_breakdown": {
-          "strong": 0,
-          "medium": 0,
-          "concept": 0
+      "related_exam_questions": [
+        {
+          "id": "SP104-2-05",
+          "subject": "社會政策與社會立法",
+          "year": "104",
+          "round": "第二次",
+          "qno": "5",
+          "major": "婦女與性別法規",
+          "topic": "社會立法沿革 > 法案修正",
+          "match_reason": "事件詞：修正、性別平等；同法規「性別平等工作法」",
+          "match_score": 7.2
         },
-        "matched_year_count": 0,
-        "matched_years": [],
-        "earliest_exam_year": null,
-        "latest_exam_year": null,
+        {
+          "id": "SP115-1-34",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "34",
+          "major": "婦女與性別法規",
+          "topic": "性別工作平等法 > 申訴報復罰則",
+          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
+          "match_score": 5.2
+        },
+        {
+          "id": "SP-115-2-035",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第二次",
+          "qno": "35",
+          "major": "婦女與性別法規",
+          "topic": "性別平等工作法 > 產檢假權益",
+          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
+          "match_score": 5.2
+        },
+        {
+          "id": "SP114-2-04",
+          "subject": "社會政策與社會立法",
+          "year": "114",
+          "round": "第二次",
+          "qno": "4",
+          "major": "福利意識形態與理論",
+          "topic": "女性主義 > 自由主義女性主義",
+          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
+          "match_score": 5.2
+        },
+        {
+          "id": "SP113-1-36",
+          "subject": "社會政策與社會立法",
+          "year": "113",
+          "round": "第一次",
+          "qno": "36",
+          "major": "婦女與性別法規",
+          "topic": "性別工作平等法 > 產假流產規定",
+          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
+          "match_score": 5.2
+        }
+      ],
+      "historical_exam_stats": {
+        "matched_question_count": 113,
+        "weighted_match_count": 9.5,
+        "match_breakdown": {
+          "strong": 20,
+          "medium": 1,
+          "concept": 92
+        },
+        "matched_year_count": 12,
+        "matched_years": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "earliest_exam_year": 104,
+        "latest_exam_year": 115,
         "corpus_latest_year": 115,
-        "years_since_last_exam": null,
-        "subject_counts": {},
-        "subject_count": 0,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 0,
+        "years_since_last_exam": 0,
+        "subject_counts": {
+          "社會工作": 12,
+          "社會政策與社會立法": 101
+        },
+        "subject_count": 2,
+        "law_match_count": 21,
+        "law_match_year_count": 12,
+        "law_match_years": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "high_confidence_match_count": 20,
         "matching_method": "event-evidence-v2.2"
       }
     },
@@ -1164,190 +1011,6 @@
         "subject_counts": {
           "人類行為與社會環境": 8,
           "社會工作直接服務": 4
-        },
-        "subject_count": 2,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 0,
-        "matching_method": "event-evidence-v2.2"
-      }
-    },
-    {
-      "id": "4e8909f9a7762c2c17335d15edbdeb23",
-      "title": "WHO calls for migrant-inclusive primary health care to strengthen health systems for all",
-      "summary": "Developed by the WHO Health and Migration Programme in collaboration with WHO’s Service Delivery and Primary Health Care Unit, the report examines how primary health care-oriented responses can improve access, continuity and quality of care for people on the move, while strengthe",
-      "source_name": "WHO Newsroom",
-      "source_url": "https://www.who.int/news/item/12-11-2026-who-calls-for-migrant-inclusive-primary-health-care-to-strengthen-health-systems-for-all",
-      "published_at": "2026-11-12T14:32:50Z",
-      "region": "international",
-      "category": "移工與新住民",
-      "relevance_score": 5,
-      "exam_tags": [
-        "移民與難民"
-      ],
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "倫理與權利保障",
-        "服務輸送與跨網絡",
-        "規劃與政策執行",
-        "方案與資源管理",
-        "品質與風險管理"
-      ],
-      "exam_subject_axes": [
-        "社會工作",
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
-      ],
-      "subject_topics": {
-        "社會工作": [
-          "文化能力、反歧視與權利倡導"
-        ],
-        "社會政策與社會立法": [
-          "移民、勞動與社會權益制度"
-        ],
-        "社會工作直接服務": [
-          "跨文化評估與資源連結"
-        ],
-        "人類行為與社會環境": [
-          "遷移、適應與家庭社會環境"
-        ]
-      },
-      "knowledge_topics": [
-        "移工與新住民",
-        "移民與難民"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 方案與資源管理",
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 文化能力、反歧視與權利倡導",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 跨文化評估與資源連結",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 遷移、適應與家庭社會環境",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 跨文化評估與資源連結",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 文化能力、反歧視與權利倡導",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導",
-        "社會工作管理 > 方案與資源管理 > 社會工作 > 文化能力、反歧視與權利倡導",
-        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 跨文化評估與資源連結",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 文化能力、反歧視與權利倡導"
-      ],
-      "policy_signal": "low",
-      "essay_value": "low",
-      "mcq_fact_density": "low",
-      "signal_confidence": "low",
-      "signal_score": 4,
-      "exam_point_summary": "WHO calls for migrant-inclusive primary health c…。尚未見明確制度變動，先作事件與專業議題觀察。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「文化能力、勞動與社會權益、反歧視」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "移民與難民"
-      ],
-      "related_laws": [],
-      "related_policy_instruments": [],
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "related_exam_questions": [
-        {
-          "id": "SW-115-2-017",
-          "subject": "社會工作",
-          "year": "115",
-          "round": "第二次",
-          "qno": "17",
-          "major": "社會工作理論",
-          "topic": "優勢觀點 > 優勢分類",
-          "match_reason": "共同概念：移民與難民",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP114-2-32",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第二次",
-          "qno": "32",
-          "major": "社會救助",
-          "topic": "社會救助法 > 責任通報人員",
-          "match_reason": "共同概念：移民與難民",
-          "match_score": 2.2
-        },
-        {
-          "id": "SW-114-2-34",
-          "subject": "社會工作",
-          "year": "114",
-          "round": "第二次",
-          "qno": "34",
-          "major": "多元文化能力",
-          "topic": "移民服務 > 倡導者角色",
-          "match_reason": "共同概念：移民與難民",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP113-1-29",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "29",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 責任通報時限",
-          "match_reason": "共同概念：移民與難民",
-          "match_score": 2.2
-        },
-        {
-          "id": "SW-113-2-32",
-          "subject": "社會工作",
-          "year": "113",
-          "round": "第二次",
-          "qno": "32",
-          "major": "多元文化能力",
-          "topic": "移民服務 > 移民適應方式",
-          "match_reason": "共同概念：移民與難民",
-          "match_score": 2.2
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 8,
-        "weighted_match_count": 1.0,
-        "match_breakdown": {
-          "strong": 0,
-          "medium": 0,
-          "concept": 8
-        },
-        "matched_year_count": 6,
-        "matched_years": [
-          108,
-          110,
-          111,
-          113,
-          114,
-          115
-        ],
-        "earliest_exam_year": 108,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會工作": 5,
-          "社會政策與社會立法": 3
         },
         "subject_count": 2,
         "law_match_count": 0,
