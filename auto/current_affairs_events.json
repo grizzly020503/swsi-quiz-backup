@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T07:51:55Z",
+  "generated_at": "2026-12-04T20:44:12Z",
   "source_item_count": 5,
   "event_count": 5,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
@@ -253,9 +253,9 @@
       "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。"
     },
     {
-      "canonical_event_id": "6f11c1a9a91f6ce28acee2d9",
-      "title": "立法院三讀通過《性別平等工作法》與《就業保險法》修正案 友善職場修法工程『五大突破』--產假陪產假全延長、育兒照顧到8歲、升級育兒假60日、育兒津貼6+3、企業托育租稅優惠",
-      "summary": "立法院今(13)日三讀通過《性別平等工作法》及《就業保險法》修正草案，讓政府推動的【臺灣人口對策新戰略家庭支持篇】友善職場往前邁向一大步，兩部法修正案自行政院5月28日送請立法院審議至今，經歷近6個月審查，其中性別平等工作法修正案計有130案，就業保險法修正案計有100案，為社會關注重大修法案，經過立法院多次會議審查、協商會議及勞動部與立法委員無數次溝通與交換意見，終獲立法院各黨團支持，給予受僱者從懷孕、生產到育兒階段，全面升級保障。勞動部感謝立法院及各界支持，在經過與各民間團體、黨團及委員積極溝通與評估後，於今(13)日三讀通過兩部法修正案，性別平等工",
+      "canonical_event_id": "1404f4dd2bd758f8b704b6e5",
+      "title": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照顧支持措施",
+      "summary": "行政院為落實賴清德總統「台灣人口對策新戰略—家庭支持篇」政策，營造友善生養及支持育兒的職場環境，遂提出《性別平等工作法》部分條文修正案，並於立法院115年11月13日三讀通過後，積極推動《公務人員請假規則》及《公務人員留職停薪辦法》相關修正作業，已於115年11月26日經考試院院會審議通過，調整娩假、陪產檢及陪產假、育兒假、育嬰（兒）留職停薪等規定，使公務人員亦能享有相應的育兒照顧支持，協助兼顧工作與家庭生活。行政院說明，公務人員是《性別平等工作法》的適用對象，本次修法重點包括公務人員娩假由42日延長至72日、陪產檢及陪產假由7日增加為14日、育嬰（兒）",
       "category": "性別與家庭政策",
       "subjects": [
         "社會工作",
@@ -300,10 +300,9 @@
         "性別與家庭政策",
         "性別平等",
         "育兒",
-        "托育",
         "修法",
         "修正",
-        "制度"
+        "政策"
       ],
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
@@ -328,7 +327,8 @@
         "育兒"
       ],
       "related_laws": [
-        "就業保險法",
+        "公務人員留職停薪辦法",
+        "公務人員請假規則",
         "性別平等工作法"
       ],
       "concept_keys": [
@@ -348,29 +348,20 @@
           "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
           "source_type": "official",
           "published_at": "2026-11-26T09:11:20Z",
-          "item_id": "topic:8a78c45fb12f0b68f8bab75f0c793f6a"
+          "item_id": "topic:a0269a2bb96d267d529732d42bd4a5fc"
         },
         {
           "source_name": "勞動部新聞稿",
           "source_url": "https://www.mol.gov.tw/1607/1632/1633/101248/",
           "source_type": "official",
           "published_at": "2026-11-18T17:02:12Z",
-          "item_id": "topic:8a78c45fb12f0b68f8bab75f0c793f6a"
-        },
-        {
-          "source_name": "勞動部新聞稿",
-          "source_url": "https://www.mol.gov.tw/1607/1632/1633/100107/",
-          "source_type": "official",
-          "published_at": "2026-11-13T16:25:32Z",
-          "item_id": "topic:8a78c45fb12f0b68f8bab75f0c793f6a"
+          "item_id": "topic:a0269a2bb96d267d529732d42bd4a5fc"
         }
       ],
-      "first_seen": "2026-11-13T16:25:32Z",
+      "first_seen": "2026-11-18T17:02:12Z",
       "last_seen": "2026-11-26T09:11:20Z",
-      "observation_count": 4,
+      "observation_count": 2,
       "observation_dates": [
-        "2026-11-13",
-        "2026-11-17",
         "2026-11-18",
         "2026-11-26"
       ],
@@ -379,17 +370,17 @@
       "mcq_fact_density": "medium",
       "signal_confidence": "high",
       "signal_score": 9,
-      "exam_point_summary": "立法院三讀通過《性別平等工作法》與《就業保險法》修正案 友善職場修法工程『五大突破』--產假陪產…。涉及「性別平等工作法、就業保險法」。制度或給付已有明確變動；申論可從性別權力、照顧負荷與家庭政策切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「性別平等工作法、就業保險法」的制度與實務影響分析；此為練習方向，不代表命題保證。",
+      "exam_point_summary": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照…。涉及「性別平等工作法、公務人員請假規則」。制度或給付已有明確變動；申論可從性別權力、照顧負荷與家庭政策切入；有一定制度名詞與事實點。此為命題訊號，非命題保證。",
+      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「性別平等工作法、公務人員請假規則」的制度與實務影響分析；此為練習方向，不代表命題保證。",
       "mcq_focus": [
-        "勞動部",
         "行政院",
+        "考試院",
         "性別平等工作法",
-        "就業保險法",
+        "公務人員請假規則",
+        "公務人員留職停薪辦法",
         "性別平等",
         "育兒",
-        "修法",
-        "修正"
+        "修法"
       ],
       "related_exam_questions": [
         {
@@ -449,11 +440,11 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 122,
-        "weighted_match_count": 12.0,
+        "matched_question_count": 113,
+        "weighted_match_count": 9.5,
         "match_breakdown": {
           "strong": 20,
-          "medium": 10,
+          "medium": 1,
           "concept": 92
         },
         "matched_year_count": 12,
@@ -477,10 +468,10 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 12,
-          "社會政策與社會立法": 110
+          "社會政策與社會立法": 101
         },
         "subject_count": 2,
-        "law_match_count": 26,
+        "law_match_count": 21,
         "law_match_year_count": 12,
         "law_match_years": [
           104,
@@ -500,29 +491,8 @@
         "matching_method": "event-evidence-v2.2",
         "aggregation_method": "max-quality-member-plus-year-union-v2.2"
       },
-      "related_policy_instruments": [
-        {
-          "rule_id": "enterprise-childcare-subsidy-program-v1",
-          "name": "企業托育補助",
-          "kind": "subsidy_program",
-          "confidence": "high",
-          "reason": "事件直接描述勞動部企業托育補助或雇主托兒措施。",
-          "authoritative_reference": "https://childcare.mol.gov.tw/PageNew/default.aspx",
-          "inference": "deterministic_rule"
-        }
-      ],
-      "law_link_basis": [
-        {
-          "rule_id": "employer-childcare-gender-equality-work-act-v1",
-          "name": "性別平等工作法",
-          "kind": "law",
-          "confidence": "high",
-          "reason": "事件涉及雇主提供托兒設施／措施或主管機關補助，直接對應《性別平等工作法》第23條。",
-          "authoritative_reference": "https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=23&id=FL015149",
-          "inference": "deterministic_rule",
-          "article": "第23條"
-        }
-      ],
+      "related_policy_instruments": [],
+      "law_link_basis": [],
       "law_link_rules_schema": 1,
       "law_link_status": "law_linked",
       "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。"
