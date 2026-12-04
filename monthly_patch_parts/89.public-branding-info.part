@@ -17,7 +17,7 @@
       .swsi-public-footer-links{display:flex;justify-content:center;align-items:center;gap:0 4px;flex-wrap:wrap;margin-top:8px}
       .swsi-public-footer-links button{border:0;background:transparent;color:var(--brand);font:500 15px/1.45 var(--swsi-font);cursor:pointer;min-height:44px;padding:10px 6px;text-decoration:none}
       .swsi-public-footer-links button+button:before{content:'·';display:inline-block;color:var(--line-2);margin-right:10px}
-      .swsi-public-footer-links button:hover,.swsi-public-footer-links button:focus-visible{color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px}
+      .swsi-public-footer-links button:focus-visible{color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px}@media(hover:hover) and (pointer:fine){.swsi-public-footer-links button:hover{color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px}}
       .swsi-public-footer-links button:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
       .swsi-public-footer-legal{font-size:14px;line-height:1.6;color:var(--ink-3)}
       @media(max-width:370px){.swsi-public-footer-links{column-gap:7px}.swsi-public-footer-links button+button:before{margin-right:8px}}

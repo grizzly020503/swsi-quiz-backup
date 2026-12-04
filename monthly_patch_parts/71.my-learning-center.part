@@ -25,7 +25,7 @@
       .swsi-myhub-sub{font:500 12px/1.72 'Noto Sans TC',sans-serif;color:#66716C;margin-top:6px;max-width:38em}
       .swsi-myhub-primary{width:100%;margin-top:17px;border:1px solid var(--pine-deep);border-radius:11px;background:var(--pine-deep);color:#fff;min-height:52px;padding:12px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;box-shadow:none}
       .swsi-myhub-primary b{display:block;font-size:14px;line-height:1.45}.swsi-myhub-primary small{display:block;font-size:10.8px;line-height:1.5;opacity:.92;margin-top:2px}.swsi-myhub-primary .arrow{font-size:20px;opacity:.88}
-      .swsi-myhub-primary:hover{filter:brightness(.97)}
+      @media(hover:hover) and (pointer:fine){.swsi-myhub-primary:hover{filter:brightness(.97)}}
       .swsi-myhub-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:17px;border-top:1px solid #E2E7E4;border-bottom:1px solid #E2E7E4}
       .swsi-myhub-stat{background:transparent;border:0;border-radius:0;padding:12px 8px;text-align:center}.swsi-myhub-stat+.swsi-myhub-stat{border-left:1px solid #E2E7E4}.swsi-myhub-stat b{display:block;font:850 18px/1.1 'Noto Sans TC',sans-serif;color:#242B28}.swsi-myhub-stat span{display:block;margin-top:4px;font:650 10px/1.35 'Noto Sans TC',sans-serif;color:#66716C}
       .swsi-myhub-list{display:grid;margin-top:14px;border:0;border-top:1px solid #E2E7E4;border-bottom:1px solid #E2E7E4;border-radius:0;overflow:visible;background:transparent}
