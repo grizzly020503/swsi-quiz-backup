@@ -25,8 +25,8 @@
       .swsi-focus-actions button{min-height:49px;border-radius:11px;font-family:'Noto Sans TC',sans-serif;font-size:var(--swsi-ui-control,14px);font-weight:800;cursor:pointer;box-shadow:none}
       .swsi-focus-actions .go{border:1px solid var(--pine-deep);background:var(--pine-deep);color:#fff}
       .swsi-focus-actions .choose{border:1px solid #D7E0DB;background:#fff;color:var(--pine-deep)}
-      .swsi-focus-actions .go:hover{filter:brightness(.97)}
-      .swsi-focus-actions .choose:hover{border-color:#BFCFC8;background:#FCFDFC}
+      @media(hover:hover) and (pointer:fine){.swsi-focus-actions .go:hover{filter:brightness(.97)}}
+      @media(hover:hover) and (pointer:fine){.swsi-focus-actions .choose:hover{border-color:#BFCFC8;background:#FCFDFC}}
 
       .swsi-focus-custom{background:transparent;border:0;border-bottom:1px solid #E1E7E3;border-radius:0;padding:4px 2px 18px;margin:0 0 14px}
       .swsi-focus-custom .field-label{font-size:var(--swsi-ui-small,11px);font-weight:800;color:var(--ink-soft);margin:0 0 6px}.swsi-focus-custom .hint{font-size:var(--swsi-ui-small,11px);line-height:1.65;color:var(--ink-soft);margin:3px 0 10px}
@@ -37,11 +37,11 @@
       .swsi-home-quick{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2px 0 2px;border-top:1px solid #E2E7E4;border-bottom:1px solid #E2E7E4}
       .swsi-home-quick button{min-height:58px;border:0;border-radius:0;background:transparent;color:var(--ink);font-family:'Noto Sans TC',sans-serif;font-size:var(--swsi-ui-control,13.5px);font-weight:800;cursor:pointer;padding:10px 12px}
       .swsi-home-quick button+button{border-left:1px solid #E2E7E4}
-      .swsi-home-quick button:hover{background:#F8FAF9}
+      @media(hover:hover) and (pointer:fine){.swsi-home-quick button:hover{background:#F8FAF9}}
       .swsi-home-quick button.due{border-color:#E2E7E4;background:transparent;color:#5F4B45}
       .swsi-home-quick .count{display:inline-block;margin-left:5px;font-size:11px;color:var(--wrong)}
       .swsi-home-resource{width:100%;min-height:48px;margin:6px 0 0;border:0;background:transparent;color:var(--ink-soft);font-family:'Noto Sans TC',sans-serif;font-size:var(--swsi-ui-small,11.5px);font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.swsi-home-resource span{color:var(--ink-3);font-size:16px}
-      .swsi-home-resource:hover{color:var(--pine-deep)}
+      @media(hover:hover) and (pointer:fine){.swsi-home-resource:hover{color:var(--pine-deep)}}
 
       @media(max-width:370px){
         .swsi-focus-actions{grid-template-columns:1fr}

@@ -143,7 +143,7 @@ html[data-fs="2"]{
   font-family:var(--swsi-font);
   font-weight:750;
 }
-#app .ecard.open:has(.wbox) .fmtbar .fbtn:hover{border-color:var(--line-2);background:var(--paper2);}
+@media(hover:hover) and (pointer:fine){#app .ecard.open:has(.wbox) .fmtbar .fbtn:hover{border-color:var(--line-2);background:var(--paper2);}}
 #app .ecard.open:has(.wbox) .wta{
   min-height:220px;
   padding:15px;
@@ -167,7 +167,7 @@ html[data-fs="2"]{
   font-family:var(--swsi-font);
   font-weight:750;
 }
-#app .ecard.open:has(.wbox) .gbtn:hover{background:var(--paper2);color:var(--pine-deep);border-color:var(--line-2);}
+@media(hover:hover) and (pointer:fine){#app .ecard.open:has(.wbox) .gbtn:hover{background:var(--paper2);color:var(--pine-deep);border-color:var(--line-2);}}
 #app .ecard.open:has(.wbox) .guide{margin-top:18px;gap:17px;}
 #app .ecard.open:has(.wbox) .glabel{
   padding:0;
@@ -205,10 +205,12 @@ html[data-fs="2"]{
   font-weight:600!important;
   white-space:nowrap;
 }
+@media(hover:hover) and (pointer:fine){
 #app .wbox .fbtn.clear:hover,
 #app .wbox .swsi-clear-btn:hover{
   background:var(--wrong-bg)!important;
   border-color:rgba(158,97,85,.25)!important;
+}
 }
 #app .wta{line-height:1.78;min-height:190px;}
 #app .fmtbar .fbtn{min-height:44px;min-width:48px;font-size:var(--fs-s);border:0;border-radius:10px;background:var(--fill);color:var(--ink);}
