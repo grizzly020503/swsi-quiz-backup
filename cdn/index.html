@@ -2632,6 +2632,17 @@ function computeStats(){ const h=loadHist();
 function wrongQuestionIds(){ return reviewSummary().activeIds; }
 
 /* ---------- 資料正規化 ---------- */
+/* 解析標點：中文句子裡的半形 , ; : ? ! 與內含中文的 ( ) 顯示為全形。
+   只在載入時轉換顯示用的解析、記憶法與延伸文字（題目、選項、法規欄位不動），資料庫與題庫檔不變；(A)、(1993)、(mixed method) 保持原樣。 */
+const SWSI_ZH_FW={',':'，',';':'；',':':'：','?':'？','!':'！'};
+function swsiZhPunct(s){
+  if(typeof s!=='string'||!s) return s;
+  const han='\u3400-\u9fff\uf900-\ufaff';
+  s=s.replace(/\(([^()\n]*)\)/g,(m,inner)=>new RegExp('['+han+']').test(inner)?'（'+inner+'）':m);
+  s=s.replace(new RegExp('(['+han+'\u2460-\u24ff」』）】])[ \\t]*([,;:?!])[ \\t]*','g'),(m,a,p)=>a+SWSI_ZH_FW[p]);
+  s=s.replace(new RegExp('([,;:?!])[ \\t]*(?=['+han+'\u2460-\u24ff「『（【])','g'),(m,p)=>SWSI_ZH_FW[p]);
+  return s;
+}
 function normalize(r){
   let exp=null;
   /* 若欄位內仍含【】標籤（舊版匯入把整坨塞進 exp_why），載入時即時重新解析 → 不必重新匯入 */
@@ -2643,12 +2654,13 @@ function normalize(r){
   } else if(r.exp_why||r.exp_others||r.exp_trap){
     exp={why:r.exp_why||'',others:r.exp_others||'',trap:r.exp_trap||''};
   } else if(r.exp_raw){ exp={raw:r.exp_raw}; }
+  if(exp) ['why','others','trap'].forEach(k=>{ if(exp[k]) exp[k]=swsiZhPunct(exp[k]); });
   return {id:r.id,subject:r.subject,year:r.year,round:r.round,qno:r.qno,major:r.major||'（未分類）',
     topic:r.topic||'',keywords:r.keywords||'',q:r.question,
     options:{A:r.opt_a,B:r.opt_b,C:r.opt_c,D:r.opt_d},answer:r.answer,
     accepted_answers:Array.isArray(r.accepted_answers)?r.accepted_answers.filter(x=>['A','B','C','D'].includes(String(x))):null,
     grading_mode:GRADING_MODES.has(String(r.grading_mode))?String(r.grading_mode):(r.answer==='一律給分'||isGiveAll(r.answer)?'unknown':'standard'),exp,
-    mnemonic:r.mnemonic||'',extension:r.extension||'',law:r.law||'',mistake:r.mistake||'',legal_status:r.legal_status||'unreviewed',legal_checked_at:r.legal_checked_at||'',legal_note:r.legal_note||'',legal_source_url:r.legal_source_url||''};
+    mnemonic:swsiZhPunct(r.mnemonic||''),extension:swsiZhPunct(r.extension||''),law:r.law||'',mistake:r.mistake||'',legal_status:r.legal_status||'unreviewed',legal_checked_at:r.legal_checked_at||'',legal_note:r.legal_note||'',legal_source_url:r.legal_source_url||''};
 }
 
 /* ---------- 載入 Supabase 題庫（分頁＋斷線重試）---------- */
