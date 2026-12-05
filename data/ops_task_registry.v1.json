@@ -47,7 +47,7 @@
       "accepted_events": [
         "schedule"
       ],
-      "expected_interval_hours": 24,
+      "expected_interval_hours": 12,
       "max_age_hours": 30,
       "criticality": "medium",
       "first_expected_at": "2026-11-01T01:23:00Z",

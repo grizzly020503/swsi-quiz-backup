@@ -335,6 +335,10 @@ def main() -> int:
     assert primary["criticality"] == "high"
     assert backup["workflow_file"] == "backup-uptime.yml"
     assert backup["criticality"] == "medium"
+    assert backup["expected_interval_hours"] == 12
+    assert backup["max_age_hours"] == 30
+    backup_workflow = (ROOT / ".github/workflows/backup-uptime.yml").read_text(encoding="utf-8")
+    assert "cron: '23 1,13 * * *'" in backup_workflow, "twice-daily backup probe cron drifted"
     assert backup["accepted_events"] == ["schedule"]
     assert backup["first_expected_at"] == "2026-11-01T01:23:00Z"
     assert backup["first_run_grace_hours"] == 8

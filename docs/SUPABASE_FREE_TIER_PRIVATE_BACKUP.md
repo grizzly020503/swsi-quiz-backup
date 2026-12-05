@@ -69,7 +69,9 @@ Install locally:
 - Git
 
 Create an age identity outside the repository and store the private identity somewhere protected.
-Only the public `age1...` recipient is used by the backup helper.
+Only the public `age1...` recipient is used by the backup helper. For verification and restore,
+set `SWSI_BACKUP_AGE_IDENTITY_FILE` to the **path** of the matching protected local identity
+file outside the Git worktree; never paste the private key itself.
 
 Do not store the private identity in this repository.
 
@@ -95,6 +97,7 @@ After creation:
 4. run the local integrity verifier:
 
 ```bash
+export SWSI_BACKUP_AGE_IDENTITY_FILE="$HOME/.config/swsi/backup.agekey"
 bash scripts/verify_supabase_private_backup_local.sh \
   "$HOME/swsi-private-backups/swsi-supabase-private-....tar.age"
 ```
@@ -158,6 +161,7 @@ Example for an owner-controlled disposable local PostgreSQL instance:
 # Provision a fresh local DB, then set a unique marker on that database:
 # ALTER DATABASE <disposable_db> SET swsi.disposable_target_id = 'isolated-<32-lowercase-hex>';
 # Reconnect; NEVER set such a marker on production.
+export SWSI_BACKUP_AGE_IDENTITY_FILE="$HOME/.config/swsi/backup.agekey"
 export SWSI_RESTORE_TARGET_DB_URL='postgresql://<local-user>:<local-password>@127.0.0.1:5432/<disposable_db>'
 export SWSI_RESTORE_TARGET_KIND='local'
 export SWSI_RESTORE_TARGET_ID='isolated-<same-32-lowercase-hex>'

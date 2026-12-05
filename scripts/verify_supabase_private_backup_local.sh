@@ -17,6 +17,15 @@ fi
 bundle="$1"
 [[ -f "$bundle" && -s "$bundle" ]] || fail "encrypted bundle not found: $bundle"
 
+: "${SWSI_BACKUP_AGE_IDENTITY_FILE:?Set SWSI_BACKUP_AGE_IDENTITY_FILE to a protected local age identity file outside the repository.}"
+[[ -f "$SWSI_BACKUP_AGE_IDENTITY_FILE" && -r "$SWSI_BACKUP_AGE_IDENTITY_FILE" ]] || fail "local age identity file is missing or unreadable"
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+python3 - "$repo_root" "$SWSI_BACKUP_AGE_IDENTITY_FILE" <<'PY' || fail "age identity must be outside the Git worktree"
+import os, sys
+repo, identity = map(os.path.realpath, sys.argv[1:])
+raise SystemExit(1 if os.path.commonpath([repo, identity]) == repo else 0)
+PY
+
 # A bundle without the matching .sha256 must NEVER be counted as verified.
 # Check ciphertext in bounded chunks before invoking the private age decryptor.
 python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/scripts/private_backup_sidecar_guard.py" "$bundle" || fail "encrypted bundle SHA-256 sidecar verification failed"
@@ -31,7 +40,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-age -d "$bundle" | python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/scripts/private_backup_safe_extract.py" "$work_dir"
+age -d -i "$SWSI_BACKUP_AGE_IDENTITY_FILE" "$bundle" | python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/scripts/private_backup_safe_extract.py" "$work_dir"
 
 for required in roles.sql schema.sql data.sql source-counts.json metadata.json; do
   [[ -s "$work_dir/$required" ]] || fail "decrypted component is missing or empty: $required"
