@@ -2,7 +2,7 @@ name: Official PDF Batch Pipeline
 on:
   workflow_dispatch:
   schedule:
-    # Pinned immutable review packet set was 428/428 prepared, 0 new after 2026-11-16.
+    # Pinned review packet set is resumable; a cache eviction may require rebuilding evidence.
     # Review-only weekly Sunday 03:17 UTC; operator can dispatch when source review
     # actually changes. New MOEX exam detection remains in its separate weekly sync.
     - cron: '17 3 * * 0'
@@ -41,7 +41,46 @@ jobs:
           assert review['accepted_events'] == ['schedule']
           assert review['expected_interval_hours'] == 168
           assert review['max_age_hours'] == 192
-          print('PINNED PDF REVIEW WEEKLY SCHEDULE CONTRACT OK; NO SOURCE DOWNLOAD')
+          # Execute the actual inline packet reader from the scheduled job against
+          # synthetic cold-cache, partial-cache, complete and corrupted cases.
+          import ast, hashlib, tempfile, textwrap
+          block = workflow.split('\n      - name: Crosscheck held P0 against current main (read only)\n', 1)[1]
+          source = textwrap.dedent(block.split("          python - <<'PY'\n", 1)[1].split('          PY\n', 1)[0])
+          module = ast.parse(source)
+          reader = next(n for n in module.body if isinstance(n, ast.FunctionDef) and n.name == 'read_prepared_packet')
+          scope = {'hashlib': hashlib, 'json': json}
+          exec(compile(ast.Module(body=[reader], type_ignores=[]), '<packet-reader>', 'exec'), scope)
+          read = scope['read_prepared_packet']
+          with tempfile.TemporaryDirectory() as tmp:
+              work = Path(tmp)
+              (work / 'packets').mkdir()
+              ident = 'fixture'
+              path = work / 'packets' / (hashlib.sha256(ident.encode()).hexdigest() + '.json')
+              checkpoint = {'packets': {}}
+              assert read(work, checkpoint, ident) is None
+              raw = json.dumps({'id': ident, 'human_approval': False, 'release_approval': False, 'current_official_record': {'q': 'test'}}).encode()
+              path.write_bytes(raw)
+              assert read(work, checkpoint, ident) is None
+              checkpoint['packets'][ident] = hashlib.sha256(raw).hexdigest()
+              assert read(work, checkpoint, ident) == {'q': 'test'}
+              for corrupt in ('hash', 'missing', 'approval'):
+                  path.write_bytes(raw)
+                  checkpoint['packets'][ident] = hashlib.sha256(raw).hexdigest()
+                  if corrupt == 'hash':
+                      path.write_bytes(b'changed')
+                  elif corrupt == 'missing':
+                      path.unlink()
+                  else:
+                      bad = raw.replace(b'false', b'true', 1)
+                      path.write_bytes(bad)
+                      checkpoint['packets'][ident] = hashlib.sha256(bad).hexdigest()
+                  try:
+                      read(work, checkpoint, ident)
+                  except (AssertionError, OSError, ValueError):
+                      pass
+                  else:
+                      raise AssertionError('accepted corrupted packet: ' + corrupt)
+          print('PINNED PDF REVIEW WEEKLY SCHEDULE AND PACKET RECOVERY CONTRACT OK; NO SOURCE DOWNLOAD')
           PY
 
   source-audit:
@@ -205,16 +244,32 @@ jobs:
               assert ident and ident not in essays, 'duplicate/missing official essay ID'
               essays[ident]=entry
           assert len(essays)==240, 'current main official essay coverage changed'
+          def read_prepared_packet(work, checkpoint, ident):
+              # A bounded cold-cache run may not have prepared this record yet.
+              # A checkpoint that DOES claim a packet must never silently pass
+              # missing or corrupt evidence.
+              if ident not in checkpoint['packets']:
+                  return None
+              file=work/'packets'/(hashlib.sha256(ident.encode()).hexdigest()+'.json')
+              raw=file.read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==checkpoint['packets'][ident]
+              packet=json.loads(raw)
+              assert packet['id']==ident
+              assert packet['human_approval'] is False and packet['release_approval'] is False
+              assert isinstance(packet['current_official_record'],dict)
+              return packet['current_official_record']
+
           result=[]
           for item in queue['rows']:
               if item['priority']!=0:continue
               ident=item['id']
+              assert item['kind'] in ('essay','mcq')
+              old=read_prepared_packet(work,checkpoint,ident)
+              if old is None:
+                  result.append((ident,item['kind'],'not_compared','',item['source_url']))
+                  continue
               if item['kind']=='essay':
                   live=essays[ident]
-                  file=work/'packets'/(hashlib.sha256(ident.encode()).hexdigest()+'.json')
-                  raw=file.read_bytes()
-                  assert hashlib.sha256(raw).hexdigest()==checkpoint['packets'][ident]
-                  old=json.loads(raw)['current_official_record']
                   diff=[k for k in ('q','points') if old.get(k)!=live.get(k)]
                   result.append((ident,'essay','changed' if diff else 'same',
                                  ';'.join(diff),item['source_url']))
@@ -228,10 +283,6 @@ jobs:
                   assert len(data['questions'])==200
                   cache[name]={x['id']:x for x in data['questions']}
               live=cache[name][ident]
-              file=work/'packets'/(hashlib.sha256(ident.encode()).hexdigest()+'.json')
-              raw=file.read_bytes()
-              assert hashlib.sha256(raw).hexdigest()==checkpoint['packets'][ident]
-              old=json.loads(raw)['current_official_record']
               keys=('question','opt_a','opt_b','opt_c','opt_d',
                     'answer','accepted_answers','grading_mode')
               diff=[k for k in keys if old.get(k)!=live.get(k)]
@@ -241,7 +292,17 @@ jobs:
           c=Counter(x[2] for x in result)
           assert sum(r[1]=='essay' for r in result)==4
           assert sum(r[1]=='mcq' for r in result)==23
-          assert c['not_compared']==0 and c['changed']+c['same']==27
+          assert c['changed']+c['same']+c['not_compared']==27
+          assert c['not_compared']==sum(
+              item['id'] not in checkpoint['packets']
+              for item in queue['rows'] if item['priority']==0)
+          assert report['prepared_packets']==len(set(checkpoint['packets']) &
+                                               {item['id'] for item in queue['rows']})
+          # A bounded successful run can be partial, but an incomplete audit
+          # making no progress must still fail and alert the maintainer.
+          assert report['not_yet_prepared']==428-report['prepared_packets']
+          assert report['failed_records_this_run']==0
+          stalled=report['not_yet_prepared']>0 and report['new_packets']==0
           with (root/'priority0-main-comparison.csv').open('w',encoding='utf-8-sig',newline='') as fp:
               w=csv.writer(fp)
               w.writerow(['id','kind','current_main_vs_pinned','changed_fields',
@@ -251,10 +312,17 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as fp:
               fp.write('\n## Current main versus old pinned P0 candidate\n\n')
               fp.write('main='+main+'; content change is not official proof.\n\n')
-              fp.write('Compared: 27 P0 records (23 MCQ + 4 essay). Changed: '+
-                       str(c['changed'])+'; unchanged: '+str(c['same'])+'.\n\n')
+              fp.write('Compared: '+str(c['changed']+c['same'])+'/27 P0 records (23 MCQ + 4 essay total). Changed: '+
+                       str(c['changed'])+'; unchanged: '+str(c['same'])+
+                       '; not yet compared: '+str(c['not_compared'])+'.\n\n')
+              fp.write('Evidence preparation: '+str(report['prepared_packets'])+'/428; new packets: '+
+                       str(report['new_packets'])+'.\n\n')
               fp.write('**NO-GO**: all 428 source reviews remain pending independent approval.\n')
-          print('P0 MAIN COMPARISON OK '+json.dumps(dict(c),sort_keys=True))
+              if stalled:
+                  fp.write('**FAILED: incomplete audit made no progress.**\n')
+          print(('P0 MAIN COMPARISON COMPLETE ' if c['not_compared']==0 else
+                 'P0 MAIN COMPARISON PARTIAL / NO-GO ')+json.dumps(dict(c),sort_keys=True))
+          assert not stalled, 'incomplete evidence preparation made no progress'
           PY
       - name: Preserve exact-head audit and candidate artifacts
         if: always()
