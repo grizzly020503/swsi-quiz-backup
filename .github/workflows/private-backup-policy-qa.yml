@@ -84,6 +84,28 @@ jobs:
           python scripts/restore_destination_guard_selftest.py
           git diff --check
 
+      - name: Test age recipient and explicit identity using synthetic bytes only
+        run: |
+          set -euo pipefail
+          umask 077
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends age
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          age-keygen -o "$tmp/fixture.agekey" 2>"$tmp/keygen.log"
+          recipient="$(age-keygen -y "$tmp/fixture.agekey")"
+          printf 'synthetic backup fixture only\n' > "$tmp/plain"
+          age -r "$recipient" -o "$tmp/encrypted" "$tmp/plain"
+          export SWSI_BACKUP_AGE_IDENTITY_FILE="$tmp/fixture.agekey"
+          bundle="$tmp/encrypted"
+          age -d -i "$SWSI_BACKUP_AGE_IDENTITY_FILE" "$bundle" > "$tmp/restored"
+          cmp "$tmp/plain" "$tmp/restored"
+          if age -d "$bundle" > /dev/null 2>&1; then
+            echo 'unexpected decryption without identity' >&2
+            exit 1
+          fi
+          echo 'SYNTHETIC AGE ROUNDTRIP OK; NO PRODUCTION DATA'
+
       - name: Prove private backup refuses CI execution
         run: |
           set -euo pipefail
