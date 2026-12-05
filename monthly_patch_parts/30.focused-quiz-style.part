@@ -86,9 +86,12 @@ html body #app .qcard .btn:not(.ghost):disabled{background:var(--off-bg);border-
 
 @keyframes swsi-rise{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @media (min-width:700px){
-  #app .swsi-result-bar{flex-direction:row;align-items:center;justify-content:space-between;width:min(760px,calc(100% - 32px));max-width:none;padding-left:28px;padding-right:28px;border-radius:var(--r-lg) var(--r-lg) 0 0;border:1px solid var(--line);border-bottom:0;}
+  #app .swsi-result-bar{flex-direction:row;align-items:center;justify-content:space-between;width:min(718px,calc(100% - 32px));max-width:none;padding-left:28px;padding-right:28px;border-radius:var(--r-lg) var(--r-lg) 0 0;border:1px solid var(--line);border-bottom:0;}
   #app .swsi-result-bar .btn{width:auto;min-width:180px;padding:0 28px;}
 }
+
+/* Desktop with the side rail: the reading column is shifted right of centre (see v3). */
+@media (min-width:1240px){#app .swsi-result-bar{left:calc(50% + 120px);}}
 
 /* Explanation: one reading column, one card style, one disclosure style. */
 #app .exp{margin-top:28px;padding:0;border-top:0;animation:none;}

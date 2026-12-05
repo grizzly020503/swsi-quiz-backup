@@ -4567,7 +4567,7 @@ select.subj{font-family:'Noto Sans TC',sans-serif;min-height:var(--ux-touch);fon
 </script>
 <!-- SWSI UIUX V1 END -->
 <script>window.SWSI_KNOWLEDGE_CANONICAL_BOOTSTRAP={"version":"2026-08-27.canonical-build.v1","laws":{"count":24,"sha256":"bb946b67af633ea371550dc1b074dbca530ccb50f47e561c7590ff0e5ea89dfc"},"theories":{"count":39,"sha256":"1a74d39a9611caf002383527390dd3d7e5cc0b6665b6b7f89494f2a0d58ead4d"}};</script>
-<script src="monthly_patch.js?v=ead05f09e6c57487"></script>
+<script src="monthly_patch.js?v=7acbb040023db14b"></script>
 <!-- Cloudflare-only source-hold due-review guard. Do not change the shared
      monthly_patch_parts/Netlify backup. The monthly patch overrides the
      earlier reviewSummary at runtime; reapply the fail-closed rule AFTER it. -->
@@ -5082,6 +5082,22 @@ body #tabbar button .ico{width:44px;height:30px;}
 body #tabbar button .ico svg,body .tabbar .swsi-i{width:24px;height:24px;}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   body header,body .tabbar{background:var(--paper);}
+}
+
+/* Tablet and desktop: header text lines up with the content column. */
+@media (min-width:768px){body header{padding-left:36px;padding-right:36px;}}
+/* Desktop (1240px+): the navigation rail sits left of the 790px reading column and
+   the two are centred as one group (200 + 40 + 790 = 1030px). */
+@media (min-width:1240px){
+  body .wrap{margin-left:calc(50% - 275px);margin-right:auto;}
+  body .tabbar{left:calc(50% - 515px)!important;top:24px;width:200px!important;max-width:200px!important;gap:4px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  body .tabbar button{min-height:48px;padding:10px 14px;border-radius:var(--r-md);transition:background-color 150ms var(--press);}
+  body #tabbar button .swsi-nav-label{font-size:16px;font-weight:600;}
+  body #tabbar button.on::before{display:none;}
+  body .tabbar button.on{background:var(--brand-soft);color:var(--brand-deep);}
+}
+@media (min-width:1240px) and (hover:hover) and (pointer:fine){
+  body .tabbar button:not(.on):hover{background:var(--fill);color:var(--ink);}
 }
 
 /* Shared icon sizing. */

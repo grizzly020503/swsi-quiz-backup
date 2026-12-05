@@ -1333,6 +1333,11 @@ main [style*="font-size:15px"]{
         --swsi-tabbar-clearance:calc(84px + env(safe-area-inset-bottom,0px));
       }
 
+      /* Skip link: first stop for keyboard users, hidden until focused. */
+      .swsi-skip{position:fixed;left:12px;top:12px;z-index:10000;padding:12px 18px;border-radius:12px;background:var(--brand,#A9532B);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transform:translateY(-300%);}
+      .swsi-skip:focus{transform:none;}
+      #app[tabindex="-1"]:focus{outline:none;}
+
       html{
         min-height:100%;
         scroll-padding-bottom:var(--swsi-tabbar-clearance);
@@ -1482,7 +1487,21 @@ main [style*="font-size:15px"]{
     document.body.classList.toggle('swsi-question-active',page==='quiz');
   }
 
+  function installSkipLink(){
+    if(!document.body||document.querySelector('.swsi-skip'))return;
+    var a=document.createElement('a');
+    a.className='swsi-skip';a.href='#app';a.textContent='跳到主要內容';
+    a.addEventListener('click',function(e){
+      var main=document.getElementById('app');if(!main)return;
+      e.preventDefault();
+      if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+      main.focus();
+    });
+    document.body.insertBefore(a,document.body.firstChild);
+  }
+
   syncLayout();
+  installSkipLink();
   var app=document.getElementById('app');
   if(app){
     try{
@@ -1612,6 +1631,8 @@ main [style*="font-size:15px"]{
       html body #app .swsi-v4-hero .kicker b{color:var(--brand);font-weight:700;}
       html body #app .swsi-v4-hero h1{margin:0 0 10px;font:700 calc(var(--fs-q) + 11px)/1.25 var(--swsi-font);letter-spacing:0;color:var(--ink);}
       html body #app .swsi-v4-hero p{margin:0 0 24px;max-width:30em;font-size:var(--fs-b);line-height:1.7;color:var(--ink-soft);}
+      html body #app .swsi-v4-hero p{text-wrap:pretty;}
+      html body #app .swsi-v4-hero p b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;}
       html body #app .swsi-v4-start{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:var(--r-md);background:var(--brand);color:var(--brand-ink);font:600 calc(var(--fs-h) + 1px)/1 var(--swsi-font);box-shadow:none;cursor:pointer;transition:opacity 90ms var(--press),background-color 150ms;}
       html body #app .swsi-v4-start .swsi-i{width:22px;height:22px;fill:currentColor;}
       html body #app .swsi-v4-start:active{opacity:.78;}
@@ -1675,6 +1696,19 @@ main [style*="font-size:15px"]{
     try{return reviewSummary();}catch(_e){return {dueCount:0,activeCount:0,nextDueAt:null};}
   }
 
+  /* One hard fact on the first screen, read from the published question manifest
+     (never typed by hand). Falls back to the plain promise when it is not loaded. */
+  function swsiHomeFact(){
+    var plain='系統從近年考題和高頻考點幫你挑題，做完馬上看解析。';
+    try{
+      var m=window.SWSI_QB&&window.SWSI_QB.manifest;var n=Number(m&&m.total_questions);
+      var ys=(m&&m.shards||[]).map(function(s){return Number(s&&s.year);}).filter(function(y){return y>0;});
+      if(!(n>0)||!ys.length)return plain;
+      var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys);
+      return (lo===hi?lo:lo+'–'+hi)+' 年歷屆試題 <b>'+n.toLocaleString('en-US')+'</b> 題，全部免費，做完馬上看解析。';
+    }catch(_e){return plain;}
+  }
+
   renderHome=function(){
     installStyle();
     var rv=safeReviewSummary();
@@ -1691,7 +1725,7 @@ main [style*="font-size:15px"]{
     try{if(window.SWSI_QB&&window.SWSI_QB.usingOffline)offlineNote='<div style="margin-bottom:9px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:var(--swsi-ui-small);color:var(--ink-soft)">目前使用這台裝置已儲存的離線題庫。</div>';}catch(_e){}
 
     app.innerHTML=offlineNote+
-      '<section class="swsi-focus-hero swsi-focus-primary swsi-v4-hero"><div class="kicker">'+(doneToday?'今天已練 <b>'+doneToday+'</b> 題':'今天還沒練題')+'</div><h1>'+(doneToday?'再練 10 題，穩穩累積。':'今天，從一題開始。')+'</h1><p>系統從近年考題和高頻考點幫你挑題，做完馬上看解析。</p><button class="swsi-v4-start" type="button" onclick="swsiStartNow()">'+swsiIcon('play')+'<span>開始刷題</span></button></section>'+
+      '<section class="swsi-focus-hero swsi-focus-primary swsi-v4-hero"><div class="kicker">'+(doneToday?'今天已練 <b>'+doneToday+'</b> 題':'今天還沒練題')+'</div><h1>'+(doneToday?'再練 10 題，穩穩累積。':'今天，從一題開始。')+'</h1><p>'+swsiHomeFact()+'</p><button class="swsi-v4-start" type="button" onclick="swsiStartNow()">'+swsiIcon('play')+'<span>開始刷題</span></button></section>'+
       '<h2 class="swsi-v4-section-heading">想從哪裡開始？</h2>'+
       '<div class="swsi-v4-study-paths">'+
         '<button type="button" class="swsi-v4-path" onclick="toggleHomeQuiz()" aria-expanded="'+(homeQuizOpen?'true':'false')+'"><span class="swsi-v4-path-icon">'+swsiIcon('papers')+'</span><span class="swsi-v4-path-copy"><span class="swsi-v4-path-title">歷屆試題</span><span class="swsi-v4-path-sub">依年份、科目練習</span></span>'+'<span class="swsi-v4-chev">'+swsiIcon('arrow')+'</span>'+'</button>'+
@@ -1797,9 +1831,12 @@ html body #app .qcard .btn:not(.ghost):disabled{background:var(--off-bg);border-
 
 @keyframes swsi-rise{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @media (min-width:700px){
-  #app .swsi-result-bar{flex-direction:row;align-items:center;justify-content:space-between;width:min(760px,calc(100% - 32px));max-width:none;padding-left:28px;padding-right:28px;border-radius:var(--r-lg) var(--r-lg) 0 0;border:1px solid var(--line);border-bottom:0;}
+  #app .swsi-result-bar{flex-direction:row;align-items:center;justify-content:space-between;width:min(718px,calc(100% - 32px));max-width:none;padding-left:28px;padding-right:28px;border-radius:var(--r-lg) var(--r-lg) 0 0;border:1px solid var(--line);border-bottom:0;}
   #app .swsi-result-bar .btn{width:auto;min-width:180px;padding:0 28px;}
 }
+
+/* Desktop with the side rail: the reading column is shifted right of centre (see v3). */
+@media (min-width:1240px){#app .swsi-result-bar{left:calc(50% + 120px);}}
 
 /* Explanation: one reading column, one card style, one disclosure style. */
 #app .exp{margin-top:28px;padding:0;border-top:0;animation:none;}
@@ -2954,7 +2991,7 @@ html[data-fs="2"]{
 
   window.swsiDismissLaunchGuide=function(){try{localStorage.setItem(GUIDE_KEY,'1');}catch(_e){}var el=document.querySelector('.swsi-launch-guide');if(el)el.remove();};
   function guideDismissed(){try{return localStorage.getItem(GUIDE_KEY)==='1';}catch(_e){return false;}}
-  function decorateHome(){if(guideDismissed())return;var hero=document.querySelector('#app .swsi-focus-hero');if(!hero||document.querySelector('#app .swsi-launch-guide'))return;var box=document.createElement('section');box.className='swsi-launch-guide';box.setAttribute('aria-label','第一次使用 SWSI');box.innerHTML='<div class="copy"><b>第一次來？不用先學整個平台。</b><span>下方「刷題」直接開始；「申論」練寫作；「我的」看錯題與進度。</span></div><button type="button" class="swsi-launch-guide-close" aria-label="不再顯示首次使用說明" onclick="swsiDismissLaunchGuide()">×</button>';hero.insertAdjacentElement('afterend',box);}
+  function decorateHome(){if(guideDismissed())return;var hero=document.querySelector('#app .swsi-focus-hero');if(!hero||document.querySelector('#app .swsi-launch-guide'))return;var box=document.createElement('section');box.className='swsi-launch-guide';box.setAttribute('aria-label','第一次使用 SWSI');box.innerHTML='<div class="copy"><b>第一次來？不用先學整個平台。</b><span>選單的「刷題」直接開始；「申論」練寫作；「我的」看錯題與進度。</span></div><button type="button" class="swsi-launch-guide-close" aria-label="不再顯示首次使用說明" onclick="swsiDismissLaunchGuide()">×</button>';hero.insertAdjacentElement('afterend',box);}
 
   function onExamKeydown(ev){if(ev.key==='Escape')window.swsiCloseExamDate();}
   window.swsiOpenExamDate=function(){

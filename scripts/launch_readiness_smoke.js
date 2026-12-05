@@ -260,6 +260,7 @@ const LOCAL_SHARD_DIR = path.resolve(process.cwd(), 'cdn/question-shards');
     const wrap = document.querySelector('.wrap');
     const r = nav.getBoundingClientRect();
     const w = wrap.getBoundingClientRect();
+    const h = document.querySelector('header').getBoundingClientRect();
     return {
       layout: getComputedStyle(nav).flexDirection,
       left: r.left,
@@ -269,6 +270,10 @@ const LOCAL_SHARD_DIR = path.resolve(process.cwd(), 'cdn/question-shards');
       computedBottom: getComputedStyle(nav).bottom,
       visibleButtons: Array.from(nav.querySelectorAll('button'))
         .filter(btn => getComputedStyle(btn).display !== 'none').length,
+      wrapLeft: w.left,
+      headerLeft: h.left,
+      headerRight: h.right,
+      headerBottom: h.bottom,
       wrapRight: w.right,
       viewportWidth: innerWidth,
       minButtonHeight: Math.min(...Array.from(nav.querySelectorAll('button'))
@@ -279,11 +284,13 @@ const LOCAL_SHARD_DIR = path.resolve(process.cwd(), 'cdn/question-shards');
   await visual('05-home-desktop');
   console.log('SWSI DESKTOP NAV GEOMETRY ' + JSON.stringify(desktopNav));
   assert.strictEqual(desktopNav.layout, 'column', 'wide-screen navigation still uses the mobile bottom bar');
-  assert(desktopNav.left >= desktopNav.wrapRight + 8,
+  // The rail may sit on either side of the reading column, but never over it.
+  assert(desktopNav.left >= desktopNav.wrapRight + 8 || desktopNav.right <= desktopNav.wrapLeft - 8,
     'desktop navigation overlaps the main reading surface: ' + JSON.stringify(desktopNav));
   assert(desktopNav.right <= desktopNav.viewportWidth - 12,
     'desktop navigation clips off the right edge');
-  assert(desktopNav.top >= 85, 'desktop navigation overlaps the header');
+  const besideHeader = desktopNav.right <= desktopNav.headerLeft || desktopNav.left >= desktopNav.headerRight;
+  assert(besideHeader || desktopNav.top >= desktopNav.headerBottom, 'desktop navigation overlaps the header');
   assert(desktopNav.height >= 48 * desktopNav.visibleButtons &&
     desktopNav.height <= 65 * desktopNav.visibleButtons + 32,
     'desktop nav still stretches to the bottom of the screen: ' + JSON.stringify(desktopNav));

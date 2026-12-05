@@ -52,6 +52,11 @@
         --swsi-tabbar-clearance:calc(84px + env(safe-area-inset-bottom,0px));
       }
 
+      /* Skip link: first stop for keyboard users, hidden until focused. */
+      .swsi-skip{position:fixed;left:12px;top:12px;z-index:10000;padding:12px 18px;border-radius:12px;background:var(--brand,#A9532B);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transform:translateY(-300%);}
+      .swsi-skip:focus{transform:none;}
+      #app[tabindex="-1"]:focus{outline:none;}
+
       html{
         min-height:100%;
         scroll-padding-bottom:var(--swsi-tabbar-clearance);
@@ -201,7 +206,21 @@
     document.body.classList.toggle('swsi-question-active',page==='quiz');
   }
 
+  function installSkipLink(){
+    if(!document.body||document.querySelector('.swsi-skip'))return;
+    var a=document.createElement('a');
+    a.className='swsi-skip';a.href='#app';a.textContent='跳到主要內容';
+    a.addEventListener('click',function(e){
+      var main=document.getElementById('app');if(!main)return;
+      e.preventDefault();
+      if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+      main.focus();
+    });
+    document.body.insertBefore(a,document.body.firstChild);
+  }
+
   syncLayout();
+  installSkipLink();
   var app=document.getElementById('app');
   if(app){
     try{
