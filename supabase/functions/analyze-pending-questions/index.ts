@@ -135,6 +135,8 @@ function validateFinal(q: any, rows: any) {
   if (!(MAJORS[q.subject] || []).includes(clean(row.major))) throw new Error(`major 不在既有分類: ${row.major}`);
   if (!MISTAKES.has(clean(row.mistake))) throw new Error(`mistake 不在既有分類: ${row.mistake}`);
   for (const k of FIELDS) if (k !== "law" && !clean(row[k])) throw new Error(`${k} 空白`);
+  // A statement left as 「(相關正確敘述)」 tells the student nothing (25 rows found 2026-12-05).
+  for (const k of FIELDS) if (/相關正確敘述/.test(clean(row[k]))) throw new Error(`${k} 有敘述沒有解釋（佔位文字）`);
   const source = sourceText(q), output = FIELDS.filter((k) => k !== "id").map((k) => clean(row[k])).join(" ");
   const extraAscii = setDiff(asciiTokens(output), asciiTokens(source)).filter((x) => !FORMAT_ARTIFACT_TOKENS.has(x));
   if (extraAscii.length) throw new Error(`新增題面沒有的英文詞: ${extraAscii.join(',')}`);
