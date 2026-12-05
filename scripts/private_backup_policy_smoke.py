@@ -29,7 +29,8 @@ for marker in required_backup_markers:
 
 required_verify_markers = [
     'refuses to decrypt backups in CI',
-    'age -d "$bundle"',
+    'age -d -i "$SWSI_BACKUP_AGE_IDENTITY_FILE" "$bundle"',
+    'age identity must be outside the Git worktree',
     'private_backup_safe_extract.py',
     'private_backup_sidecar_guard.py',
     'PRIVATE BACKUP BUNDLE STRUCTURE OK',
@@ -45,6 +46,7 @@ required_restore_markers = [
     'I_UNDERSTAND_THIS_WRITES_THE_ISOLATED_TARGET',
     'SWSI_RESTORE_TARGET_KIND',
     'restore_destination_guard.py',
+    'age -d -i "$SWSI_BACKUP_AGE_IDENTITY_FILE" "$bundle"',
     'private_backup_safe_extract.py',
     'private_restore_target_preflight.py',
     'source backup reports Storage objects > 0',
