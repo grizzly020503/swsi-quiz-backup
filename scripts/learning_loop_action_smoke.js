@@ -25,15 +25,25 @@ function actions(html, name) {
 
 function runFixture(topic, subject) {
   const calls = [];
-  const q = { id: 'TEST-Q-001', subject };
-  if (topic !== '未分類') q.topic = topic;
+  const now = Date.now();
+  // Six different questions in one weak area (2/6 latest correct), one strong
+  // area (5/5) that must not be listed, and one thin area (3 questions) that
+  // must not be ranked. Question W-0 is re-drilled: wrong first, right last.
+  const weakQs = [0, 1, 2, 3, 4, 5].map(i => ({ id: 'W-' + i, subject, major: topic }));
+  const strongQs = [0, 1, 2, 3, 4].map(i => ({ id: 'S-' + i, subject, major: '強項考點' }));
+  const thinQs = [0, 1, 2].map(i => ({ id: 'T-' + i, subject, major: '樣本不足考點' }));
+  const rec = (q, correct, dt) => ({ id: q.id, subject: q.subject, major: q.major, answered: true, correct, ts: now - dt });
   const history = [
-    { id: q.id, subject, answered: true, correct: false, ts: Date.now() },
-    { id: q.id, subject, answered: true, correct: false, ts: Date.now() }
+    rec(weakQs[0], false, 5000), rec(weakQs[0], false, 4000), rec(weakQs[0], true, 10),
+    rec(weakQs[1], true, 100), ...weakQs.slice(2).map(q => rec(q, false, 100)),
+    ...strongQs.map(q => rec(q, true, 100)),
+    ...thinQs.map(q => rec(q, false, 100))
   ];
+  const other = { id: 'OTHER', subject: 'another', major: topic };
+  const sameMajorOtherSubject = { id: 'OTHER-2', subject: subject + '（他科）', major: topic };
   const sandbox = {
     app: { innerHTML: '' },
-    ALL: [q],
+    ALL: [...weakQs, ...strongQs, ...thinQs],
     loadHist: () => history,
     reviewSummary: () => ({ dueCount: 0, activeCount: 0, masteredCount: 0 }),
     localStorage: { length: 0, getItem: () => null, key: () => null },
@@ -41,7 +51,7 @@ function runFixture(topic, subject) {
     renderProgress() {},
     renderReview() {},
     view: 'nothing',
-    startQuiz: (predicate, count) => calls.push({ type: 'practice', count, matched: predicate(q), rejectsOther: !predicate({ id: 'OTHER', subject: 'another', topic: 'another' }) }),
+    startQuiz: (predicate, count) => calls.push({ type: 'practice', count, matched: predicate(weakQs[0]), strong: predicate(strongQs[0]), rejectsOther: !predicate(other) && !predicate(sameMajorOtherSubject) }),
     swsiKnowledgeSearch: name => calls.push({ type: 'material', name }),
   };
   sandbox.window = sandbox;
@@ -50,8 +60,12 @@ function runFixture(topic, subject) {
   sandbox.renderProgress();
 
   const html = sandbox.app.innerHTML;
-  assert(html.includes('這個考點已累計錯 2 次'), 'repeated wrong topic should generate a next-step recommendation');
-  assert(html.includes('練 5 題確認'), 'bounded retest action missing');
+  assert(html.includes('最弱的考點：'), 'weak area should generate a next-step recommendation');
+  assert(html.includes('做過 6 題，答對 2 題（33%）'), 'weak area must use the latest answer per question');
+  assert(html.includes('>練 10 題</button>'), 'bounded retest action missing');
+  assert(!html.includes('強項考點'), 'an area at 100% must not be listed as weak');
+  assert(!html.includes('樣本不足考點'), 'an area with fewer than 5 questions must not be ranked');
+  assert(html.includes('另有 1 個考點做不到 5 題'), 'thin areas should be counted in a note');
 
   for (const [fn, callbackName] of [
     ['swsiKnowledgeSearch', 'material'],
@@ -67,10 +81,10 @@ function runFixture(topic, subject) {
       assert(calls.some(c => c.type === callbackName && c.name === topic), 'material lookup received a changed topic: ' + topic);
     }
     if (fn === 'swsiPracticeTopic') {
-      assert(calls.some(c => c.type === callbackName && c.count === 5 && c.matched && c.rejectsOther), 'topic retest failed for: ' + topic);
+      assert(calls.some(c => c.type === callbackName && c.count === 10 && c.matched && !c.strong && c.rejectsOther), 'topic retest failed for: ' + topic);
     }
     if (fn === 'swsiPracticeSubject') {
-      assert(calls.some(c => c.type === callbackName && c.count === 20 && c.matched && c.rejectsOther), 'subject practice failed for: ' + subject);
+      assert(calls.some(c => c.type === callbackName && c.count === 20 && c.matched && c.strong), 'subject practice failed for: ' + subject);
     }
   }
 
@@ -85,13 +99,12 @@ const fixtures = [
   ['社區"培力"與合作', '科目"雙引號"'],
   ["');window.__swsiLearningInjected=true;//", '引用資料'],
   ['<img src=x onerror=window.__swsiLearningInjected=true>', '測驗'],
-  ['換行\\n與\\t標籤', '研究'],
-  ['未分類', '社會工作']
+  ['換行\\n與\\t標籤', '研究']
 ];
 
 let checked = 0;
 for (const [topic, subject] of fixtures) checked += runFixture(topic, subject);
-console.log('LEARNING LOOP ACTION SMOKE OK: ' + fixtures.length + ' isolated topics / ' + checked + ' correctly bound topic-retake handlers');
+console.log('LEARNING LOOP ACTION SMOKE OK: ' + fixtures.length + ' isolated weak areas / ' + checked + ' correctly bound area-retake handlers');
 
 
 // Regression: the wrong-answer self-reflection chips also embed a dynamic ID

@@ -2673,8 +2673,13 @@ html[data-fs="2"]{
 
   function setFromIds(ids){var s=new Set(ids||[]);startQuiz(function(q){return s.has(q.id);},0);}
   window.swsiPracticeReviewSet=function(i){var sets=window._swsiReviewSets||[];if(sets[i])setFromIds(sets[i].ids);};
-  window.swsiPracticeSubject=function(subj,n){startQuiz(function(q){return q.subject===subj;},n||20);};
-  window.swsiPracticeTopic=function(topic,n){startQuiz(function(q){return (q.topic||q.major||'未分類')===topic;},n||15);};
+  // Practice draws from the whole bank, not only the shards already loaded for browsing.
+  function withAllQuestions(fn){if(typeof ensureAllQuestionsLoadedWithUI!=='function')return fn();Promise.resolve(ensureAllQuestionsLoadedWithUI()).then(fn,fn);}
+  window.swsiPracticeSubject=function(subj,n){withAllQuestions(function(){startQuiz(function(q){return q.subject===subj;},n||20);});};
+  // A weak area is a subject's major topic (about 12-19 per subject). Per-question
+  // topic labels are nearly unique, so grouping by them never shows a pattern.
+  window.swsiPracticeTopic=function(subj,major,n){withAllQuestions(function(){startQuiz(function(q){return q.subject===subj&&q.major===major;},n||10);});};
+  function topicKnown(m){return !!m&&m!=='未分類'&&m!=='（未分類）';}
   window.swsiStartRecommended20=function(){startQuiz(function(){return true;},20);};
   function questionMap(ids){return (ids||[]).map(function(id){try{return ALL.find(function(q){return q.id===id;});}catch(_e){return null;}}).filter(Boolean);}
   function groupPush(obj,key,q){key=key||'未分類';(obj[key]=obj[key]||[]).push(q);}
@@ -2683,7 +2688,7 @@ html[data-fs="2"]{
     var rv=reviewSummary(),ids=rv.activeIds||[],wrongQs=questionMap(ids),causes=loadCauses();
     if(!ids.length&&!rv.dueCount&&!rv.nextDueAt){app.innerHTML='<div class="empty"><div class="ico">✓</div><h3>'+(rv.masteredCount?'目前沒有待複習題':'還沒有錯題')+'</h3><p>'+(rv.masteredCount?('已經有 '+rv.masteredCount+' 題完成錯題學習與長期確認。<br>之後再答錯仍會重新排入複習。'):'開始刷題後，答錯題會自動進入間隔複習。<br>你也可以自己標記「為什麼會錯」。')+'</p><button class="btn" style="max-width:200px;margin:22px auto 0" onclick="go(\'home\')">開始刷題</button><button class="btn ghost" style="max-width:200px;margin:10px auto 0" onclick="go(\'progress\')">看看我的進度</button></div>';return;}
     var byCause={},unmarked=[],byTopic={};
-    wrongQs.forEach(function(q){var c=causes[q.id]&&causes[q.id].cause;if(c)groupPush(byCause,c,q);else unmarked.push(q);groupPush(byTopic,q.topic||q.major||'未分類',q);});
+    wrongQs.forEach(function(q){var c=causes[q.id]&&causes[q.id].cause;if(c)groupPush(byCause,c,q);else unmarked.push(q);if(topicKnown(q.major))groupPush(byTopic,(q.subject||'')+' · '+q.major,q);});
     var causeGroups=Object.entries(byCause).sort(function(a,b){return b[1].length-a[1].length;});
     var topicGroups=Object.entries(byTopic).sort(function(a,b){return b[1].length-a[1].length;}).slice(0,5);
     window._swsiReviewSets=[{label:'全部未熟練錯題',ids:ids.slice()}];
@@ -2702,10 +2707,12 @@ html[data-fs="2"]{
   };
 
   function progressData(){
-    var records=loadHist(),h=records.filter(function(x){return x&&x.answered!==false;}),unanswered=records.filter(function(x){return x&&x.answered===false;}).length,now=Date.now(),recent=h.filter(function(x){return Number(x.ts||0)>=now-7*DAY;}),bySubj={},wrongTopic={},byCause={},unique=new Set();
-    h.forEach(function(x){if(x&&x.id)unique.add(x.id);var s=x.subject||'未分類';if(!bySubj[s])bySubj[s]={t:0,c:0};bySubj[s].t++;if(x.correct)bySubj[s].c++;if(!x.correct){var q=null;try{q=ALL.find(function(z){return z.id===x.id;});}catch(_e){}var t=(q&&(q.topic||q.major))||x.major||'未分類';wrongTopic[t]=(wrongTopic[t]||0)+1;}});
+    var records=loadHist(),h=records.filter(function(x){return x&&x.answered!==false;}),unanswered=records.filter(function(x){return x&&x.answered===false;}).length,now=Date.now(),recent=h.filter(function(x){return Number(x.ts||0)>=now-7*DAY;}),bySubj={},latest={},byCause={},unique=new Set();
+    h.forEach(function(x){if(x&&x.id)unique.add(x.id);var s=x.subject||'未分類';if(!bySubj[s])bySubj[s]={t:0,c:0};bySubj[s].t++;if(x.correct)bySubj[s].c++;if(x&&x.id&&topicKnown(x.major)&&x.subject&&(!latest[x.id]||Number(x.ts||0)>=Number(latest[x.id].ts||0)))latest[x.id]=x;});
+    // Rate per area uses each question's latest answer: re-drilling one missed question should not sink a whole area.
+    var areas={};Object.keys(latest).forEach(function(id){var x=latest[id],k=x.subject+'\u0001'+x.major;var a=areas[k]||(areas[k]={subject:x.subject,major:x.major,t:0,c:0});a.t++;if(x.correct)a.c++;});
     var cm=loadCauses();Object.keys(cm).forEach(function(id){var c=cm[id]&&cm[id].cause;if(c)byCause[c]=(byCause[c]||0)+1;});
-    return {hist:h,unanswered:unanswered,recent:recent,bySubj:bySubj,wrongTopic:wrongTopic,byCause:byCause,unique:unique};
+    return {hist:h,unanswered:unanswered,recent:recent,bySubj:bySubj,areas:Object.keys(areas).map(function(k){var a=areas[k];a.r=pct(a.c,a.t);return a;}),byCause:byCause,unique:unique};
   }
   function pct(c,t){return t?Math.round(c/t*100):0;}
 
@@ -2718,10 +2725,12 @@ html[data-fs="2"]{
     var allCount=0;try{allCount=ALL.length||0;}catch(_e){}var coverage=allCount?Math.min(100,Math.round(p.unique.size/allCount*100)):0;
     var subjects=Object.entries(p.bySubj).map(function(x){return {name:x[0],t:x[1].t,c:x[1].c,r:pct(x[1].c,x[1].t)};}).sort(function(a,b){return a.r-b.r||b.t-a.t;});
     var weak=subjects.filter(function(x){return x.t>=5;})[0]||subjects[0];
-    var topTopics=Object.entries(p.wrongTopic).sort(function(a,b){return b[1]-a[1];}).slice(0,5),focusTopic=topTopics.find(function(x){return x[1]>=2;})||null,causeRows=Object.entries(p.byCause).sort(function(a,b){return b[1]-a[1];});
+    var MIN_AREA=5,ranked=p.areas.filter(function(a){return a.t>=MIN_AREA;}),thin=p.areas.length-ranked.length;
+    // Smoothed rate keeps 4/5 from outranking 40/50; only areas below 70% count as weak.
+    var topTopics=ranked.filter(function(a){return a.r<70;}).sort(function(a,b){return (a.c+1)/(a.t+2)-(b.c+1)/(b.t+2)||b.t-a.t;}).slice(0,5),focusTopic=topTopics[0]||null,causeRows=Object.entries(p.byCause).sort(function(a,b){return b[1]-a[1];});
     var action='';
     if(rv.dueCount)action='<div class="swsi-next-copy"><b>先把今天到期的錯題處理掉。</b><span>間隔複習比再刷一堆新題更值得。</span></div><button class="btn" onclick="startDueReview()">複習 '+rv.dueCount+' 題</button>';
-    else if(focusTopic)action='<div class="swsi-next-copy"><b>這個考點已累計錯 '+focusTopic[1]+' 次：'+H(focusTopic[0])+'</b><span>先看相關法規／理論／歷屆連結，再用 5 題確認。這是依你的錯題紀錄產生，不是黑箱 AI 推薦。</span></div><div class="swsi-next-actions"><button class="btn ghost" onclick="swsiKnowledgeSearch('+actionArg(focusTopic[0])+')">先看相關教材</button><button class="btn" onclick="swsiPracticeTopic('+actionArg(focusTopic[0])+',5)">練 5 題確認</button></div>';
+    else if(focusTopic)action='<div class="swsi-next-copy"><b>最弱的考點：'+H(focusTopic.major)+'（'+H(focusTopic.subject)+'）</b><span>這個考點你做過 '+focusTopic.t+' 題，答對 '+focusTopic.c+' 題（'+focusTopic.r+'%）。先看相關法規／理論，再練 10 題。這是依你的作答紀錄算的，不是黑箱 AI 推薦。</span></div><div class="swsi-next-actions"><button class="btn ghost" onclick="swsiKnowledgeSearch('+actionArg(focusTopic.major)+')">先看相關教材</button><button class="btn" onclick="swsiPracticeTopic('+actionArg(focusTopic.subject)+','+actionArg(focusTopic.major)+',10)">練 10 題</button></div>';
     else if(weak)action='<div class="swsi-next-copy"><b>目前最值得補：'+H(weak.name)+'</b><span>你在這科目前 '+weak.r+'%（'+weak.c+'/'+weak.t+'）。先用 20 題再確認一次。</span></div><button class="btn" onclick="swsiPracticeSubject('+actionArg(weak.name)+',20)">練 '+H(weak.name)+' 20 題</button>';
     else action='<div class="swsi-next-copy"><b>繼續累積一點資料。</b><span>再刷 20 題後，弱點判斷會更有參考價值。</span></div><button class="btn" onclick="swsiStartRecommended20()">繼續刷 20 題</button>';
     var subjHTML=subjects.map(function(s){var col=s.r>=70?'var(--correct)':s.r>=50?'var(--gold)':'var(--wrong)';return '<button class="swsi-progress-subject" onclick="swsiPracticeSubject('+actionArg(s.name)+',20)"><div class="top"><b>'+H(s.name)+'</b><span>'+s.r+'%　('+s.c+'/'+s.t+')</span></div><div class="accbar"><i style="width:'+s.r+'%;background:'+col+'"></i></div><small>點一下練這科 20 題</small></button>';}).join('');
@@ -2730,7 +2739,8 @@ html[data-fs="2"]{
     h+='<section class="swsi-progress-hero"><div><small>已作答正確率</small><strong>'+rate+'%</strong></div><div class="swsi-progress-mini"><span><b>'+total+'</b>作答次數</span><span><b>'+p.unique.size+'</b>不同題目</span><span><b>'+coverage+'%</b>題庫覆蓋</span></div></section>';
     h+='<div class="swsi-progress-strip"><div><b>'+(rr==null?'—':rr+'%')+'</b><span>最近 7 天'+(p.recent.length?' · '+p.recent.length+' 題':' · 尚無紀錄')+'</span></div><div><b>'+rv.activeCount+'</b><span>待複習（含未作答）</span></div><div><b>'+essays+'</b><span>申論草稿</span></div></div>';
     h+='<section class="swsi-next-card"><div class="swsi-learning-h">今天下一步</div>'+action+'</section><section class="swsi-learning-section"><div class="swsi-learning-h">各科狀況</div>'+subjHTML+'</section>';
-    if(topTopics.length)h+='<section class="swsi-learning-section"><div class="swsi-learning-h">最常答錯的考點</div>'+topTopics.map(function(x){return '<button class="swsi-learning-row" onclick="swsiPracticeTopic('+actionArg(x[0])+',5)"><span><b>'+H(x[0])+'</b><small>累計錯 '+x[1]+' 次 · 練 5 題確認</small></span><span>›</span></button>';}).join('')+'</section>';
+    var areaNote=thin?'<div class="swsi-learning-muted">另有 '+thin+' 個考點做不到 '+MIN_AREA+' 題，資料太少，先不排名。</div>':'';
+    h+='<section class="swsi-learning-section"><div class="swsi-learning-h">弱點考點（正確率最低）</div>'+(topTopics.length?topTopics.map(function(x){return '<button class="swsi-learning-row" onclick="swsiPracticeTopic('+actionArg(x.subject)+','+actionArg(x.major)+',10)"><span><b>'+H(x.major)+'　'+x.r+'%</b><small>'+H(x.subject)+' · 做過 '+x.t+' 題、答對 '+x.c+' 題 · 練 10 題</small></span><span>›</span></button>';}).join(''):'<div class="swsi-learning-muted">'+(ranked.length?'做滿 '+MIN_AREA+' 題的考點正確率都在 70% 以上。':'還沒有考點做滿 '+MIN_AREA+' 題。多刷幾輪後，這裡會列出正確率最低的考點。')+'</div>')+areaNote+'</section>';
     if(causeRows.length)h+='<section class="swsi-learning-section"><div class="swsi-learning-h">你自己標記的錯因</div>'+causeRows.map(function(x){return '<div class="swsi-cause-stat"><span>'+H(x[0])+'</span><b>'+x[1]+' 題</b></div>';}).join('')+'</section>';
     h+='<div class="swsi-progress-foot"><button class="btn ghost" onclick="go(\'review\')">回錯題複習</button><button class="btn ghost" onclick="exportDrafts()">備份申論草稿</button><button class="swsi-danger-link" onclick="if(confirm(\'清除所有刷題、間隔複習與自訂錯因紀錄？無法復原。\')){localStorage.removeItem(LS_KEY);localStorage.removeItem(REVIEW_KEY);localStorage.removeItem(\''+CAUSE_KEY+'\');render();}">清除學習紀錄</button></div>';app.innerHTML=h;
   };
