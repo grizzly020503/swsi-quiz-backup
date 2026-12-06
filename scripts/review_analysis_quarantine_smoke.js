@@ -166,7 +166,6 @@ const published=JSON.parse(fs.readFileSync(path.join(__dirname,'../cdn/question-
 assert.equal(published.question_count,200);
 assert.equal(published.questions.length,200);
 for(const [id,expectedStatus,expectedAnswer] of [
- ['SP-115-2-037','review','B'],
  ['SP-115-2-040','ready','C'],
 ]){
  const row=published.questions.find(r=>r.id===id);
@@ -194,6 +193,21 @@ for(const [id,expectedStatus,expectedAnswer] of [
  assert.ok(quiz.includes('官方答案') && mock.includes('官方答案'));
  assert.ok(!quiz.includes(row.exp_why),'original AI explanation leaked via quiz');
  assert.ok(!mock.includes(row.exp_why),'original AI explanation leaked via mock');
+ count++;
+}
+
+// SP-115-2-037 left review on 2026-12-03: the pipeline re-analysed it and the new
+// text matches the article-by-article legal review (國民年金法第40條: 配偶年滿 55 歲
+//且婚姻關係存續一年以上). A ready row outside the quarantine set must now display.
+{
+ const row=published.questions.find(r=>r.id==='SP-115-2-037');
+ assert.ok(row,'missing real CDN row SP-115-2-037');
+ assert.equal(row.analysis_status,'ready','SP-115-2-037 source status changed; re-review gate');
+ assert.equal(row.answer,'B','Official Core unexpectedly drifted');
+ assert.ok(/55/.test(row.exp_why)&&!/BAD_/.test(row.exp_why),'SP-115-2-037 explanation no longer matches the reviewed rule');
+ const q=stub.normalize(row);
+ assert.ok(!stub.window.SWSI_QB.shouldMaskAnalysis(row),'reviewed ready row is still masked');
+ assert.equal(q.exp.why,row.exp_why,'reviewed ready row lost its explanation');
  count++;
 }
 
