@@ -1,0 +1,724 @@
+{
+ "schema_version": 1,
+ "scope": "REVIEW_BACKLOG_EXPLANATIONS_20261206",
+ "migration": "supabase/migrations/20261206120000_review_explanations.sql",
+ "reason": "Rows reset to review by the 2026-10/11 official-source corrections were never re-queued (claim_pending_ai_questions only picks pending). Explanations written and checked by hand; Official Core untouched.",
+ "official_core_changed": false,
+ "row_count": 34,
+ "rows": [
+  {
+   "id": "DS-104-1-30",
+   "md5_core": "fdecca74e572941a8c5cc747fd68088f",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "紀錄與評鑑",
+    "topic": "紀錄類型 > 過程（對話式）紀錄",
+    "exp_why": "(B)對話式紀錄（過程紀錄）逐段寫下社工與案主說了什麼、社工當下怎麼想、為什麼這樣回應。督導看這份紀錄，才看得到新進社工每一步用了什麼技巧、介入是否得宜，所以最常用在教學與督導。",
+    "exp_others": "(A)SOAP 紀錄依主觀資料、客觀資料、評估、計畫四段整理，重點是問題與處置，看不到會談的來回過程。(C)摘要式紀錄只寫重點，省略互動細節。(D)個案分析紀錄是對案情的分析評估，不是會談過程本身。",
+    "exp_trap": "題目關鍵字是「看會談技巧」：要看過程就選對話式（過程）紀錄；要看問題與處置才是 SOAP 或摘要。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-106-1-34",
+   "md5_core": "cc2c70c4c1e9fdee7f566f4c08952e52",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "專業關係",
+    "topic": "專業自我 > 使用自我（use of self）",
+    "exp_why": "(B)使用自我是社工把「自己這個人」當作助人工具：示範真誠、在適當時機揭露自己的經驗或想法，讓案主看到一個真實的人，也藉此示範如何面對問題。",
+    "exp_others": "(A)深層同理是把案主沒說出口的情緒反映出來，屬於同理技術，焦點在案主。(C)處理移情是心理動力取向的技術，處理的是案主投射到工作者身上的關係議題。(D)同理與正向回饋是一般會談技巧，不等於使用自我。",
+    "exp_trap": "「使用自我」看的是社工有沒有把自己的真誠、經驗放進關係裡；只是在反映案主情緒，那叫同理。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-108-2-12",
+   "md5_core": "fcfe9418fedd5665c089d00376fafbb8",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "個案工作",
+    "topic": "家庭訪視 > 訪視前準備",
+    "exp_why": "本題問錯誤敘述。(A)錯誤：訪視前先列出想了解的問題清單，是讓訪視有方向、不遺漏重點的準備工作；清單只是提醒，不會限縮社工現場的觀察，社工仍可隨情境調整。",
+    "exp_others": "(B)在案主熟悉的自然情境中會面，案主較放鬆，有助建立關係。(C)實地訪視要注意人身安全，例如事先告知同事行程、留意出入動線。(D)直接看到居住環境與家人互動，資料比只靠會談轉述更可信。",
+    "exp_trap": "訪視前做準備（列問題、查資料、注意安全）都是加分；看到「準備會限縮觀察」這種說法要警覺。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-108-2-23",
+   "md5_core": "6294526c2718dddaa4b62023c1835722",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "團體工作",
+    "topic": "團體發展階段 > 開始階段任務",
+    "exp_why": "(B)①③⑤⑦。團體剛開始時，成員彼此陌生，工作重點是：建立團體規範（①）、處理成員參與的問題（③）、創造安全與信任（⑤）、讓成員感覺自己是團體一分子（⑦）。",
+    "exp_others": "②加強動機、降低抗拒，④處理成員間的衝突與緊張，⑥發展溝通、地位、角色與規範的彈性結構，⑧穩定成員參與與團體運作，多半歸在團體進入中期（轉換到工作）以後的任務。所以含②④⑥⑧的(A)(C)(D)都不對。",
+    "exp_trap": "開始階段的關鍵字：規範、參與、安全信任、歸屬感。衝突處理、結構彈性、穩定運作，是後面階段的事。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-108-2-38",
+   "md5_core": "84a2f4c0c34aeef5b7e0900239838d07",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "社區工作",
+    "topic": "社區發展 > 社工人力未進入社區組織的原因",
+    "exp_why": "(D)①②④。2005 年以前，社區組織很少聘社工：①「社區發展工作綱要」強調社區組織志工化，主要靠居民志工推動；②社區發展協會多半經費有限，沒有能力聘專職人員；④社區裡常有派系糾葛，社工的專業不容易發揮。",
+    "exp_others": "③說「政府支持補助社工專職人力，但社區幹部不接受」不符事實：當時政府並沒有普遍補助社區聘用社工，問題在沒有經費與制度支持，而不是幹部拒絕。所以含③的(A)(B)(C)都不對。",
+    "exp_trap": "社工沒進社區的原因，看三件事：政策強調志工、社區沒錢、派系干擾。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-109-2-26",
+   "md5_core": "d801895bb925d438d71d113511546d5a",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "團體工作",
+    "topic": "焦點團體 > 實施特色",
+    "exp_why": "(D)②④。焦點團體是由主持人依訪談大綱帶領的半結構式團體（②），通常一個問題討論充分後，才進入下一個問題（④），讓資料有焦點、好整理。",
+    "exp_others": "①焦點團體重視營造放鬆、允許不同意見的氣氛，目的不是讓成員針鋒相對。③成員人數一般約 6～12 人，25 人以上太多，很多人沒機會發言。⑤在題目之間跳來跳去，會讓討論失焦，不是焦點團體的做法。",
+    "exp_trap": "焦點團體三個數字與特色：半結構、6～12 人、一題一題深入談。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "DS-113-2-13",
+   "md5_core": "07d7a64c5d0e3defbdcd396f72330221",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "評估與處遇計畫",
+    "topic": "家系圖 > 關係線判讀",
+    "exp_why": "(B)圖中雙圓圈標示的 24 歲女性是案主，63 歲女性是案母。兩人之間畫的是鋸齒狀（閃電形）的線，在家系圖中代表關係緊張、有衝突，所以是緊張衝突。",
+    "exp_others": "(A)關係緊密通常用兩條或三條平行線表示。(C)疏離或脆弱的關係通常用虛線或斷開的線表示。(D)圖上沒有表示正向關係的符號，鋸齒線恰好相反，是負向的衝突關係。",
+    "exp_trap": "家系圖關係線：多條平行線＝緊密，虛線＝疏離，鋸齒線＝衝突。先找到雙框的案主，再看線條種類。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-104-2-23",
+   "md5_core": "cdd06bf1fa2dfd267c34df21110991ca",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "資料蒐集",
+    "topic": "問卷設計 > 雙重問題與互斥性",
+    "exp_why": "本題 B、D 都算對。(D)題目問「您及您的配偶」什麼時間檢查聯絡簿，一題同時問了兩個人，兩人的答案可能不同，填答者不知道要回答誰，這是雙重問題（double-barreled）。(B)同樣因為夫妻兩人時間可能不同，一位填答者可能同時符合好幾個選項，選項無法只選一個，也違反互斥性原則。",
+    "exp_others": "(A)周延性看的是選項有沒有涵蓋所有可能，題目已有「從不檢查」與一天中的三個時段，不是主要問題。(C)偏誤的問題指題目用字暗示某種答案，例如帶有引導語氣，本題沒有這種情形。",
+    "exp_trap": "題目裡出現「您及您的配偶」「A 和 B」這種一次問兩件事、兩個人，先想到雙重問題。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-07",
+   "md5_core": "110e306bd2e518099cc4e1bc1e089a3d",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "統計檢定",
+    "topic": "型Ⅰ與型Ⅱ錯誤 > 檢定力",
+    "exp_why": "本題問錯誤敘述。(B)錯誤：1－β 叫檢定力，意思是對立假設為真時，「正確」拒絕虛無假設的機率，不是錯誤判斷的機率。錯誤判斷（虛無假設為假卻沒拒絕）的機率是 β 本身。",
+    "exp_others": "(A)正確：α 固定時，增加樣本數可以降低 β、提高檢定力。(C)正確：β 是虛無假設為假，卻沒有拒絕它的機率（型Ⅱ錯誤）。(D)正確：α 是虛無假設為真，卻拒絕它的機率（型Ⅰ錯誤）。",
+    "exp_trap": "α、β 都是「犯錯」的機率；1－β 是「做對」的機率（檢定力）。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-12",
+   "md5_core": "68a3c07039dae7c6dc68c121a282789e",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究倫理",
+    "topic": "學術寫作 > APA 參考文獻作者格式",
+    "exp_why": "(C)APA 格式在參考文獻列表中，作者寫成「姓, 名字縮寫.」，依原文順序排列，例如 Das, C., Kondrat, M. E., Lam, C. M., & Shulman, L. S.。四個選項中只有(C)是「姓在前、名縮寫在後」，選項用 and 連接最後一位作者，格式的核心仍是姓前名後。",
+    "exp_others": "(A)把名字縮寫放在姓前面，是一般書寫順序，不是 APA 參考文獻格式。(B)寫全名，也沒有姓前名後。(D)把名字（Chatili、Mary 等）誤當成姓。",
+    "exp_trap": "APA 參考文獻：姓在前，名字只寫縮寫。注意外國人名的最後一個字通常才是姓。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-13",
+   "md5_core": "b677fc78fadbc2bdc3af9d05e5405a99",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究邏輯",
+    "topic": "研究假設 > 假設的陳述類型",
+    "exp_why": "(B)「女性社工人員的倫理兩難決斷力較男性來得高」是用肯定句直接說出研究者預期的關係，而且有方向（女性較高），屬於宣示型（陳述型）研究假設。",
+    "exp_others": "(A)問題型假設用問句寫，例如「女性的決斷力是否較男性高？」。(C)概念型不是研究假設常見的陳述分類。(D)虛無型假設寫成「兩者沒有差異」，例如「男女社工的決斷力沒有差異」。",
+    "exp_trap": "肯定句說「有差異、誰比較高」＝宣示型；說「沒有差異」＝虛無型；用問句＝問題型。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-14",
+   "md5_core": "9b76e136e3c577e87c4343432ae40fe0",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "變項",
+    "topic": "自變項與依變項 > 從假設判斷",
+    "exp_why": "(D)假設是「性別不同，倫理兩難決斷力就不同」。被拿來分組、可能造成影響的是性別，所以性別是自變項；被影響、要測量比較的是倫理兩難決斷力，所以是依變項。",
+    "exp_others": "(A)(C)把「女性」「男性」當成變項，但它們只是性別這個變項的類別（屬性），不是變項本身。(B)把自變項與依變項顛倒了。",
+    "exp_trap": "變項是會變的東西（性別），類別只是它的值（男、女）。選項寫成「女性」就是在拿值當變項。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-15",
+   "md5_core": "81089da7685a8b05a5a3642016df52aa",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "統計檢定",
+    "topic": "統計方法選擇 > 獨立樣本 t 檢定",
+    "exp_why": "(D)自變項是性別，只分男、女兩組，屬於類別變項；依變項是 10 題五等量表的總分，可視為連續變項。比較兩個獨立群體的平均數有沒有差異，就用獨立樣本 t 檢定。",
+    "exp_others": "(A)多因子變異數分析用在兩個以上的自變項。(B)簡單迴歸的自變項通常是連續變項；要用類別變項做迴歸，必須先轉成虛擬變項，題目要求不改變測量層次。(C)卡方檢定用於兩個都是類別變項的情形。",
+    "exp_trap": "類別自變項分兩組＋連續依變項＝t 檢定；分三組以上＝變異數分析（F 檢定）。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-16",
+   "md5_core": "d1f9043ce2eb0aac252990264eae73c2",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "信效度",
+    "topic": "效度 > 量表是否測到想測的概念",
+    "exp_why": "(B)男性社工質疑的是：量表題目把「做倫理決策的頻率、時間、影響人數」算進去，量到的其實是「有多少機會參與第一線決策」，而不是「倫理兩難決斷力」本身。這是在質疑量表有沒有測到想測的概念，屬於效度問題。",
+    "exp_others": "(A)鑑別度是題目能否區分高分與低分者。(C)信度是重複測量結果是否一致、穩定。(D)精確度是測量的細緻程度。質疑的重點都不是這些。",
+    "exp_trap": "「量到的不是想量的東西」＝效度；「量好幾次結果不一樣」＝信度。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-20",
+   "md5_core": "40fd411bea76746c4015a8ff66dc5890",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "抽樣",
+    "topic": "非機率抽樣 > 方便抽樣的缺點",
+    "exp_why": "(B)方便抽樣是找容易接觸到的人當樣本，每個人被抽中的機會不相等，樣本可能和母群體差很多，結果很難推論到母群體。最大的缺點是樣本代表性不足。",
+    "exp_others": "(A)回收率低、(C)作答者互相影響、(D)樣本數不足，都可能在各種抽樣方法中出現，不是方便抽樣在抽樣理論上的主要缺點。",
+    "exp_trap": "非機率抽樣（方便、立意、配額、滾雪球）共同的問題都是代表性，無法推論母群體。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-21",
+   "md5_core": "a0175fd71669b019d95bc8470d0554a4",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "抽樣",
+    "topic": "樣本大小 > 信賴水準與樣本數",
+    "exp_why": "(C)在誤差範圍不變的情況下，信賴水準從 95% 提高到 99%，需要更多樣本。四個選項中只有(C)增加有效樣本數，能達到這個目的。",
+    "exp_others": "(A)修改問卷文字、(B)改用分層抽樣、(D)改採面訪，都可能改善問卷品質或代表性，但樣本數不變時，不會讓信賴水準從 95% 提高到 99%。",
+    "exp_trap": "想要更高的信賴水準（而誤差不變），答案通常就是「增加樣本數」。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-105-2-22",
+   "md5_core": "937ee3e35c8e040157ba5c576244dadc",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究設計",
+    "topic": "內在效度威脅 > 歷史",
+    "exp_why": "(A)調查期間外界剛好發生重大事件（街頭隨機殺人案與媒體大量報導），影響了受訪者的看法，這是「歷史」因素，指研究期間發生的外在事件干擾了結果。",
+    "exp_others": "(B)選取是指樣本挑選的方式造成組間原本就不同。(C)成熟是受試者隨時間自然變化，例如長大、疲倦。(D)統計迴歸是極端分數再測時往平均值靠近。都和外在事件無關。",
+    "exp_trap": "研究期間「外面發生了一件事」＝歷史；「受試者自己變了」＝成熟。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-106-1-30",
+   "md5_core": "6d424782c3c423d343c27f4818e4af3a",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "統計檢定",
+    "topic": "統計方法選擇 > 變異數分析",
+    "exp_why": "(C)自變項「年收入」分成四組，是類別變項；依變項「結婚意願」是 8 題 Likert 量表的總分，可視為連續變項。要比較三組以上的平均數有沒有差異，用變異數分析（F 檢定）。",
+    "exp_others": "(A)卡方檢定用於兩個都是類別變項的情形。(B)t 檢定只能比較兩組平均數。(D)相關分析看兩個連續變項的關聯，不是比較組間差異。",
+    "exp_trap": "比較平均數：兩組用 t 檢定，三組以上用變異數分析（F 檢定）。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-04",
+   "md5_core": "a12a6f146448b07372b05d90faed8f37",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究邏輯",
+    "topic": "研究架構圖 > 線條與箭頭的意義",
+    "exp_why": "本題問錯誤敘述。(D)錯誤：研究架構圖只會把有關係的變項連起來，兩個變項之間如果沒有關係，就不會畫線。畫了線就表示研究者認為兩者有關係，所以「沒有箭頭的線表示沒有關係」說法不對。",
+    "exp_others": "(A)(B)正確：一般把自變項放左邊、依變項放右邊，單向箭頭從原因指向結果。(C)正確：雙向箭頭表示兩個變項相關，但不說誰影響誰。",
+    "exp_trap": "架構圖：沒有關係就不畫線；有畫線就是有關係，箭頭只是說明關係的方向。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-05",
+   "md5_core": "6af0f2d309cb8bc37639b26e37f21fa0",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "抽樣",
+    "topic": "機率抽樣 > 叢集抽樣",
+    "exp_why": "(A)研究者不是直接抽學生，而是先隨機抽「班級」，再請抽中班級的全班同學填問卷。以自然存在的團體（班級）為抽樣單位，抽中就整群調查，這是叢集抽樣。",
+    "exp_others": "(B)簡單隨機抽樣要從全校學生名單中直接隨機抽出個人。(C)便利抽樣不經過隨機程序，本題有隨機抽班級。(D)配額抽樣是依特徵比例分配人數後，非隨機地找人。",
+    "exp_trap": "先抽「群」（班級、學校、村里），抽中的群全部調查＝叢集抽樣。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-06",
+   "md5_core": "d58bd00d81a0fd72de2160025ca55719",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究邏輯",
+    "topic": "分析單位 > 個人",
+    "exp_why": "(C)研究要了解的是「大學生」的睡眠品質，每位學生各填一份問卷，資料與結論都落在學生個人身上，所以分析單位是個人。",
+    "exp_others": "(A)學校只是取樣的範圍。(B)班級是叢集抽樣的抽樣單位，不是分析單位。(D)睡眠品質分數是測量的變項，不是分析單位。",
+    "exp_trap": "抽樣單位和分析單位可以不同：抽的是班級，分析的是學生。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-07",
+   "md5_core": "57faad3823cb636aacd36224232b6dbc",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "資料分析",
+    "topic": "相關分析 > 顯著性與解釋量",
+    "exp_why": "(B)p＝.002 小於顯著水準 0.05，所以「每天上網時數」與「睡眠品質」的相關達統計上的顯著。",
+    "exp_others": "(A)相關只說明兩者一起變動，不能證明因果關係。(C)p 值小於 0.05，是有顯著相關。(D)能解釋的變異量要看決定係數 r²＝0.64²≈0.41，也就是約 41%，不是 64%。",
+    "exp_trap": "相關不等於因果；解釋量要把 r 平方。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-08",
+   "md5_core": "da9c2f71af3735d4bde8496dff4c9f96",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "因果關係",
+    "topic": "虛假關係 > 控制第三變項",
+    "exp_why": "(B)②③。單看性別時，女生睡眠品質較差；但控制每週運動時數後，性別就沒有作用了，表示原本看到的性別差異，其實是運動時數造成的，性別與睡眠品質是虛假關係（③）。控制之後，運動時數仍顯著影響睡眠品質，題目依此把它視為有因果關係（②）。",
+    "exp_others": "①性別的作用在控制運動時數後消失，不能說有因果關係。④間接關係指 A 透過 B 再影響 C；題目中運動時數是直接影響睡眠品質，不是間接關係。所以含①或④的(A)(C)(D)都不對。",
+    "exp_trap": "控制第三變項後，原本的關係「消失」＝虛假關係；這個第三變項才是真正起作用的因素。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-107-2-40",
+   "md5_core": "55e2564688cc7763f369fe6d0cf7542f",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "因果關係",
+    "topic": "因果推論 > 因果關係三條件",
+    "exp_why": "本題問錯誤敘述。(D)錯誤：兩個變項高度相關，只能說它們一起變動，不能據此推論有因果關係。高相關可能是第三變項造成的，也可能弄不清楚誰先誰後。",
+    "exp_others": "(A)原因要發生在結果之前（時間順序）、(B)兩者要有共變關係、(C)共變不是其他變項造成的（排除虛假關係），這三點正是界定因果關係的三個標準，都正確。",
+    "exp_trap": "因果三條件：時間順序、共變、排除其他解釋。只有相關（共變）不夠。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-14",
+   "md5_core": "904eabb4e80eec889f48957f0ea29585",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "資料蒐集",
+    "topic": "網路調查 > 樣本偏誤",
+    "exp_why": "(A)問卷只放在特定群組或網站上，讓看到的人自由填寫。能填答的人必須會上網、有加入這些群組，而且自己願意填，這些人和全體外籍看護工可能很不一樣，造成樣本偏誤。這是這種蒐集方式最大的缺點。",
+    "exp_others": "(B)網路問卷不受地理距離限制，反而是優點。(C)網路問卷成本很低。(D)自由填寫的問卷沒有固定的發放名單，回收率難以計算，也不是最核心的問題。",
+    "exp_trap": "網路自由填答＝自我選擇樣本，最大問題是代表性（樣本偏誤）。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-15",
+   "md5_core": "f154bcd2b8234dd89bf35f7d91975b52",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "抽樣",
+    "topic": "非機率抽樣 > 滾雪球抽樣",
+    "exp_why": "(C)失聯移工很隱密，找不到完整名單，適合用滾雪球抽樣：先找到少數願意受訪的人，再請他們介紹認識的人，一個接一個擴大樣本。",
+    "exp_others": "(A)簡單隨機、(B)分層、(D)叢集抽樣，都需要先有完整的母群名單（抽樣架構）。失聯移工沒有這種名單，無法使用。",
+    "exp_trap": "對象隱密、難以接觸（如失聯移工、藥癮者、街友），優先想到滾雪球抽樣。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-17",
+   "md5_core": "ab4d94d232c176b4c6f849b908ae5af1",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "研究邏輯",
+    "topic": "分析單位 > 個人",
+    "exp_why": "(C)研究要探討的是「社會工作師」的薪資所得與相關因素，資料蒐集與分析的對象是每一位社會工作師，所以分析單位是社會工作師。",
+    "exp_others": "(A)社會福利機構是社工師服務的地方，不是分析對象。(B)薪資所得是要研究的變項。(D)全國各縣市是研究範圍或分層依據，不是分析單位。",
+    "exp_trap": "分析單位問的是「描述或比較的對象是誰」，不是研究的變項。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-18",
+   "md5_core": "9ec4798243a61faa3bdf9ed46043b252",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "資料分析",
+    "topic": "統計方法選擇 > 多元迴歸分析",
+    "exp_why": "(A)研究要找出影響社工師薪資的「相關因素」，依變項是薪資（連續變項），可能的影響因素有很多個，例如年資、學歷、服務領域。同時分析多個自變項對一個連續依變項的影響，適合用多元迴歸分析。",
+    "exp_others": "(B)內容分析是分析文件、媒體內容的研究方法。(C)因素分析用來把很多題目整理成幾個構面，常用於量表建構。(D)卡方檢定用於兩個類別變項之間的關聯。",
+    "exp_trap": "多個因素預測一個連續結果＝多元迴歸。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-29",
+   "md5_core": "ad3e6042843b48561d69fd195d2c053e",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "內容分析",
+    "topic": "分析單位 > 報導",
+    "exp_why": "(D)研究者抽出的樣本是一篇一篇的新聞報導，分析的也是每篇報導如何描寫移工，所以分析單位是每一則與移工相關的報導。",
+    "exp_others": "(A)4 家平面媒體是資料來源。(B)移工是報導描寫的主題，研究並沒有直接蒐集移工的資料。(C)年份只是報導的時間範圍。",
+    "exp_trap": "內容分析的分析單位通常是「被抽樣、被編碼的那一份文件」，這裡就是每一則報導。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-111-2-30",
+   "md5_core": "81a3434dd83f1a50156eb6625748bc3c",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "內容分析",
+    "topic": "研究方法類型 > 內容分析法",
+    "exp_why": "(B)研究者以新聞報導為母體，系統抽樣出 2,062 篇報導，再分析報導內容塑造的移工形象。有系統地分析已存在的文字或媒體內容，這是內容分析法。",
+    "exp_others": "(A)歷史比較分析是比較不同社會或不同時期的歷史發展。(C)次級資料分析是分析別人已蒐集好的數據資料，例如政府調查資料庫。(D)調查研究是用問卷或訪問向人蒐集資料。",
+    "exp_trap": "分析報紙、新聞、文件、影片的內容＝內容分析法。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "R-114-1-17",
+   "md5_core": "09125758e80d58235c581a7cd4417ab1",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "質性方法",
+    "topic": "深度訪談 > 與日常談話的差異",
+    "exp_why": "(A)個別深度訪談是為了研究目的而進行的談話：要談什麼、往哪裡追問，是依訪談者（研究者）的研究需要決定，受訪者在過程中提供研究所需的資料。這是它和日常談話最大的不同。",
+    "exp_others": "(B)日常談話並不是「完全沒有」目的，例如打聽消息、維繫關係，說法太絕對。(C)深度訪談同樣會先寒暄、暖場建立關係，不會一開始就直接進入訪談計畫。(D)深度訪談中，引導話題方向的是訪談者，受訪者負責提供內容，不是由受訪者主導新的話題。",
+    "exp_trap": "深度訪談＝有研究目的、由訪談者引導的對話；看到「完全沒有」這類絕對字眼要小心。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "SP111-2-34",
+   "md5_core": "35accc44ac1b43d623d11ace8b8586ff",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "兒少福利法規",
+    "topic": "兒少未來教育與發展帳戶條例 > 未存款之輔導",
+    "exp_why": "(C)兒童及少年未來教育與發展帳戶條例第 22 條規定，直轄市、縣（市）主管機關得對連續 3 至 6 個月未存款的開戶人、法定代理人或最近親屬，進行輔導並提供相關協助。這個條例 2018 年公布施行後沒有修正過，現行條文也是如此。",
+    "exp_others": "(A)1 至 3 個月、(B)2 至 4 個月、(D)4 至 6 個月，都和第 22 條規定的期間不符。",
+    "exp_trap": "記法：連續「3 到 6 個月」沒存款，主管機關介入輔導。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "SW-106-1-29",
+   "md5_core": "9e670da227ebb842099ef2c3f70f5985",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "社會工作專業",
+    "topic": "台灣社工專業發展 > 第一個專業組織",
+    "exp_why": "(B)中華民國醫務社會服務協會於 1983 年成立，是臺灣第一個社會工作專業組織。醫務社工是臺灣最早進用專職社工的領域之一，所以專業組織也最早出現。",
+    "exp_others": "(A)臺灣社會工作專業人員協會成立於 1989 年，晚於醫務社會服務協會。(C)社會工作師公會全國聯合會要等 1997 年社會工作師法通過、各地公會成立後才組成。(D)臺灣社會工作實務發展協會也是後來才成立。",
+    "exp_trap": "臺灣社工專業組織順序：醫務社會服務協會（1983）→社工專協（1989）→社工師法（1997）→社工師公會全聯會。",
+    "analysis_error": null
+   }
+  },
+  {
+   "id": "SW-108-2-27",
+   "md5_core": "8c3bf67896eaee08b6f71eb56a5499a5",
+   "before": {
+    "analysis_status": "review",
+    "major": null,
+    "topic": null,
+    "exp_why": null,
+    "exp_others": null,
+    "exp_trap": null
+   },
+   "after": {
+    "analysis_status": "ready",
+    "major": "社會工作專業",
+    "topic": "社工發展史 > COS 與睦鄰運動",
+    "exp_why": "(C)慈善組織會社（COS）著重調查與協助個人和家庭，是個案工作的源頭；睦鄰公社運動則讓知識分子住進貧民區，致力改善社區環境與社會條件，是團體工作與社區工作的源頭。",
+    "exp_others": "(A)時間顛倒：倫敦慈善組織會社 1869 年成立，第一個睦鄰中心湯恩比館 1884 年成立，COS 較早。(B)Mary Richmond 是慈善組織會社的親善訪問員，不是睦鄰公社的；《社會診斷》一般記為 1917 年出版。(D)兩者對貧窮成因與工作方法的看法明顯不同，一個看個人、一個看環境。",
+    "exp_trap": "COS＝個人、調查、個案工作、Richmond；睦鄰運動＝環境、住進社區、團體與社區工作、湯恩比館。",
+    "analysis_error": null
+   }
+  }
+ ]
+}
