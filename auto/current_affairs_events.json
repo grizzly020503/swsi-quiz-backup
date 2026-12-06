@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T20:44:12Z",
+  "generated_at": "2026-12-05T20:23:20Z",
   "source_item_count": 5,
   "event_count": 5,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
@@ -226,7 +226,7 @@
           "社會政策與社會立法": 84
         },
         "subject_count": 3,
-        "law_match_count": 21,
+        "law_match_count": 22,
         "law_match_year_count": 12,
         "law_match_years": [
           104,
@@ -440,10 +440,10 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 113,
+        "matched_question_count": 114,
         "weighted_match_count": 9.5,
         "match_breakdown": {
-          "strong": 20,
+          "strong": 21,
           "medium": 1,
           "concept": 92
         },
@@ -468,10 +468,10 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 12,
-          "社會政策與社會立法": 101
+          "社會政策與社會立法": 102
         },
         "subject_count": 2,
-        "law_match_count": 21,
+        "law_match_count": 22,
         "law_match_year_count": 12,
         "law_match_years": [
           104,
@@ -487,7 +487,7 @@
           114,
           115
         ],
-        "high_confidence_match_count": 20,
+        "high_confidence_match_count": 21,
         "matching_method": "event-evidence-v2.2",
         "aggregation_method": "max-quality-member-plus-year-union-v2.2"
       },
@@ -672,9 +672,9 @@
         "matched_question_count": 115,
         "weighted_match_count": 9.0,
         "match_breakdown": {
-          "strong": 25,
+          "strong": 26,
           "medium": 0,
-          "concept": 90
+          "concept": 89
         },
         "matched_year_count": 12,
         "matched_years": [
@@ -700,7 +700,7 @@
           "社會政策與社會立法": 106
         },
         "subject_count": 2,
-        "law_match_count": 26,
+        "law_match_count": 27,
         "law_match_year_count": 12,
         "law_match_years": [
           104,
@@ -716,7 +716,7 @@
           114,
           115
         ],
-        "high_confidence_match_count": 25,
+        "high_confidence_match_count": 26,
         "matching_method": "event-evidence-v2.2",
         "aggregation_method": "max-quality-member-plus-year-union-v2.2"
       },
@@ -893,11 +893,11 @@
         }
       ],
       "historical_exam_stats": {
-        "matched_question_count": 177,
-        "weighted_match_count": 5.5,
+        "matched_question_count": 176,
+        "weighted_match_count": 5.0,
         "match_breakdown": {
           "strong": 3,
-          "medium": 3,
+          "medium": 2,
           "concept": 171
         },
         "matched_year_count": 12,
@@ -921,7 +921,7 @@
         "years_since_last_exam": 0,
         "subject_counts": {
           "社會工作": 10,
-          "社會政策與社會立法": 167
+          "社會政策與社會立法": 166
         },
         "subject_count": 2,
         "law_match_count": 0,
