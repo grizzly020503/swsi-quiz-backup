@@ -205,6 +205,9 @@
     "swsiChooseEssay": [
       "monthly_patch_parts/zzzz_product_v1_lock.part"
     ],
+    "swsiCleanAIText": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
+    ],
     "swsiClearExamDate": [
       "monthly_patch_parts/73.launch-guidance-countdown.part"
     ],
@@ -265,6 +268,9 @@
     ],
     "swsiKnowledgeSearch": [
       "monthly_patch_parts/80.knowledge-path.part"
+    ],
+    "swsiLawCheck": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
     ],
     "swsiLearningAction": [
       "monthly_patch_parts/71.my-learning-center.part"
