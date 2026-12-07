@@ -6,12 +6,14 @@
   "purpose": "Detect regressions in the non-authoritative, question-first, uncertainty-aware AI essay feedback contract without spending live-model quota in default CI.",
   "prompt_contract": {
     "source": "monthly_patch_parts/99z.essay-trust-layer.part",
-    "guide_version": "essay-trust-v2.1-20261206",
+    "guide_version": "essay-trust-v2.2-20261207",
     "text_temperature": 0.35,
     "required_clauses": [
       "整份回饋只用繁體中文",
       "用台灣社工界的用語",
       "不是閱卷委員",
+      "不要描述某一條條文「規定了什麼」",
+      "不要要求學生改選",
       "正式考題本身",
       "不得強迫學生照參考架構回答",
       "不給分數",
@@ -58,7 +60,10 @@
       "官方評分",
       "**",
       "扣分",
-      "閱卷老師"
+      "閱卷老師",
+      "閱卷者",
+      "扣分點",
+      "加分項"
     ],
     "simplified_markers": [
       "这是",
