@@ -3,7 +3,7 @@
   "golden_set": "SWSI AI Feedback Golden Set v1",
   "model": "qwen/qwen3.8-27b",
   "prompt_version": "essay-trust-v2.1-20261206",
-  "generated_at": "2026-12-07T02:23:42+00:00",
+  "generated_at": "2026-12-07T02:23:42Z",
   "cases": [
     {
       "id": "coverage_missing_second_part",
