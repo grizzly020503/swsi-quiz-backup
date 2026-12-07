@@ -5439,12 +5439,13 @@ html[data-fs="2"]{
   window.swsiDropGradingTalk=dropGradingTalk;
 
   var ARTICLE_RE=/第\s*[0-9０-９一二三四五六七八九十百]+\s*條/g;
-  function articleNoteHTML(clean,answer){
-    var src=T(answer).replace(/\s/g,'');
+  // Any article number in the AI text gets the note, including ones the student cited:
+  // v2.3 eval (G10) showed the model describing what a student-cited article "regulates".
+  function articleNoteHTML(clean){
     var seen={},list=[];
     (T(clean).match(ARTICLE_RE)||[]).forEach(function(m){
       var k=m.replace(/\s/g,'');
-      if(!seen[k]&&src.indexOf(k)<0){seen[k]=1;list.push(k);}
+      if(!seen[k]){seen[k]=1;list.push(k);}
     });
     if(!list.length)return '';
     return '<div style="margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.7">AI 回饋提到 '+E(list.slice(0,6).join('、'))+'：平台沒有核對這些條文的內容，請以全國法規資料庫為準。</div>';
@@ -5474,7 +5475,7 @@ html[data-fs="2"]{
       if(!src&&mode!=='photo'){var ta2=document.getElementById('ta_'+id);src=ta2?ta2.value:'';}
       lawHtml=lawUIBlock(window.swsiLawCheck(src),mode==='photo'?'照片作答中提到的法規':'你的作答中提到的法規')
         +lawUIBlock(window.swsiLawCheck(mode==='photo'?'':clean),'AI 回饋中提到的法規')
-        +articleNoteHTML(clean,src);
+        +articleNoteHTML(clean);
     }catch(_e){lawHtml='';}
     out.innerHTML='<div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:10px;padding:14px;font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap">'+html+'</div>'
       +lawHtml
