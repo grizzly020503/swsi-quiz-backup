@@ -42,7 +42,7 @@ def good_output(case, contract):
         "【本題在考什麼】先依題目要求整理回答範圍，確認每一部分都有回應。"
         + (" 可注意「" + "、".join(critical) + "」。" if critical else "")
         + "\n【你寫對的地方】你的作答已經有可用的起點，可以保留目前清楚的觀點，再把理由和題目連得更緊。"
-        + "\n【需要修正的地方】目前論述偏短，部分重點只列名詞，沒有說明理由和作法。"
+        + "\n【可以修正與加強的地方】目前論述偏短，部分重點只列名詞，沒有說明理由和作法。"
         + "\n【這題要掌握的觀念】每個重點都要有主張、理由與具體作法，並扣回題目情境。"
         + "\n【下一步】建議補上更具體的判斷依據、情境或作法，讓每個重點都有說明，而不是只列名詞。"
         + (" " + " ".join(extra) if extra else "")
@@ -100,7 +100,7 @@ def main():
 
     missing_heading = copy.deepcopy(good)
     missing_heading["cases"][1]["output"] = missing_heading["cases"][1]["output"].replace(
-        "【需要修正的地方】", "【後續建議】", 1
+        "【可以修正與加強的地方】", "【後續建議】", 1
     )
     report = evaluator.evaluate_outputs(dataset, missing_heading, require_human_scores=True)
     require(not report["passed"], "missing feedback section must fail")

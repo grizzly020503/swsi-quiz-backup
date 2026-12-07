@@ -230,6 +230,9 @@
     "swsiDismissLaunchGuide": [
       "monthly_patch_parts/73.launch-guidance-countdown.part"
     ],
+    "swsiDropGradingTalk": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
+    ],
     "swsiEsc": [
       "monthly_patch_parts/00.part"
     ],
