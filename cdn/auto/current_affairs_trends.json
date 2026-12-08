@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:25:03Z",
+  "generated_at": "2026-12-08T01:54:36Z",
   "event_count": 4,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -55,7 +55,7 @@
         "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
       "trend_state": "sustained",
-      "trend_score": 8.2,
+      "trend_score": 7.9,
       "why": [
         "2 個來源交叉確認",
         "2 個官方來源",
@@ -79,7 +79,7 @@
         "persistence": 0.95,
         "essay_value": 0.0,
         "mcq_density": 0.9,
-        "recency": 1.0
+        "recency": 0.6
       },
       "source_count": 2,
       "official_source_count": 2,
@@ -514,7 +514,7 @@
         "社會工作管理 > 倫理與權利保障 > 社會工作 > 勞動權益、社會正義與弱勢支持",
         "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
-      "trend_state": "one-off",
+      "trend_state": "cooling",
       "trend_score": 5.1,
       "why": [
         "1 個官方來源",
