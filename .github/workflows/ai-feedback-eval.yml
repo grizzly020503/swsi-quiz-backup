@@ -16,6 +16,10 @@ on:
       - 'scripts/ai_feedback_eval_selftest.py'
       - 'scripts/ai_feedback_candidate_gate.py'
       - 'scripts/ai_feedback_candidate_gate_selftest.py'
+      - 'scripts/essay_ai_safety_smoke.js'
+      - 'scripts/essay_release_gate.py'
+      - 'scripts/essay_release_gate_selftest.py'
+      - 'monthly_patch_parts/90.feedback-core.part'
       - 'monthly_patch_parts/99z.essay-trust-layer.part'
       - 'cloudflare/wandering-wave-4418/worker.js'
       - 'cloudflare/wandering-wave-4418/entry.js'
@@ -54,6 +58,14 @@ jobs:
 
       - name: Self-test candidate evidence gate
         run: python3 scripts/ai_feedback_candidate_gate_selftest.py
+
+      - name: Essay AI output safety layer (deterministic, no network)
+        run: node scripts/essay_ai_safety_smoke.js
+
+      - name: Essay release gate (risk tiers, vetoes, evidence; never counts as human review)
+        run: |
+          python3 scripts/essay_release_gate_selftest.py
+          python3 scripts/essay_release_gate.py --check
 
       - name: Build PR changed-file list
         if: github.event_name == 'pull_request'

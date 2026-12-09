@@ -134,9 +134,10 @@
   }
   window.swsiCloseReport=closeReport;
 
-  function modalHTML(c){
+  function modalHTML(c,cat){
     var official=c.source_kind==='official_exam';
-    var options=CATS.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===defaultCategory(c)?' selected':'')+'>'+H(x[1])+'</option>';}).join('');
+    var pick=cat&&CATS.some(function(x){return x[0]===cat;})?cat:defaultCategory(c);
+    var options=CATS.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===pick?' selected':'')+'>'+H(x[1])+'</option>';}).join('');
     return '<div class="swsi-report-dialog" role="dialog" aria-modal="true" aria-labelledby="swsi-report-title" onclick="event.stopPropagation()">'+
       '<div class="swsi-report-head"><div><h2 id="swsi-report-title">回報問題</h2><p>不用找題號，我們會自動附上目前位置。</p></div><button class="swsi-report-close" type="button" aria-label="關閉回報視窗" onclick="swsiCloseReport()">×</button></div>'+
       '<div class="swsi-report-context"><b>目前位置</b><br>'+H(contextLine(c))+(c.context_title?'<br>'+H(S(c.context_title,150)):'')+'</div>'+
@@ -150,13 +151,18 @@
       '</form></div>';
   }
 
-  window.swsiOpenReport=function(trigger){
+  // opts (optional): {category:'ai_feedback', tag:'[AI 回饋 essay-trust-v2.4]'}.
+  // tag is prepended to the message so the guide version reaches the report
+  // without widening the edge function's metadata whitelist.
+  window.swsiOpenReport=function(trigger,opts){
+    opts=opts&&typeof opts==='object'?opts:{};
     var c=currentContext();
     activeOpener=trigger&&trigger.nodeType===1?trigger:document.activeElement;
     closeReport();
     activeOpener=trigger&&trigger.nodeType===1?trigger:activeOpener;
-    var ov=document.createElement('div');ov.id='swsi-report-backdrop';ov.className='swsi-report-backdrop';ov.onclick=closeReport;ov.innerHTML=modalHTML(c);document.body.appendChild(ov);document.body.style.overflow='hidden';
+    var ov=document.createElement('div');ov.id='swsi-report-backdrop';ov.className='swsi-report-backdrop';ov.onclick=closeReport;ov.innerHTML=modalHTML(c,opts.category);document.body.appendChild(ov);document.body.style.overflow='hidden';
     ov._swsiContext=c;
+    ov._swsiTag=typeof opts.tag==='string'?opts.tag.slice(0,120):'';
     var msg=document.getElementById('swsi-report-message');
     var count=document.getElementById('swsi-report-count');
     if(msg){msg.addEventListener('input',function(){if(count)count.textContent=msg.value.length+' / 2000';});try{msg.focus();}catch(_e){}}
@@ -175,6 +181,7 @@
     var btn=document.getElementById('swsi-report-submit');
     if(message.length<3){status.className='swsi-report-status err';status.textContent='請至少寫 3 個字。';return;}
     if(honeypot){closeReport();return;}
+    if(ov._swsiTag)message=(ov._swsiTag+' '+message).slice(0,2000);
     btn.disabled=true;btn.textContent='送出中…';status.className='swsi-report-status';status.textContent='';
     var payload={
       category:category,context_type:c.context_type,context_id:c.context_id,context_title:c.context_title,source_kind:c.source_kind,

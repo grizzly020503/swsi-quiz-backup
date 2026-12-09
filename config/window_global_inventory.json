@@ -8,6 +8,9 @@
     "MK": [
       "monthly_patch_parts/zzzzzzzzzzzzzzzzzzzzzzzzzzz_mk_grading_contract.part"
     ],
+    "SWSI_ESSAY_AI_NOTICE": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
+    ],
     "SWSI_ESSAY_AUDIT_BATCH1": [
       "monthly_patch_parts/zzzzzzzzzzzzzzzzzzzzzz_essay_audit_batch1.part"
     ],
@@ -269,6 +272,9 @@
     "swsiIcon": [
       "monthly_patch_parts/15.layout-foundation.part"
     ],
+    "swsiIsHighRiskEssay": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
+    ],
     "swsiKnowledgeSearch": [
       "monthly_patch_parts/80.knowledge-path.part"
     ],
@@ -350,6 +356,9 @@
     ],
     "swsiRunPublicMonitor": [
       "monthly_patch_parts/89.public-branding-info.part"
+    ],
+    "swsiSafeOutput": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
     ],
     "swsiSaveExamDate": [
       "monthly_patch_parts/73.launch-guidance-countdown.part"
