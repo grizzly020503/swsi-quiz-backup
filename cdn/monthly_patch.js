@@ -5506,6 +5506,12 @@ html[data-fs="2"]{
   // Text in 「」『』 is usually the student's own words being quoted; judge the AI's own claim.
   function unquoted(sn){return sn.replace(/「[^」]*」|『[^』]*』/g,'「」');}
   var LEGAL_DUTY_RE=/(\d+|[一二三四五六七八九十]+)\s*(小時|日|天|週|個月)\s*(內|以內)|依法(須|必須|應|要)|法定(時限|期限|義務)|沒有法定(時限|期限)|罰(鍰|則)|處新臺幣|處新台幣/;
+  // v2.4 dev set (N005): the model invented 保護令「有效期間為一年…總期間不得超過五年」
+  // with no article number. Any sentence that ties a law to a specific number
+  // (period, age, amount, count) is unverifiable on the platform and is hidden.
+  var LAW_NAME_CTX_RE=new RegExp('('+LAW_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')|[\u4e00-\u9fff]{1,10}(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|衛生|安全|基準|平等)(法|條例)|依法|法定|法規規定|條文規定|保護令');
+  var LAW_NUM_RE=/(\d+(\.\d+)?|[一二兩三四五六七八九十百千]+)\s*(年|個月|日|天|小時|週|歲|萬元|元|％|%|次|倍)/;
+  var LAW_NUM_NOTE='〔這句把法規和具體數字（期限、年齡、金額或次數）連在一起；平台無法核對，已隱藏。請以全國法規資料庫原文為準。〕';
   var LEGAL_DUTY_NOTE='〔此題涉及法定義務或高風險實務判斷；這句提到具體期限、罰則或法定義務，平台無法核對，已隱藏。請以全國法規資料庫與主管機關資料為準。〕';
   // Split on 。！？ outside quotes/brackets so a quoted student sentence stays whole.
   function sentences(line){
@@ -5548,11 +5554,12 @@ html[data-fs="2"]{
   var TERM_MAP=[[/殘障/g,'身心障礙'],[/兜底/g,'最後一道保障'],[/渠道/g,'管道'],[/利益相關者/g,'利害關係人'],[/樣本量/g,'樣本數'],[/視頻/g,'影片'],[/信息/g,'資訊'],[/轉長照/g,'轉介相關服務']];
   function swsiSafeOutput(txt,opts){
     opts=opts||{};
-    var flags={article_desc:0,legal_duty:0,unknown_laws:[],s2t:0,terms:0};
+    var flags={article_desc:0,law_number:0,legal_duty:0,unknown_laws:[],s2t:0,terms:0};
     var s=T(txt).replace(S2T_RE,function(ch){flags.s2t++;return S2T_MAP[ch];});
     s=sentenceMap(s,function(sn){
       var own=unquoted(sn);
       if(ART_DESC_RE.test(own)){flags.article_desc++;return ART_DESC_NOTE;}
+      if(LAW_NAME_CTX_RE.test(own)&&LAW_NUM_RE.test(own)){flags.law_number++;return LAW_NUM_NOTE;}
       if(opts.highRisk&&LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
       return mapTermsOutsideQuotes(sn,function(){flags.terms++;});
     });
@@ -5573,6 +5580,7 @@ html[data-fs="2"]{
     var bits=[];
     if(highRisk)bits.push('這題涉及法定義務、保護或倫理等高風險判斷：AI 回饋中的具體期限、罰則與法定義務一律隱藏，處置方向只能當練習參考，不能當作實務決定依據。');
     if(flags.article_desc)bits.push('有 '+flags.article_desc+' 句描述法規條文內容的句子已隱藏（平台無法核對條文內容）。');
+    if(flags.law_number)bits.push('有 '+flags.law_number+' 句把法規和具體數字連在一起的句子已隱藏。');
     if(flags.legal_duty)bits.push('有 '+flags.legal_duty+' 句提到法定期限或義務的句子已隱藏。');
     if(flags.unknown_laws.length)bits.push('AI 提到的「'+flags.unknown_laws.slice(0,4).join('」「')+'」不在平台法規清單中，可能是錯誤名稱。');
     if(!bits.length)return '';
