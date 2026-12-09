@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T18:10:38Z",
-  "item_count": 3,
+  "generated_at": "2026-12-09T20:44:40Z",
+  "item_count": 4,
   "questions_loaded": 4800,
   "question_source": "cdn/question-shards",
   "law_link_rules_schema": 1,
@@ -207,23 +207,21 @@
       }
     },
     {
-      "id": "topic:a0269a2bb96d267d529732d42bd4a5fc",
+      "id": "a0269a2bb96d267d529732d42bd4a5fc",
       "title": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照顧支持措施",
       "summary": "行政院為落實賴清德總統「台灣人口對策新戰略—家庭支持篇」政策，營造友善生養及支持育兒的職場環境，遂提出《性別平等工作法》部分條文修正案，並於立法院115年11月13日三讀通過後，積極推動《公務人員請假規則》及《公務人員留職停薪辦法》相關修正作業，已於115年11月26日經考試院院會審議通過，調整娩假、陪產檢及陪產假、育兒假、育嬰（兒）留職停薪等規定，使公務人員亦能享有相應的育兒照顧支持，協助兼顧工作與家庭生活。行政院說明，公務人員是《性別平等工作法》的適用對象，本次修法重點包括公務人員娩假由42日延長至72日、陪產檢及陪產假由7日增加為14日、育嬰（兒）",
-      "source_name": "綜合 2 個來源",
+      "source_name": "行政院本院新聞",
       "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
       "published_at": "2026-11-26T09:11:20Z",
       "region": "taiwan",
       "category": "性別與家庭政策",
-      "relevance_score": 6,
+      "relevance_score": 5,
       "exam_tags": [
         "性別平等",
         "育兒",
         "修法",
         "修正",
-        "政策",
-        "托育",
-        "制度"
+        "政策"
       ],
       "subjects": [
         "社會政策與社會立法",
@@ -604,6 +602,200 @@
         "law_match_year_count": 0,
         "law_match_years": [],
         "high_confidence_match_count": 3,
+        "matching_method": "event-evidence-v2.2"
+      }
+    },
+    {
+      "id": "85b8a6d6e0792adb811404f810d329f5",
+      "title": "沒收到不算？台南女家暴外婆違反保護令 現行犯被逮判無罪",
+      "summary": "涉家暴外婆遭核發保護令，卓姓女子隔年回外婆住處遭警依現行犯逮捕，檢方依違反保護令罪聲請簡易判決，台南地方法院改依通常程序審理，因查無她收到或知悉通常保護令的證據，難認有犯意，判決...…",
+      "source_name": "自由時報社會",
+      "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5667843",
+      "published_at": "2026-12-09T09:39:48Z",
+      "region": "taiwan",
+      "category": "家暴與性暴力",
+      "relevance_score": 6,
+      "exam_tags": [
+        "家暴",
+        "保護令",
+        "保護"
+      ],
+      "subjects": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "knowledge_root": "社會工作管理",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "management_domains": [
+        "品質與風險管理",
+        "服務輸送與跨網絡",
+        "倫理與權利保障"
+      ],
+      "exam_subject_axes": [
+        "社會工作直接服務",
+        "人類行為與社會環境",
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "primary_exam_subject_axes": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "supporting_exam_subject_axes": [
+        "人類行為與社會環境",
+        "社會工作"
+      ],
+      "subject_topics": {
+        "社會工作直接服務": [
+          "危險評估與安全計畫",
+          "創傷知情與危機介入"
+        ],
+        "人類行為與社會環境": [
+          "創傷反應與家庭互動"
+        ],
+        "社會政策與社會立法": [
+          "家暴與性暴力防治制度",
+          "保護令與被害人權益"
+        ],
+        "社會工作": [
+          "被害人權利與專業倫理"
+        ]
+      },
+      "knowledge_topics": [
+        "家暴與性暴力",
+        "家暴",
+        "保護令",
+        "保護"
+      ],
+      "knowledge_paths": [
+        "社會工作管理 > 品質與風險管理",
+        "社會工作管理 > 服務輸送與跨網絡",
+        "社會工作管理 > 倫理與權利保障",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動"
+      ],
+      "policy_signal": "low",
+      "essay_value": "high",
+      "mcq_fact_density": "low",
+      "signal_confidence": "medium",
+      "signal_score": 6,
+      "exam_point_summary": "沒收到不算？台南女家暴外婆違反保護令 現行犯被逮判無罪。尚未見明確制度變動，先作事件與專業議題觀察；申論可從危險評估、保護令、創傷知情與跨網絡合作切入。此為命題訊號，非命題保證。",
+      "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
+      "mcq_focus": [
+        "家暴",
+        "保護令"
+      ],
+      "related_laws": [],
+      "related_policy_instruments": [],
+      "law_link_status": "unresolved",
+      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
+      "law_link_basis": [],
+      "law_link_rules_schema": 1,
+      "related_exam_questions": [
+        {
+          "id": "SP115-1-11",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "11",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 保護令聲請",
+          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP-115-2-027",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第二次",
+          "qno": "27",
+          "major": "其他社會立法與人權公約",
+          "topic": "家庭暴力防治法 > 保護令聲請管轄",
+          "match_reason": "事件詞：保護令；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP114-1-29",
+          "subject": "社會政策與社會立法",
+          "year": "114",
+          "round": "第一次",
+          "qno": "29",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 急迫危險保護令",
+          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP114-2-30",
+          "subject": "社會政策與社會立法",
+          "year": "114",
+          "round": "第二次",
+          "qno": "30",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 通常保護令",
+          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP113-1-12",
+          "subject": "社會政策與社會立法",
+          "year": "113",
+          "round": "第一次",
+          "qno": "12",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 保護令核發機關",
+          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
+          "match_score": 4.2
+        }
+      ],
+      "historical_exam_stats": {
+        "matched_question_count": 76,
+        "weighted_match_count": 4.0,
+        "match_breakdown": {
+          "strong": 0,
+          "medium": 23,
+          "concept": 53
+        },
+        "matched_year_count": 12,
+        "matched_years": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "earliest_exam_year": 104,
+        "latest_exam_year": 115,
+        "corpus_latest_year": 115,
+        "years_since_last_exam": 0,
+        "subject_counts": {
+          "社會工作直接服務": 2,
+          "社會政策與社會立法": 74
+        },
+        "subject_count": 2,
+        "law_match_count": 0,
+        "law_match_year_count": 0,
+        "law_match_years": [],
+        "high_confidence_match_count": 0,
         "matching_method": "event-evidence-v2.2"
       }
     }
