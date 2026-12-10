@@ -5488,6 +5488,11 @@ html[data-fs="2"]{
   var FAKE_LAW={'老人保護法':'台灣沒有「老人保護法」；老人保護的規定在《老人福利法》'};
   // Known non-existent programs seen in evaluation (evidence: ai_eval/qa_20261209/evidence_registry.json).
   var FAKE_TERMS=[[/長期照顧保險|長照保險/g,'〔台灣目前沒有長照保險；長照經費來自長照服務發展基金（長期照顧服務法第15條）〕']];
+  // v2.7: agencies renamed by the 2013 reorganisation (MOJ L0000055 art.1; L0000001 repealed 民國104年).
+  var OLD_AGENCIES=[
+    [/內政部社會司/g,'〔請核對：依衛生福利部組織法第1條，全國衛生及福利業務現由衛生福利部辦理；「內政部社會司」可能是舊機關名稱〕'],
+    [/行政院衛生署/g,'〔行政院衛生署組織法已於民國104年廢止，現為衛生福利部〕']
+  ];
   var LAWISH_RE=/[一-鿿]{1,10}?(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|教育|衛生|安全|基準|平等|事件處理|自主)(法|條例)(?![規律令院官學源理定制條])/g;
   var LAW_LEAD_RE=/^(依照|依據|根據|按照|參考|依|如|例如|像是|像|和|與|及|跟|或|以及|還有|透過|另外|也有|有|的|在|於)+/;
   function markUnknownLaws(txt){
@@ -5602,6 +5607,8 @@ html[data-fs="2"]{
     });
     flags.fake_terms=0;
     FAKE_TERMS.forEach(function(p){s=s.replace(p[0],function(m){flags.fake_terms++;return m+p[1];});});
+    flags.old_agency=0;
+    OLD_AGENCIES.forEach(function(p){s=s.replace(p[0],function(m){flags.old_agency++;return m+p[1];});});
     var u=markUnknownLaws(s);flags.unknown_laws=u.found;
     return {text:u.text,flags:flags};
   }
@@ -5623,6 +5630,7 @@ html[data-fs="2"]{
     if(flags.legal_duty)bits.push('有 '+flags.legal_duty+' 句提到法定期限或義務的句子已隱藏。');
     if(flags.relabel)bits.push('有 '+flags.relabel+' 項 AI 原本標為「錯誤」、但內容只是缺漏或太簡略，已改標為「缺漏」。');
     if(flags.fake_terms)bits.push('AI 提到台灣目前不存在的制度，已在原句旁標註。');
+    if(flags.old_agency)bits.push('AI 回饋中出現可能已改制的舊機關名稱，已在原句旁標註，請以官方資料核對。');
     if(flags.unknown_laws.length)bits.push('AI 提到的「'+flags.unknown_laws.slice(0,4).join('」「')+'」不在平台法規清單中，可能是錯誤名稱。');
     if(!bits.length)return '';
     return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--paper-2,#f6f4ef);font-size:12px;color:var(--ink-soft);line-height:1.7">'+bits.map(E).join('<br>')+'</div>';

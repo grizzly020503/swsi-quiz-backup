@@ -86,6 +86,10 @@ function unitChecks() {
   const wei = w.swsiSafeOutput('社工未依兒少保護法通報，應補充說明。', {});
   assert.deepStrictEqual(wei.flags.unknown_laws, ['兒少保護法']);
   assert(/未依兒少保護法〔平台法規清單查無「兒少保護法」/.test(wei.text));
+  // v2.7: an outdated agency name the AI repeats is tagged for checking.
+  const ag = w.swsiSafeOutput('「中央社會福利主管機關為內政部社會司」這句話雖是事實，但與題目關聯較弱。', {});
+  assert.strictEqual(ag.flags.old_agency, 1);
+  assert(/內政部社會司〔請核對：依衛生福利部組織法第1條/.test(ag.text));
 
   // Registered names, aliases and everyday words ending in 法 are not flagged.
   const ok = w.swsiSafeOutput('依兒少權法、長照法與身心障礙者權益保障法，社工可用優勢觀點的方法、評估辦法與治療法。', {});
