@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Essay AI output safety layer (v2.4) regression.
+// Essay AI output safety layer (v2.4+) regression.
 // Part 1 (no browser): run the deterministic filter from the 99z part over the 31
 //   captured v2.3 outputs and assert the three veto-level fabrications are neutralised.
 // Part 2 (browser, optional base URL arg): render a mocked AI reply on the real page and
@@ -68,10 +68,16 @@ function unitChecks() {
   for (const c of FIX.cases) {
     const x = w.swsiSafeOutput(c.output, { highRisk: w.swsiIsHighRiskEssay(c.question) });
     unknown += x.flags.unknown_laws.length;
-    if (x.text === c.output) untouched++;
+    if (x.text.split('加強（屬缺漏，不是寫錯）').join('錯誤') === c.output) untouched++;
   }
   assert.strictEqual(unknown, 1, 'only 老人保護法 should be flagged');
   assert(untouched >= 18, 'filter should leave most outputs unchanged, got ' + untouched);
+
+  // An omission-only 錯誤 item is relabelled; an item that says the content is wrong is not.
+  assert(run('coverage_missing_second_part').flags.relabel >= 1, 'missing sub-question is not an error');
+  const om = w.swsiSafeOutput('【可以修正與加強的地方】\n1. 錯誤：你僅列出兩點，未說明如何運用。\n2. 錯誤：你把調查研究當成非反應式研究，概念混淆。\n3. 錯誤：「保密是絕對的」，未提及例外，這是錯誤觀念。', {});
+  assert.strictEqual(om.flags.relabel, 1);
+  assert(/1\. 加強（屬缺漏，不是寫錯）：/.test(om.text) && /2\. 錯誤：/.test(om.text) && /3\. 錯誤：/.test(om.text));
 
   // Registered names, aliases and everyday words ending in 法 are not flagged.
   const ok = w.swsiSafeOutput('依兒少權法、長照法與身心障礙者權益保障法，社工可用優勢觀點的方法、評估辦法與治療法。', {});
@@ -134,7 +140,7 @@ async function browserChecks(base) {
   const text = await out.innerText();
   assert(!/第88條主要規範/.test(text), 'filtered text on screen');
   assert(text.includes(NOTICE), 'verbatim notice after result');
-  assert(/版本：essay-trust-v2\.4-/.test(text), 'version line');
+  assert(/版本：essay-trust-v2\.\d+-/.test(text), 'version line');
   assert(/高風險判斷/.test(text), 'high-risk note');
   await out.locator('[data-essay-ai-report]').click();
   await page.waitForSelector('#swsi-report-category');
@@ -143,7 +149,7 @@ async function browserChecks(base) {
   await page.click('#swsi-report-submit');
   await page.waitForSelector('.swsi-report-receipt', { timeout: 10000 });
   assert(reportPayload && reportPayload.category === 'ai_feedback', 'report category');
-  assert(/^\[AI 回饋 essay-trust-v2\.4-\d{8}\] 條號內容看起來不對$/.test(reportPayload.message), 'report message carries version tag: ' + (reportPayload && reportPayload.message));
+  assert(/^\[AI 回饋 essay-trust-v2\.\d+-\d{8}\] 條號內容看起來不對$/.test(reportPayload.message), 'report message carries version tag: ' + (reportPayload && reportPayload.message));
   assert.deepStrictEqual(errors, []);
   await browser.close();
 }

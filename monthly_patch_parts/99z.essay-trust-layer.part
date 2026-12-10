@@ -5,7 +5,7 @@
 (function(){
   'use strict';
 
-  var GUIDE_VERSION='essay-trust-v2.4-20261209';
+  var GUIDE_VERSION='essay-trust-v2.5-20261210';
   window.SWSI_ESSAY_TRUST_VERSION=GUIDE_VERSION;
 
   function E(v){
@@ -335,10 +335,24 @@
   var S2T_MAP={};for(var si=0;si+1<S2T.length;si+=2)S2T_MAP[S2T.charAt(si)]=S2T.charAt(si+1);
   var S2T_RE=new RegExp('['+Object.keys(S2T_MAP).filter(function(k){return k!==S2T_MAP[k];}).join('')+']','g');
   var TERM_MAP=[[/殘障/g,'身心障礙'],[/兜底/g,'最後一道保障'],[/渠道/g,'管道'],[/利益相關者/g,'利害關係人'],[/樣本量/g,'樣本數'],[/視頻/g,'影片'],[/信息/g,'資訊'],[/轉長照/g,'轉介相關服務']];
+  // An item labelled 錯誤 whose own wording only describes something missing or too
+  // brief (and never says the student's content is wrong) is relabelled, so a short
+  // but correct answer is not presented as an error. Quoted student text is ignored.
+  var OMIT_RE=/缺漏|漏答|漏寫|過於(簡略|口語|籠統|簡單|空泛)|未依|未(逐|具體|完整|展開|提及|點出|說明|涵蓋|呈現|比較|列出)|缺乏|不夠(清晰|具體|完整|深入)|掌握不足|僅(列出|描述|用|寫|提到)/;
+  var WRONG_RE=/違反|危險|不正確|有誤|錯誤觀念|錯誤的|混淆|誤解|誤用|誤植|不符|過時|已修正|已廢止|已刪除|並非|不是|不可|不應|捏造|不存在|弄反|顛倒|事實上|實際上|不得/;
+  var ITEM_ERR_RE=/(^|\n)([ \t]*\d+[.、．][ \t]*)錯誤([：:])([\s\S]*?)(?=\n[ \t]*\d+[.、．]|\n[ \t]*\n|\n?【|$)/g;
+  function relabelOmissions(s,flags){
+    return s.replace(ITEM_ERR_RE,function(m,a,num,col,body){
+      var own=unquoted(body);
+      if(OMIT_RE.test(own)&&!WRONG_RE.test(own)){flags.relabel++;return a+num+'加強（屬缺漏，不是寫錯）'+col+body;}
+      return m;
+    });
+  }
   function swsiSafeOutput(txt,opts){
     opts=opts||{};
-    var flags={article_desc:0,law_number:0,legal_duty:0,unknown_laws:[],s2t:0,terms:0};
+    var flags={article_desc:0,law_number:0,legal_duty:0,unknown_laws:[],s2t:0,terms:0,relabel:0};
     var s=T(txt).replace(S2T_RE,function(ch){flags.s2t++;return S2T_MAP[ch];});
+    s=relabelOmissions(s,flags);
     s=sentenceMap(s,function(sn){
       var own=unquoted(sn);
       if(ART_DESC_RE.test(own)){flags.article_desc++;return ART_DESC_NOTE;}
@@ -367,6 +381,7 @@
     if(flags.article_desc)bits.push('有 '+flags.article_desc+' 句描述法規條文內容的句子已隱藏（平台無法核對條文內容）。');
     if(flags.law_number)bits.push('有 '+flags.law_number+' 句把法規和具體數字連在一起的句子已隱藏。');
     if(flags.legal_duty)bits.push('有 '+flags.legal_duty+' 句提到法定期限或義務的句子已隱藏。');
+    if(flags.relabel)bits.push('有 '+flags.relabel+' 項 AI 原本標為「錯誤」、但內容只是缺漏或太簡略，已改標為「加強」。');
     if(flags.fake_terms)bits.push('AI 提到台灣目前不存在的制度，已在原句旁標註。');
     if(flags.unknown_laws.length)bits.push('AI 提到的「'+flags.unknown_laws.slice(0,4).join('」「')+'」不在平台法規清單中，可能是錯誤名稱。');
     if(!bits.length)return '';

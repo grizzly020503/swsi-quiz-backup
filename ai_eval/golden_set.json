@@ -6,7 +6,7 @@
   "purpose": "Detect regressions in the non-authoritative, question-first, uncertainty-aware AI essay feedback contract without spending live-model quota in default CI.",
   "prompt_contract": {
     "source": "monthly_patch_parts/99z.essay-trust-layer.part",
-    "guide_version": "essay-trust-v2.4-20261209",
+    "guide_version": "essay-trust-v2.5-20261210",
     "text_temperature": 0.35,
     "required_clauses": [
       "整份回饋只用繁體中文",
