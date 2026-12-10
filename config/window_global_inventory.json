@@ -239,6 +239,9 @@
     "swsiEsc": [
       "monthly_patch_parts/00.part"
     ],
+    "swsiEssayAIOff": [
+      "monthly_patch_parts/99z.essay-trust-layer.part"
+    ],
     "swsiEssayDifficultyLabel": [
       "monthly_patch_parts/zzzzzzzzzz_essay_metadata_labels.part"
     ],

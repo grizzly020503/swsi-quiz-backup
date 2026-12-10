@@ -5,7 +5,7 @@
 (function(){
   'use strict';
 
-  var GUIDE_VERSION='essay-trust-v2.5-20261210';
+  var GUIDE_VERSION='essay-trust-v2.6-20261210';
   window.SWSI_ESSAY_TRUST_VERSION=GUIDE_VERSION;
 
   function E(v){
@@ -399,7 +399,17 @@
     };
   }
 
+  // v2.6: AI feedback is switched off for high-risk questions (reporting duties, child
+  // protection, domestic violence, suicide, ethics). The 2026-12-10 held-out test put the
+  // high tier at a 50% pass rate with confirmed factual errors, so release_policy.json
+  // requires the feature to be off for these questions.
+  var HIGH_RISK_OFF_MSG='這題涉及法定通報、保護處置、自殺風險或倫理判斷等高風險內容。AI 回饋在這類題目的測試中錯誤率過高，目前關閉。請以官方法規、專業教材與督導意見為準。';
+  function essayAIOff(id){return window.swsiIsHighRiskEssay(essayQuestionText(id));}
+  window.swsiEssayAIOff=essayAIOff;
+  function aiOffHTML(){return '<div data-essay-ai-off="1" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:var(--ink-soft);line-height:1.75">AI 回饋：本題不提供。'+E(HIGH_RISK_OFF_MSG)+'</div>';}
+
   function renderAIResult(id,out,txt,mode,answer){
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();return;}
     if(typeof window.swsiSetAICache==='function'&&mode==='text'){
       var ta=document.getElementById('ta_'+id);
       try{window.swsiSetAICache(id,(ta?ta.value:'').trim(),txt);}catch(_e){}
@@ -475,6 +485,7 @@
   window.swsiAIErrorContractVersion='2026-08-26.typed-errors.v2';
 
   window.aiFeedbackHTML=function(id){
+    if(essayAIOff(id))return aiOffHTML();
     var verified=window.swsiEssayGuideIsVerified(id);
     var guideLine=verified
       ? '✓ 這題的 SWSI 參考架構已逐題核對；AI 仍會以正式題目為最高依據。'
@@ -493,6 +504,7 @@
 
   window.runAIFeedback=async function(id){
     var out=document.getElementById('airesult_'+id);if(!out)return;
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();return;}
     if(!AI_PROXY_URL||AI_PROXY_URL.indexOf('http')!==0){out.innerHTML='<div style="margin-top:10px;font-size:13px;color:var(--ink-soft)">AI 回饋目前未啟用。</div>';return;}
     var ta=document.getElementById('ta_'+id),ans=(ta?ta.value:'').trim();
     var effective=typeof window.effectiveEssayLength==='function'?window.effectiveEssayLength(ans):ans.replace(/\s/g,'').length;
@@ -527,6 +539,7 @@
 
   window.gradePhoto=async function(id,inputEl){
     var out=document.getElementById('airesult_'+id);if(!out)return;
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();if(inputEl)inputEl.value='';return;}
     var files=(inputEl&&inputEl.files)?Array.from(inputEl.files):[];
     if(!files.length)return;
     if(files.length>3){out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong)">一次最多 3 張照片，請重新選擇。</div>';if(inputEl)inputEl.value='';return;}

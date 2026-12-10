@@ -97,12 +97,14 @@ async function browserChecks(base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   let reportPayload = null;
+  let aiCalls = 0;
   page.on('pageerror', e => errors.push(String(e && e.message || e)));
   const localOrigin = new URL(base).origin;
   await page.route('**/*', async route => {
     const req = route.request();
     const u = new URL(req.url());
     if (u.hostname === QUESTION_CDN_HOST && u.pathname === '/api/ai') {
+      aiCalls++;
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: fake.output } }] }) });
     }
     if (u.hostname === QUESTION_CDN_HOST && u.pathname.startsWith('/question-shards/')) {
@@ -121,14 +123,33 @@ async function browserChecks(base) {
   await page.goto(base, { waitUntil: 'commit', timeout: 15000 });
   await page.waitForFunction(() => { try { return Array.isArray(ESSAYS) && ESSAYS.length > 50; } catch (_e) { return false; } }, null, { timeout: 30000 });
 
-  const id = await page.evaluate(() => {
+  // v2.6: high-risk questions get no AI feedback at all (no buttons, no request).
+  const off = await page.evaluate(async () => {
     const e = ESSAYS.find(x => x && window.swsiIsHighRiskEssay(x.q || ''));
+    const box = document.createElement('div');
+    box.innerHTML = window.aiFeedbackHTML(e.id) + '<div id="airesult_' + e.id + '"></div><textarea id="ta_' + e.id + '"></textarea>';
+    document.body.appendChild(box);
+    const html = box.innerHTML;
+    document.getElementById('ta_' + e.id).value = '跨專業合作時，社工要通知警察、醫師與學校，並依法規處理，再把資料全部提供給他們，讓大家一起保護兒童。';
+    await window.runAIFeedback(e.id);
+    await window.gradePhoto(e.id, { files: [new File(['x'], 'a.png', { type: 'image/png' })], value: '' });
+    const res = box.innerText;
+    box.remove();
+    return { html, res, total: ESSAYS.length, off: ESSAYS.filter(x => window.swsiEssayAIOff(x.id)).length };
+  });
+  assert(/data-essay-ai-off/.test(off.html) && !/請 AI 看我的作答|拍照請 AI 看/.test(off.html), 'high-risk question shows no AI buttons');
+  assert(/本題不提供/.test(off.res), 'high-risk off message after direct calls');
+  assert.strictEqual(aiCalls, 0, 'no AI request for high-risk questions');
+  assert(off.off > 0 && off.off < off.total / 4, 'only a minority of questions are switched off: ' + off.off + '/' + off.total);
+
+  const id = await page.evaluate(() => {
+    const e = ESSAYS.find(x => x && !window.swsiIsHighRiskEssay(x.q || ''));
     const box = document.createElement('div');
     box.id = 'swsi-safety-test';
     box.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:120px;overflow:auto;z-index:9000;background:#fff';
     box.innerHTML = window.aiFeedbackHTML(e.id) + '<textarea id="ta_' + e.id + '"></textarea>';
     document.body.appendChild(box);
-    document.getElementById('ta_' + e.id).value = '跨專業合作時，社工要通知警察、醫師與學校，並依法規處理，再把資料全部提供給他們，讓大家一起保護兒童。';
+    document.getElementById('ta_' + e.id).value = '社區工作需要先盤點資源，再與居民共同討論需求，最後連結公私部門資源，並持續追蹤成效與調整做法。';
     try { localStorage.clear(); } catch (_e) {}
     return e.id;
   });
@@ -141,7 +162,8 @@ async function browserChecks(base) {
   assert(!/第88條主要規範/.test(text), 'filtered text on screen');
   assert(text.includes(NOTICE), 'verbatim notice after result');
   assert(/版本：essay-trust-v2\.\d+-/.test(text), 'version line');
-  assert(/高風險判斷/.test(text), 'high-risk note');
+  assert(/條文內容的句子已隱藏/.test(text), 'safety note for hidden article sentence');
+  assert.strictEqual(aiCalls, 1, 'normal question calls AI once');
   await out.locator('[data-essay-ai-report]').click();
   await page.waitForSelector('#swsi-report-category');
   assert.strictEqual(await page.locator('#swsi-report-category').inputValue(), 'ai_feedback');
@@ -159,6 +181,6 @@ async function browserChecks(base) {
   console.log('ESSAY AI SAFETY UNIT OK: 3/3 veto claims neutralised; untouched=' + untouched + '/' + FIX.cases.length);
   if (process.argv[2]) {
     await browserChecks(process.argv[2]);
-    console.log('ESSAY AI SAFETY BROWSER OK: notice, version, high-risk note, ai_feedback report');
+    console.log('ESSAY AI SAFETY BROWSER OK: high-risk AI off, notice, version, ai_feedback report');
   }
 })().catch(e => { console.error(e); process.exit(1); });
