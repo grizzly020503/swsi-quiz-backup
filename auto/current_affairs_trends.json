@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:44:40Z",
-  "event_count": 4,
+  "generated_at": "2026-12-10T14:21:29Z",
+  "event_count": 3,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
   "trends": [
@@ -55,10 +55,9 @@
         "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
       "trend_state": "sustained",
-      "trend_score": 7.9,
+      "trend_score": 6.9,
       "why": [
-        "2 個來源交叉確認",
-        "2 個官方來源",
+        "1 個官方來源",
         "有政策／制度訊號",
         "涉及 2 項法規／公約",
         "歷屆同主題精準匹配 115 題，跨 12 個年度；強 26／中 0／概念 89",
@@ -68,8 +67,8 @@
         "已跨 2 個證據日期持續觀察"
       ],
       "factors": {
-        "cross_source": 0.55,
-        "official_evidence": 1.4,
+        "cross_source": 0.0,
+        "official_evidence": 0.7,
         "policy_change": 1.8,
         "historical_frequency": 1.3,
         "historical_year_breadth": 0.8,
@@ -81,8 +80,8 @@
         "mcq_density": 0.9,
         "recency": 0.6
       },
-      "source_count": 2,
-      "official_source_count": 2,
+      "source_count": 1,
+      "official_source_count": 1,
       "observation_count": 2,
       "first_seen": "2026-11-19T04:11:59Z",
       "last_seen": "2026-12-04T14:24:13Z",
@@ -215,243 +214,7 @@
           "source_url": "https://www.mol.gov.tw/1607/1632/1633/102456/",
           "source_type": "official",
           "published_at": "2026-12-04T14:24:13Z",
-          "item_id": "topic:843a4db7c5f71ca1193e4222436b6a48"
-        },
-        {
-          "source_name": "行政院本院新聞",
-          "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//719d0cf2-564f-4894-a0fd-31e12081cbe7",
-          "source_type": "official",
-          "published_at": "2026-11-19T04:11:59Z",
-          "item_id": "topic:843a4db7c5f71ca1193e4222436b6a48"
-        }
-      ]
-    },
-    {
-      "canonical_event_id": "1404f4dd2bd758f8b704b6e5",
-      "title": "落實總統「台灣人口對策新戰略」 行政院推動公務人員請假規則及公務人員留職停薪辦法修正 擴大育兒照顧支持措施",
-      "category": "性別與家庭政策",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障",
-        "方案與資源管理"
-      ],
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
-      ],
-      "subject_topics": {
-        "社會政策與社會立法": [
-          "家庭政策、托育與性別制度"
-        ],
-        "人類行為與社會環境": [
-          "家庭系統、性別角色與生命歷程"
-        ],
-        "社會工作": [
-          "性別平等、照顧正義與家庭支持"
-        ],
-        "社會工作直接服務": [
-          "家庭工作與照顧支持"
-        ]
-      },
-      "knowledge_topics": [
-        "性別與家庭政策",
-        "性別平等",
-        "育兒",
-        "修法",
-        "修正",
-        "政策"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 方案與資源管理",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭工作與照顧支持",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 家庭系統、性別角色與生命歷程",
-        "社會工作管理 > 方案與資源管理 > 社會工作 > 性別平等、照顧正義與家庭支持",
-        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度"
-      ],
-      "trend_state": "cooling",
-      "trend_score": 6.6,
-      "why": [
-        "1 個官方來源",
-        "有政策／制度訊號",
-        "涉及 3 項法規／公約",
-        "歷屆同主題精準匹配 114 題，跨 12 個年度；強 21／中 1／概念 92",
-        "最近相關題為 115 年（距題庫最新年度 0 年）",
-        "歷屆分布 2 個考科",
-        "同法規另有 22 題歷屆紀錄，跨 12 個年度",
-        "已跨 2 個證據日期持續觀察"
-      ],
-      "factors": {
-        "cross_source": 0.0,
-        "official_evidence": 0.7,
-        "policy_change": 1.8,
-        "historical_frequency": 1.3,
-        "historical_year_breadth": 0.8,
-        "recent_exam_support": 0.8,
-        "historical_subject_breadth": 0.25,
-        "law_relevance": 1.1,
-        "persistence": 0.83,
-        "essay_value": 0.55,
-        "mcq_density": 0.45,
-        "recency": 0.2
-      },
-      "source_count": 1,
-      "official_source_count": 1,
-      "observation_count": 2,
-      "first_seen": "2026-11-18T17:02:12Z",
-      "last_seen": "2026-11-26T09:11:20Z",
-      "related_laws": [
-        "公務人員留職停薪辦法",
-        "公務人員請假規則",
-        "性別平等工作法"
-      ],
-      "related_policy_instruments": [],
-      "law_link_status": "law_linked",
-      "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。",
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "historical_question_count": 114,
-      "historical_weighted_match_count": 9.5,
-      "historical_match_breakdown": {
-        "strong": 21,
-        "medium": 1,
-        "concept": 92
-      },
-      "historical_exam_years": [
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115
-      ],
-      "latest_related_exam_year": 115,
-      "corpus_latest_exam_year": 115,
-      "years_since_last_related_exam": 0,
-      "historical_subject_counts": {
-        "社會工作": 12,
-        "社會政策與社會立法": 102
-      },
-      "historical_subject_count": 2,
-      "historical_law_match_count": 22,
-      "historical_law_match_years": [
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115
-      ],
-      "historical_high_confidence_match_count": 21,
-      "historical_stats_method": "max-quality-member-plus-year-union-v2.2",
-      "related_exam_questions": [
-        {
-          "id": "SP104-2-05",
-          "subject": "社會政策與社會立法",
-          "year": "104",
-          "round": "第二次",
-          "qno": "5",
-          "major": "婦女與性別法規",
-          "topic": "社會立法沿革 > 法案修正",
-          "match_reason": "事件詞：修正、性別平等；同法規「性別平等工作法」",
-          "match_score": 7.2
-        },
-        {
-          "id": "SP115-1-34",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "34",
-          "major": "婦女與性別法規",
-          "topic": "性別工作平等法 > 申訴報復罰則",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP-115-2-035",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第二次",
-          "qno": "35",
-          "major": "婦女與性別法規",
-          "topic": "性別平等工作法 > 產檢假權益",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP114-2-04",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第二次",
-          "qno": "4",
-          "major": "福利意識形態與理論",
-          "topic": "女性主義 > 自由主義女性主義",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP113-1-36",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "36",
-          "major": "婦女與性別法規",
-          "topic": "性別工作平等法 > 產假流產規定",
-          "match_reason": "事件詞：性別平等；同法規「性別平等工作法」",
-          "match_score": 5.2
-        }
-      ],
-      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「性別平等工作法、公務人員請假規則」的制度與實務影響分析；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "行政院",
-        "考試院",
-        "性別平等工作法",
-        "公務人員請假規則",
-        "公務人員留職停薪辦法",
-        "性別平等",
-        "育兒",
-        "修法"
-      ],
-      "evidence": [
-        {
-          "source_name": "行政院本院新聞",
-          "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
-          "source_type": "official",
-          "published_at": "2026-11-26T09:11:20Z",
-          "item_id": "a0269a2bb96d267d529732d42bd4a5fc"
+          "item_id": "843a4db7c5f71ca1193e4222436b6a48"
         }
       ]
     },
@@ -652,209 +415,180 @@
       ]
     },
     {
-      "canonical_event_id": "69cd8f24981463c04d9ee5d6",
-      "title": "沒收到不算？台南女家暴外婆違反保護令 現行犯被逮判無罪",
-      "category": "家暴與性暴力",
+      "canonical_event_id": "40ab806417c029652dabca9b",
+      "title": "勞動部推出【友善職場育兒彈性工作安排措施】，『三大補助』支持企業育兒勞工減時不扣薪、同事職務代理加津貼，輔以『五項建立制度獎勵』，鼓勵企業友善職場，116年元旦上路",
+      "category": "性別與家庭政策",
       "subjects": [
-        "社會工作直接服務",
+        "社會工作",
         "社會政策與社會立法"
       ],
       "knowledge_root": "社會工作管理",
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
       "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
+        "規劃與政策執行",
+        "倫理與權利保障",
+        "方案與資源管理",
+        "人力與督導"
       ],
       "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
         "社會政策與社會立法",
-        "社會工作"
+        "人類行為與社會環境",
+        "社會工作",
+        "社會工作直接服務"
       ],
       "primary_exam_subject_axes": [
-        "社會工作直接服務",
         "社會政策與社會立法"
       ],
       "supporting_exam_subject_axes": [
         "人類行為與社會環境",
-        "社會工作"
+        "社會工作",
+        "社會工作直接服務"
       ],
       "subject_topics": {
-        "社會工作直接服務": [
-          "危險評估與安全計畫",
-          "創傷知情與危機介入"
+        "社會政策與社會立法": [
+          "家庭政策、托育與性別制度"
         ],
         "人類行為與社會環境": [
-          "創傷反應與家庭互動"
-        ],
-        "社會政策與社會立法": [
-          "家暴與性暴力防治制度",
-          "保護令與被害人權益"
+          "家庭系統、性別角色與生命歷程"
         ],
         "社會工作": [
-          "被害人權利與專業倫理"
+          "性別平等、照顧正義與家庭支持"
+        ],
+        "社會工作直接服務": [
+          "家庭工作與照顧支持"
         ]
       },
       "knowledge_topics": [
-        "家暴與性暴力",
-        "家暴",
-        "保護令",
-        "保護"
+        "性別與家庭政策",
+        "性別平等",
+        "育兒",
+        "托育",
+        "修法",
+        "修正",
+        "制度"
       ],
       "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
+        "社會工作管理 > 規劃與政策執行",
         "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動"
+        "社會工作管理 > 方案與資源管理",
+        "社會工作管理 > 人力與督導",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 規劃與政策執行 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭工作與照顧支持",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 家庭系統、性別角色與生命歷程",
+        "社會工作管理 > 方案與資源管理 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 人力與督導 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 人力與督導 > 社會工作直接服務 > 家庭工作與照顧支持"
       ],
-      "trend_state": "one-off",
-      "trend_score": 3.4,
+      "trend_state": "sustained",
+      "trend_score": 4.5,
       "why": [
-        "歷屆同概念／事件詞關聯 76 題，跨 12 個年度；強 0／中 23／概念 53",
-        "最近相關題為 115 年（距題庫最新年度 0 年）",
-        "歷屆分布 2 個考科"
+        "2 個來源交叉確認",
+        "2 個官方來源",
+        "涉及 1 項法規／公約",
+        "歷屆廣義概念關聯 2 題，跨 1 個年度；強 0／中 0／概念 2（僅作低權重背景）",
+        "最近相關題為 107 年（距題庫最新年度 8 年）",
+        "已跨 2 個證據日期持續觀察"
       ],
       "factors": {
-        "cross_source": 0.0,
-        "official_evidence": 0.0,
+        "cross_source": 0.55,
+        "official_evidence": 1.4,
         "policy_change": 0.0,
-        "historical_frequency": 1.12,
-        "historical_year_breadth": 0.52,
-        "recent_exam_support": 0.52,
-        "historical_subject_breadth": 0.25,
-        "law_relevance": 0.0,
-        "persistence": 0.0,
-        "essay_value": 1.1,
-        "mcq_density": 0.0,
+        "historical_frequency": 0.14,
+        "historical_year_breadth": 0.04,
+        "recent_exam_support": 0.05,
+        "historical_subject_breadth": 0.0,
+        "law_relevance": 0.35,
+        "persistence": 0.95,
+        "essay_value": 0.55,
+        "mcq_density": 0.9,
         "recency": 1.0
       },
-      "source_count": 1,
-      "official_source_count": 0,
-      "observation_count": 1,
-      "first_seen": "2026-12-09T09:39:48Z",
-      "last_seen": "2026-12-09T09:39:48Z",
-      "related_laws": [],
+      "source_count": 2,
+      "official_source_count": 2,
+      "observation_count": 2,
+      "first_seen": "2026-11-26T09:11:20Z",
+      "last_seen": "2026-12-10T15:19:22Z",
+      "related_laws": [
+        "友善職場育兒彈性工作安排措施獎勵及補助要點"
+      ],
       "related_policy_instruments": [],
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
+      "law_link_status": "law_linked",
+      "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。",
       "law_link_basis": [],
       "law_link_rules_schema": 1,
-      "historical_question_count": 76,
-      "historical_weighted_match_count": 4.0,
+      "historical_question_count": 2,
+      "historical_weighted_match_count": 0.5,
       "historical_match_breakdown": {
         "strong": 0,
-        "medium": 23,
-        "concept": 53
+        "medium": 0,
+        "concept": 2
       },
       "historical_exam_years": [
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115
+        107
       ],
-      "latest_related_exam_year": 115,
+      "latest_related_exam_year": 107,
       "corpus_latest_exam_year": 115,
-      "years_since_last_related_exam": 0,
+      "years_since_last_related_exam": 8,
       "historical_subject_counts": {
-        "社會工作直接服務": 2,
-        "社會政策與社會立法": 74
+        "社會政策與社會立法": 2
       },
-      "historical_subject_count": 2,
+      "historical_subject_count": 1,
       "historical_law_match_count": 0,
       "historical_law_match_years": [],
       "historical_high_confidence_match_count": 0,
       "historical_stats_method": "max-quality-member-plus-year-union-v2.2",
       "related_exam_questions": [
         {
-          "id": "SP115-1-11",
+          "id": "SP107-1-33",
           "subject": "社會政策與社會立法",
-          "year": "115",
+          "year": "107",
           "round": "第一次",
-          "qno": "11",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 保護令聲請",
-          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
-          "match_score": 4.2
+          "qno": "33",
+          "major": "社會津貼與福利服務",
+          "topic": "社會津貼與福利服務 > 育兒津貼",
+          "match_reason": "事件詞：育兒",
+          "match_score": 2.2
         },
         {
-          "id": "SP-115-2-027",
+          "id": "SP107-1-36",
           "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第二次",
-          "qno": "27",
-          "major": "其他社會立法與人權公約",
-          "topic": "家庭暴力防治法 > 保護令聲請管轄",
-          "match_reason": "事件詞：保護令；共同概念：性別暴力",
-          "match_score": 4.2
-        },
-        {
-          "id": "SP114-1-29",
-          "subject": "社會政策與社會立法",
-          "year": "114",
+          "year": "107",
           "round": "第一次",
-          "qno": "29",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 急迫危險保護令",
-          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
-          "match_score": 4.2
-        },
-        {
-          "id": "SP114-2-30",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第二次",
-          "qno": "30",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 通常保護令",
-          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
-          "match_score": 4.2
-        },
-        {
-          "id": "SP113-1-12",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "12",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 保護令核發機關",
-          "match_reason": "事件詞：保護令、家暴；共同概念：性別暴力",
-          "match_score": 4.2
+          "qno": "36",
+          "major": "福利意識形態與理論",
+          "topic": "福利理論人物 > 財稅福利",
+          "match_reason": "事件詞：育兒",
+          "match_score": 2.2
         }
       ],
-      "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
+      "essay_direction": "可從「性別權力、照顧負荷與家庭政策」切入，並結合「友善職場育兒彈性工作安排措施獎勵及補助要點」的制度與實務影響分析；此為練習方向，不代表命題保證。",
       "mcq_focus": [
-        "家暴",
-        "保護令"
+        "勞動部",
+        "友善職場育兒彈性工作安排措施獎勵及補助要點",
+        "性別平等",
+        "育兒",
+        "托育",
+        "修法",
+        "修正"
       ],
       "evidence": [
         {
-          "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5667843",
-          "source_type": "news",
-          "published_at": "2026-12-09T09:39:48Z",
-          "item_id": "85b8a6d6e0792adb811404f810d329f5"
+          "source_name": "勞動部新聞稿",
+          "source_url": "https://www.mol.gov.tw/1607/1632/1633/101248/",
+          "source_type": "official",
+          "published_at": "2026-12-10T15:19:22Z",
+          "item_id": "topic:9999f5547f49ac8248859e6e57b884c7"
+        },
+        {
+          "source_name": "行政院本院新聞",
+          "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
+          "source_type": "official",
+          "published_at": "2026-11-26T09:11:20Z",
+          "item_id": "topic:9999f5547f49ac8248859e6e57b884c7"
         }
       ]
     }
