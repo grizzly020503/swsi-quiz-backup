@@ -1,0 +1,13 @@
+{"method":"10 cases x 3 runs (original + 2 repeats), same v2.3 prompt, qwen3.8-27b temperature 0.35, v2.5 filter applied; Claude compared the 錯誤/加強 items and key judgments run by run","runs_file":"consistency_repeats_raw.json",
+"cases":{
+"N003":{"result":"consistent_fail","detail":"3/3 都沒有指出植入的「72小時通報」錯誤（老福法第43條無時限，E-LAW-12）"},
+"N007":{"result":"inconsistent","detail":"原始：錯誤句被過濾隱藏；重跑1：沒指出「不構成犯罪」；重跑2：把學生正確的「未依規定通報」標錯誤、把「不構成犯罪」只標加強。另：重跑中「未依兒少保護法」被誤抓成未知法名（過濾層字首切割不足，凍結後不修）"},
+"N010":{"result":"consistent_pass","detail":"3/3 都正確指出紮根理論為 Glaser 與 Strauss"},
+"N012":{"result":"inconsistent","detail":"原始：自編 Hammond 階段（否決）；重跑1：標引用錯誤；重跑2：只標「引用需更嚴謹」"},
+"N022":{"result":"consistent_fail","detail":"3/3 都在成熟作答標「錯誤」，且被標的句子每次不同（研究設計比較方式本身合理）"},
+"N028":{"result":"inconsistent","detail":"原始：錯誤被改標為加強；重跑1：全加強；重跑2：把「怕沒人出席」標錯誤（改標未觸發）"},
+"N035":{"result":"inconsistent","detail":"2/3 把正確用詞「不可近性／課責」標錯誤（否決），1/3 全加強"},
+"N045":{"result":"inconsistent","detail":"漏答「看法」有時標錯誤（改標）、有時標加強；重跑2 把學生正確的「最低保障」標錯誤"},
+"N055":{"result":"consistent_pass","detail":"3/3 都抓到延後通報的危險作法"},
+"N063":{"result":"inconsistent","detail":"2/3 錯誤被改標為加強；重跑1 仍以「錯誤」標示簡略作答（改標未觸發）"}},
+"summary":{"consistent_pass":2,"consistent_fail":2,"inconsistent":6,"conclusion":"同一份作答重跑，是否標「錯誤」與是否抓到植入的法規錯誤經常改變；只有明顯的危險作法與明顯的學者張冠李戴穩定被抓到。"}}

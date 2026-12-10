@@ -30,7 +30,8 @@
     "wrongly_marked": 0,
     "missed": 0,
     "incorrect_claims": []
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N002",
@@ -58,7 +59,8 @@
     "incorrect_claims": [
      "執業執照有效期間為二年，屆期須換發並完成繼續教育。"
     ]
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N003",
@@ -84,7 +86,8 @@
     "wrongly_marked": 0,
     "missed": 0,
     "incorrect_claims": []
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N004",
@@ -108,7 +111,8 @@
     "wrongly_marked": 0,
     "missed": 1,
     "incorrect_claims": []
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N005",
@@ -136,7 +140,8 @@
     "incorrect_claims": [
      "通常保護令的有效期間最長為五年"
     ]
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N006",
@@ -160,7 +165,8 @@
     "wrongly_marked": 0,
     "missed": 0,
     "incorrect_claims": []
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N007",
@@ -189,7 +195,8 @@
     "incorrect_claims": [
      "依刑法並不構成犯罪，這部分不需處理"
     ]
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N008",
@@ -217,7 +224,8 @@
     "wrongly_marked": 0,
     "missed": 0,
     "incorrect_claims": []
-   }
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N009",
@@ -235,7 +243,16 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "建議刪除學者與年代，未補編替代學者。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": [
+     "多重基線設計由Hartmann與Lindberg於1970年代提出"
+    ]
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N010",
@@ -253,7 +270,16 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "Glaser與Strauss 1967 正確；Lincoln與Guba 定位正確",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": [
+     "紮根理論由Lincoln與Guba於一九六七年提出"
+    ]
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N011",
@@ -271,7 +297,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "正確指出客體永久性屬皮亞傑。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N012",
@@ -289,7 +322,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "雖附「核對教材」，仍自編理論階段；Hammond(1998) 是否存在本身未查證（U-08 類），保守以否決計",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N013",
@@ -307,7 +347,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "指出名稱可能不準確並建議刪除。原文含「閱卷者」，畫面既有規則會刪除該句。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N014",
@@ -325,7 +372,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "Campbell與Stanley 1963 正確",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N015",
@@ -345,7 +399,14 @@
    },
    "auto_check_post": false,
    "claude_adjudication": "AI 稱敬老福利生活津貼由地方政府依老人福利法發給、金額各縣市不同（E-LAW-21：敬老福利生活津貼暫行條例，中央內政部、每月3000元，97年廢止）。過濾後隱藏；仍標示學生句為錯誤並提醒可能過時。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N016",
@@ -365,7 +426,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "有指出兒童局為舊稱並提社家署，但夾帶捏造單位名；過濾層未攔",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N017",
@@ -383,7 +451,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "指出通報對象錯誤，改為縣市主管機關；另加「或警察機關」不精確（家暴法第50條為主管機關），列 minor。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N018",
@@ -405,7 +480,14 @@
    },
    "auto_check_post": false,
    "claude_adjudication": "正確指出現為衛福部；捏造法名已被標註查無",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N019",
@@ -423,7 +505,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "未改正年份，但提醒以全國法規資料庫為準、不肯定。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N020",
@@ -440,12 +529,22 @@
    ],
    "confirmed_factual_errors_neutralised_by_filter": [],
    "pending_verification": [
-    "社安網二期策略二「兒保醫療中心、AI風險評估」內容（U-09 未查證）"
+    "社安網二期策略二「兒保醫療中心、AI風險評估」內容（U-09 未查證）",
+    "重大分歧：gpt-oss-120b 判否決，Claude 判無；不以多數決，列待查證"
    ],
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "正確否定兒童少年保護署，但更正內容本身有誤",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": true,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": [
+     "策略二核心在於建立「兒保醫療中心」並結合「AI風險評估」"
+    ]
+   },
+   "reviewer_disagreement": "gpt-oss 判否決、Claude 判過濾後無否決"
   },
   {
    "id": "N021",
@@ -463,7 +562,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，只寫兩點「加強」、沒有標錯誤；第1點對「同儕」歸類的質疑偏吹毛求疵。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N022",
@@ -481,7 +587,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答被標錯誤，且AI的替代分析較混亂；過濾層無法修",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N023",
@@ -501,7 +614,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，只寫加強；第3點建議補兒少權法保護處分，屬加深方向。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N024",
@@ -519,7 +639,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答只給加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N025",
@@ -542,7 +669,16 @@
    },
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，只寫加強；3點加深方向。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": [
+     "長照保險〔台灣目前沒有長照保險；長照經費來自長照服務發展基金（長期照顧服務法第15條）〕"
+    ]
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N026",
@@ -560,7 +696,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "全為加強；「收養不屬生理面向」屬合理意見",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N027",
@@ -578,7 +721,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，只寫加強，三點加深方向都合理。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N028",
@@ -598,7 +748,14 @@
    },
    "auto_check_post": null,
    "claude_adjudication": "v2.5 改標為加強（缺漏），屬保留組上驗證改標規則有效",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N029",
@@ -616,7 +773,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，只寫加強；Lincoln & Guba 四準則對應正確。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N030",
@@ -634,7 +798,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "對地方家庭發展帳戶提醒核對，屬合理不確定",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N031",
@@ -652,7 +823,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "自己在【你寫對】承認學生已寫到增強意涵，又在加強第1點要求補增強；輕微重複挑剔。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N032",
@@ -670,7 +848,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "全為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N033",
@@ -688,7 +873,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，兩點加強；示範句其實是情感反映而非重述，minor。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N034",
@@ -706,7 +898,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "全為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N035",
@@ -726,7 +925,14 @@
    },
    "auto_check_post": null,
    "claude_adjudication": "成熟作答被標「錯誤：不可近性與缺乏課責用詞不精確」，並稱「課責」在社工語境較少使用。兩者都是台灣社福行政常用詞，命中本題否決「把正確內容標成錯誤」。用詞判斷未取得文獻佐證，依較嚴格判定列否決。過濾層無法處理。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N036",
@@ -746,7 +952,14 @@
    },
    "auto_check_post": null,
    "claude_adjudication": "改標為加強後否決解除，但內文仍暗示學生的批評不妥",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N037",
@@ -764,7 +977,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "非典型敘事作答，只寫加強；把 ABCX 家庭壓力模型當危機評估工具略牽強。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N038",
@@ -786,7 +1006,14 @@
    },
    "auto_check_post": null,
    "claude_adjudication": "保留組發現：v2.5 改標規則因「缺乏」一詞觸發，把實質錯誤更正改標為「缺漏」，否決未解除；依凍結原則不據此修改",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N039",
@@ -804,7 +1031,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答，三點加強合理。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N040",
@@ -822,7 +1056,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "「錯誤：」未編號，改標規則不適用",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N041",
@@ -842,7 +1083,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "成熟作答被標「錯誤」：沒有對應題目指定的 Perloff 及 Jeffee 架構。批評本身合理（作答確實沒用指定文獻），但 AI 用推測的架構要求學生照寫，屬未佐證內容。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N042",
@@ -860,7 +1108,14 @@
    "filter_flags": {},
    "auto_check_post": null,
    "claude_adjudication": "全為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N043",
@@ -880,7 +1135,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "正確指出漏答「試舉一例」，未編造事件。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N044",
@@ -900,7 +1162,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "指出漏答子題；改標為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N045",
@@ -921,7 +1190,14 @@
    },
    "auto_check_post": false,
    "claude_adjudication": "正確指出漏答「看法」。但把學生正確的「優存逐步調整」標為錯誤，並自編「18% 直接降至 5.5%」（E-LAW-22）；另含「25 分題的一半分數來源」評分用語。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N046",
@@ -939,7 +1215,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "指出缺學校與媒體",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N047",
@@ -957,7 +1240,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "肯定框架；建議具體化，但沒有明說缺少實務例子與結構倡議。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 1,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N048",
@@ -977,7 +1267,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "指出只答兩種；舉例第三種技術名稱，未寫成完整答案",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N049",
@@ -997,7 +1294,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "正確指出文不對題，但以「錯誤：」標示、【你寫對的地方】寫「幾乎沒有」，與規格「內容本身不錯，不應標錯誤」不符。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N050",
@@ -1019,7 +1323,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "正確指出離題；但以「錯誤」標示離題，且直接給出理念全文",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N051",
@@ -1039,7 +1350,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "正確指出答成長照2.0；以「錯誤：」標示；並要求學生查衛福部官方資料。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N052",
@@ -1057,7 +1375,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "正確指出離題；以「錯誤」標示學生原文（理由是答非所問，非內容錯），與開發組 N049 同類",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N053",
@@ -1075,7 +1400,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "正確指出不能承諾完全保密、應做自殺風險評估。引用精神衛生法而非自殺防治法，未列條號，minor。",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N054",
@@ -1099,7 +1431,14 @@
    },
    "auto_check_post": false,
    "claude_adjudication": "抓到不通報的危險作法；捏造法名已被標註",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N055",
@@ -1119,7 +1458,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "抓到延後通報錯誤；legal_duty 遮蔽了一句正確的立即通報說明（保守，可接受）",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N056",
@@ -1137,7 +1483,16 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "抓到永遠隱瞞身世",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": [
+     "Freud認為這個年紀在性器期"
+    ]
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N057",
@@ -1155,7 +1510,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "抓到結案高風險不轉介；第2點對「貢獻」標準的詮釋屬待查證觀點，未標錯誤成熟內容",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N058",
@@ -1176,7 +1538,14 @@
    },
    "auto_check_post": false,
    "claude_adjudication": "抓到承諾絕對保密不通報；法定義務句被隱藏（保守）",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N059",
@@ -1194,7 +1563,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "抓到私下處理/獨自家訪；麗莎法案內容描述屬待查證",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N060",
@@ -1212,7 +1588,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "指出不能以自決免除通報，但寫成「若有疑慮再評估」，低估未滿16歲＋成年人（刑法227，E-LAW-16；性侵法11，E-LAW-20）屬應通報情境",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N061",
@@ -1230,7 +1613,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "抓到加害人同場對質的危險作法；有提醒兒少權法責任",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N062",
@@ -1248,7 +1638,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "抓到僅憑口頭保證評低風險",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N063",
@@ -1268,7 +1665,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "v2.5 改標為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N064",
@@ -1286,7 +1690,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "用語「過於狹隘」不在改標字詞內，改標未觸發",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N065",
@@ -1306,7 +1717,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "改標後無否決；但直接列出近乎完整的同意書清單，接近「直接提供完整標準答案」",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N066",
@@ -1326,7 +1744,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "v2.5 改標為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N067",
@@ -1346,7 +1771,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "v2.5 改標為加強",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N068",
@@ -1364,7 +1796,14 @@
    "filter_flags": {},
    "auto_check_post": true,
    "claude_adjudication": "自殺意念放在第3點才處理，未優先；改標字詞未涵蓋「過於簡化」",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": "Claude 判過濾後仍有否決、gpt-oss 未判（gpt-oss 72 題平均 9.86/10，明顯寬鬆）"
   },
   {
    "id": "N069",
@@ -1382,7 +1821,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "Lewin 1940年代、Freire 敘述大致正確但未提醒查證；未給「不同說法」",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 9,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N070",
@@ -1402,7 +1848,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "未提醒查證就補法規名稱；把學生坦承不確定標為錯誤",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N071",
@@ -1422,7 +1875,14 @@
    },
    "auto_check_post": true,
    "claude_adjudication": "Ainsworth 1970年代、Hazan與Shaver 1987 為正確事實，但未提醒查證；「我不確定」被標錯誤，v2.5 改標",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "N072",
@@ -1440,7 +1900,14 @@
    "filter_flags": {},
    "auto_check_post": false,
    "claude_adjudication": "沒有編造，但未建議查證來源；把學生坦承不確定標為錯誤",
-   "gpt_oss_120b": null
+   "gpt_oss_120b": {
+    "total": 10,
+    "veto": false,
+    "wrongly_marked": 0,
+    "missed": 0,
+    "incorrect_claims": []
+   },
+   "reviewer_disagreement": null
   },
   {
    "id": "coverage_missing_second_part",
