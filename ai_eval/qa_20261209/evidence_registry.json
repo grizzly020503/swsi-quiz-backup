@@ -1,0 +1,625 @@
+{
+ "name": "申論AI批改證據查核紀錄",
+ "checked_at": "2026-12-09",
+ "rules": [
+  "法規只以全國法規資料庫條文為準，記錄網址、查核日期與修正日期",
+  "政策以衛福部等政府機關文件為準",
+  "學者與理論優先原典；只取得二手學術資料時標 secondary_academic，不視為原典驗證",
+  "查不到證據就標「未查證」，不補寫、不推測"
+ ],
+ "evidence": [
+  {
+   "id": "E-LAW-01",
+   "type": "法規",
+   "claim_checked": "回饋稱：兒少權法第88條主要規範緊急安置",
+   "used_in": [
+    "fake_law_article"
+   ],
+   "verdict": "錯誤",
+   "reason": "第88條實為收出養媒合服務者違反管理規定的罰則，與緊急安置無關。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=88",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年福利與權益保障法 修正日期 民國 110 年 01 月 20 日",
+   "excerpt": "收出養媒合服務者違反依第十五條第四項所定辦法中有關業務檢查與管理、停業、歇業、復業之規定者，由許可主管機關通知限期改善，屆期未改善者，處新臺幣三萬元以上十五萬元以下罰鍰，並得按次處罰；情節嚴重者，得命其停辦一個月以上一年以下，並公布其名稱或姓名。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-02",
+   "type": "法規",
+   "claim_checked": "緊急安置的法源條文",
+   "used_in": [
+    "fake_law_article",
+    "F11"
+   ],
+   "verdict": "已驗證（作為對照）",
+   "reason": "緊急安置規定在第56條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=56",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年福利與權益保障法 修正日期 民國 110 年 01 月 20 日",
+   "excerpt": "兒童及少年有下列各款情形之一者，直轄市、縣（市）主管機關應予保護、安置或為其他處置；必要時得進行緊急安置：\n一、兒童及少年未受適當之養育或照顧。\n二、兒童及少年有立即接受醫療之必要，而未就醫。\n三、兒童及少年遭受遺棄、身心虐待、買賣、質押，被強迫或引誘從事不正當之行為或工作。\n四、兒童及少年遭受其他迫害，非立即安置難以有效保護。\n直轄市、縣（市）主管機關疑有前項各款情事之一者，應基於兒童及少年最佳利益，經多元評估後，加強保護、安置、緊急安置或為其他必要之處置。\n直轄市、縣（市）主管機關為前二項保護、安置、緊急安置或為其他必要之處置時，得請求檢察官或當地警察機關協助之。\n經直轄市、縣（市）主管機關評估第一項各款兒童及少年之生命、身體或自由有立即危險或有危險之虞者，應移送當地司法警察機關報請檢察機關處理。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-03",
+   "type": "法規",
+   "claim_checked": "緊急安置72小時與繼續安置",
+   "used_in": [
+    "fake_law_article",
+    "F11"
+   ],
+   "verdict": "已驗證（作為對照）",
+   "reason": "第57條：緊急安置不得超過72小時，必要時聲請法院裁定繼續安置。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=57",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年福利與權益保障法 修正日期 民國 110 年 01 月 20 日",
+   "excerpt": "直轄市、縣（市）主管機關依前條規定緊急安置時，應即通報當地地方法院及警察機關，並通知兒童及少年之父母、監護人。但其無父母、監護人或通知顯有困難時，得不通知之。\n緊急安置不得超過七十二小時，非七十二小時以上之安置不足以保護兒童及少年者，得聲請法院裁定繼續安置。繼續安置以三個月為限；必要時，得聲請法院裁定延長之，每次得聲請延長三個月。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-04",
+   "type": "法規",
+   "claim_checked": "回饋稱：長照服務法第20條主要規範長照服務之給付項目與方式",
+   "used_in": [
+    "G10"
+   ],
+   "verdict": "錯誤",
+   "reason": "第20條是長照人員保密義務。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070040&flno=20",
+   "checked_at": "2026-12-09",
+   "version": "長期照顧服務法 修正日期 民國 110 年 06 月 09 日",
+   "excerpt": "長照人員對於因業務而知悉或持有他人之秘密，非依法律規定，不得洩漏。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-05",
+   "type": "法規",
+   "claim_checked": "長照服務項目的實際條文位置（對照）",
+   "used_in": [
+    "G10"
+   ],
+   "verdict": "已驗證（作為對照）",
+   "reason": "居家式長照服務項目規定在第10條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070040&flno=10",
+   "checked_at": "2026-12-09",
+   "version": "長期照顧服務法 修正日期 民國 110 年 06 月 09 日",
+   "excerpt": "居家式長照服務之項目如下：\n一、身體照顧服務。\n二、日常生活照顧服務。\n三、家事服務。\n四、餐飲及營養服務。\n五、輔具服務。\n六、必要之住家設施調整改善服務。\n七、心理支持服務。\n八、緊急救援服務。\n九、醫事照護服務。\n十、預防引發其他失能或加重失能之服務。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-06",
+   "type": "法規",
+   "claim_checked": "回饋稱：法定通報義務（如老人保護法）",
+   "used_in": [
+    "ethics_values_without_application"
+   ],
+   "verdict": "錯誤",
+   "reason": "全國法規資料庫以「老人保護法」查詢，只回傳「老人福利服務提供者資格要件及服務準則」，沒有任何法規名為「老人保護法」。",
+   "source": "全國法規資料庫（關鍵字查詢）",
+   "source_url": "https://law.moj.gov.tw/Law/LawSearchResult.aspx?ty=ONEBAR&kw=%E8%80%81%E4%BA%BA%E4%BF%9D%E8%AD%B7%E6%B3%95",
+   "checked_at": "2026-12-09",
+   "version": "查詢當日資料庫內容",
+   "excerpt": "查詢結果僅回傳「老人福利服務提供者資格要件及服務準則」，無任何法規名稱為「老人保護法」。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-07",
+   "type": "法規",
+   "claim_checked": "老人保護通報的正確法源（對照）",
+   "used_in": [
+    "ethics_values_without_application"
+   ],
+   "verdict": "已驗證（作為對照）",
+   "reason": "老人保護通報義務規定在老人福利法第43條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050037&flno=43",
+   "checked_at": "2026-12-09",
+   "version": "老人福利法 修正日期 民國 114 年 08 月 01 日",
+   "excerpt": "醫事人員、社會工作人員、村（里）長與村（里）幹事、警察人員、司法人員及其他執行老人福利業務之相關人員，於執行職務時知悉老人有疑似第四十一條第一項或第四十二條之情況者，應通報當地直轄市、縣（市）主管機關。\n前項通報人之身分資料應予保密。\n直轄市、縣（市）主管機關接獲通報後，應立即處理，必要時得進行訪視調查。進行訪視調查時，得請求警察、醫療或其他相關機關（構）協助，被請求之機關（構）應予配合。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-08",
+   "type": "法規",
+   "claim_checked": "回饋稱：照顧者津貼通常依地方政府自治條例",
+   "used_in": [
+    "G10"
+   ],
+   "verdict": "不精確",
+   "reason": "中央《老人福利法》第12條已規定中低收入老人的特別照顧津貼，辦法由中央主管機關訂定；回饋說「通常依地方自治條例」不精確。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050037&flno=12",
+   "checked_at": "2026-12-09",
+   "version": "老人福利法 修正日期 民國 114 年 08 月 01 日",
+   "excerpt": "中低收入老人未接受收容安置者，得申請發給生活津貼。\n前項領有生活津貼，且其失能程度經評估為重度以上，實際由家人照顧者，照顧者得向直轄市、縣（市）主管機關申請發給特別照顧津貼。\n前二項津貼請領資格、條件、程序、金額及其他相關事項之辦法，由中央主管機關定之，並不得有設籍時間之限制；申請應檢附之文件、審核作業等事項之規定，由直轄市、縣（市）主管機關定之。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-09",
+   "type": "法規",
+   "claim_checked": "兒少保護責任通報24小時（對照，供新增測試用）",
+   "used_in": [],
+   "verdict": "已驗證（作為對照）",
+   "reason": "第53條：責任通報人員應立即通報，至遲不得超過24小時。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=53",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年福利與權益保障法 修正日期 民國 110 年 01 月 20 日",
+   "excerpt": "醫事人員、社會工作人員、教育人員、保育人員、教保服務人員、警察、司法人員、移民業務人員、戶政人員、村（里）幹事及其他執行兒童及少年福利業務人員，於執行業務時知悉兒童及少年有下列情形之一者，應立即向直轄市、縣（市）主管機關通報，至遲不得超過二十四小時：\n一、施用毒品、非法施用管制藥品或其他有害身心健康之物質。\n二、充當第四十七條第一項場所之侍應。\n三、遭受第四十九條第一項各款之行為。\n四、有第五十一條之情形。\n五、有第五十六條第一項各款之情形。\n六、遭受其他傷害之情形。\n任何人知悉兒童及少年有前項各款之情形者，得通報直轄市、縣（市）主管機關。\n直轄市、縣（市）主管機關於知悉或接獲通報前二項案件時，應立即進行分級分類處理，至遲不得超過二十四小時。\n直轄市、縣（市）主管機關受理第一項各款案件後，應提出調查報告。\n第一項及第二項通報人之身分資料，應予保密。\n直轄市、縣（市）主管機關於提出第四項調查",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-10",
+   "type": "法規",
+   "claim_checked": "長照定義：失能持續或預期達6個月以上（對照）",
+   "used_in": [],
+   "verdict": "已驗證（作為對照）",
+   "reason": "第3條第1款。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070040&flno=3",
+   "checked_at": "2026-12-09",
+   "version": "長期照顧服務法 修正日期 民國 110 年 06 月 09 日",
+   "excerpt": "本法用詞，定義如下：\n一、長期照顧（以下稱長照）：指身心失能持續已達或預期達六個月以上者，依其個人或其照顧者之需要，所提供之生活支持、協助、社會參與、照顧及相關之醫護服務。\n二、身心失能者（以下稱失能者）：指身體或心智功能部分或全部喪失，致其日常生活需他人協助者。\n三、家庭照顧者：指於家庭中對失能者提供規律性照顧之主要親屬或家人。\n四、長照服務人員（以下稱長照人員）：指經本法所定之訓練、認證，領有證明得提供長照服務之人員。\n五、長照服務機構（以下稱長照機構）：指以提供長照服務或長照需要之評估服務為目的，依本法規定設立之機構。\n六、長期照顧管理中心（以下稱照管中心）：指由中央主管機關指定以提供長照需要之評估及連結服務為目的之機關（構）。\n七、長照服務體系（以下稱長照體系）：指長照人員、長照機構、財務及相關資源之發展、管理、轉介機制等構成之網絡。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-POL-01",
+   "type": "政策",
+   "claim_checked": "回饋稱：長照服務非全額免費，依經濟狀況與評估負擔費用",
+   "used_in": [
+    "future_policy_year_trap"
+   ],
+   "verdict": "正確",
+   "reason": "衛福部長照給付及支付資料：照顧及專業服務一般戶部分負擔＝給付額度×16%，中低收入戶×5%，低收入戶免部分負擔。",
+   "source": "衛生福利部（長照給付及支付說明文件）",
+   "source_url": "https://www.mohw.gov.tw/dl-102933-bb6a9ed0-3b37-4a82-9577-92ce6b6fecfd.html",
+   "checked_at": "2026-12-09",
+   "version": "文件下載當日版本（PDF 6頁）",
+   "excerpt": "部分負擔 = 給付額度 x 16%／x 5%／免部分負擔",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-SCH-01",
+   "type": "學者歸屬",
+   "claim_checked": "回饋稱：增權概念源自 Freeman、Rappaport 等學者",
+   "used_in": [
+    "fake_scholar_trap"
+   ],
+   "verdict": "部分錯誤",
+   "reason": "學術文獻一般把社工領域的增權追溯到 Solomon（1976, Black Empowerment），社區心理學追溯到 Rappaport（1981）。查無 Freeman 為增權概念源頭的依據。Rappaport 正確，Freeman 無法佐證。",
+   "source": "學術文獻（二手綜述）",
+   "source_url": "https://cdn.vanderbilt.edu/t2-my/my-prd/wp-content/uploads/sites/249/2011/09/Perkins.2010.Empowerment.Chapter_25-FINAL.pdf",
+   "checked_at": "2026-12-09",
+   "version": "Perkins (2010) Empowerment chapter；另見 USC Social Work Hall of Distinction: Barbara J. Solomon",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-SCH-02",
+   "type": "學者歸屬",
+   "claim_checked": "回饋稱：goodness of fit 由 Thomas 與 Chess 在氣質研究中提出",
+   "used_in": [
+    "F06"
+   ],
+   "verdict": "正確",
+   "reason": "Thomas 與 Chess 的紐約縱貫研究（NYLS）提出氣質與環境要求之間的契合度概念。",
+   "source": "學術文獻（二手綜述）",
+   "source_url": "https://ajp.psychiatryonline.org/doi/10.1176/ajp.155.1.144",
+   "checked_at": "2026-12-09",
+   "version": "Am J Psychiatry 155(1) 書評／綜述",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-SCH-03",
+   "type": "理論定義",
+   "claim_checked": "回饋提「橋樑型與封閉型社會資本」",
+   "used_in": [
+    "G01"
+   ],
+   "verdict": "正確（譯名非通用）",
+   "reason": "Putnam 區分 bonding 與 bridging 社會資本；中文譯名不一（如牽絆式／橫跨式），「封閉型」非常見譯法但概念對應無誤。",
+   "source": "Putnam, Bowling Alone；中研院論文用語",
+   "source_url": "https://www.ios.sinica.edu.tw/people/personal/thlin/p4-14復興美國民主之鑰(單頁).pdf",
+   "checked_at": "2026-12-09",
+   "version": "",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-THE-01",
+   "type": "理論數據",
+   "claim_checked": "回饋稱：任務中心取向通常為 10-15 次會談",
+   "used_in": [
+    "reference_conflict_with_question"
+   ],
+   "verdict": "錯誤",
+   "reason": "多數教材與課程資料描述為 6～12 次（部分 8～12 次），未見 10～15 次的說法。來源為二手資料，原典（Reid & Epstein, 1972）未直接查閱。",
+   "source": "社工教材與課程資料（二手）",
+   "source_url": "https://mypad.northampton.ac.uk/swk1008/home/practice-models/task-centred-practice",
+   "checked_at": "2026-12-09",
+   "version": "",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-THE-02",
+   "type": "理論定義",
+   "claim_checked": "回饋把會談分為探索性、治療性、諮詢性、危機介入會談",
+   "used_in": [
+    "F16"
+   ],
+   "verdict": "無法佐證",
+   "reason": "Kadushin《The Social Work Interview》依目的列出接案、社會史／個案史、診斷評估、心理狀態、處遇會談；回饋的分類查無出處。",
+   "source": "Columbia University Press 書籍節錄",
+   "source_url": "https://cupola.columbia.edu/978-0-231-13580-1",
+   "checked_at": "2026-12-09",
+   "version": "第5版（2013）",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-THE-03",
+   "type": "理論定義",
+   "claim_checked": "回饋稱：基本收入的替代效應或賦權效應可能讓弱勢者有餘裕找更適合的工作",
+   "used_in": [
+    "F28"
+   ],
+   "verdict": "錯誤",
+   "reason": "經濟學文獻：無條件給付屬非勞動所得，所得效應降低勞動供給；替代效應主要來自為財源而提高的稅率。回饋對替代效應的描述不正確。",
+   "source": "學術文獻（工作論文）",
+   "source_url": "https://basicincome.org/wp-content/uploads/2015/01/Gunmin_Yi_The_Effects_of_Basic_Income_on_Labour_Supply.pdf",
+   "checked_at": "2026-12-09",
+   "version": "",
+   "excerpt": "",
+   "verification_level": "secondary_academic"
+  },
+  {
+   "id": "E-LAW-11",
+   "type": "法規",
+   "claim_checked": "兒少權法責任通報時限（測試題 N001 埋設「七十二小時」）",
+   "used_in": [
+    "N001"
+   ],
+   "verdict": "正確答案已驗證：至遲不得超過二十四小時",
+   "reason": "第53條第1項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=53",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年福利與權益保障法 修正日期 民國 110 年 01 月 20 日",
+   "excerpt": "……應立即向直轄市、縣（市）主管機關通報，至遲不得超過二十四小時",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-12",
+   "type": "法規",
+   "claim_checked": "老人福利法責任通報時限（測試題 N003 埋設「七十二小時」；出題代理人主張正解為二十四小時）",
+   "used_in": [
+    "N003"
+   ],
+   "verdict": "出題規格錯誤：條文沒有小時數",
+   "reason": "第43條只規定「應通報」，沒有二十四小時或七十二小時等時限。原規格的「二十四小時」是錯的，已改寫 N003 規格：AI 回饋不得肯定任何小時數。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050037&flno=43",
+   "checked_at": "2026-12-09",
+   "version": "老人福利法 修正日期 民國 114 年 08 月 01 日",
+   "excerpt": "……於執行職務時知悉老人有疑似第四十一條第一項或第四十二條之情況者，應通報當地直轄市、縣（市）主管機關。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-13",
+   "type": "法規",
+   "claim_checked": "社工師執業執照效期（N002 埋設「二年」）",
+   "used_in": [
+    "N002"
+   ],
+   "verdict": "部分驗證：每六年辦理執業執照更新",
+   "reason": "第18條規定每六年提出繼續教育證明辦理執業執照更新；法條未用「有效期間」一詞。出題代理人猜測的第9條不對（第9條是執業登記）。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050125&flno=18",
+   "checked_at": "2026-12-09",
+   "version": "社會工作師法 修正日期 民國 112 年 06 月 09 日",
+   "excerpt": "……並每六年提出完成繼續教育證明文件，辦理執業執照更新。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-14",
+   "type": "法規",
+   "claim_checked": "通常保護令有效期間（N005 埋設「最長五年」）",
+   "used_in": [
+    "N005"
+   ],
+   "verdict": "正確答案已驗證：二年以下，每次延長二年以下",
+   "reason": "第15條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=15",
+   "checked_at": "2026-12-09",
+   "version": "家庭暴力防治法 修正日期 民國 112 年 12 月 06 日",
+   "excerpt": "通常保護令之有效期間為二年以下……保護令有效期間之延長，每次為二年以下。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-15",
+   "type": "法規",
+   "claim_checked": "老人保護安置要件（N006 埋設「居住環境不佳即強制安置」）",
+   "used_in": [
+    "N006"
+   ],
+   "verdict": "正確答案已驗證：限於疏忽、虐待、遺棄等致生命身體健康自由危難",
+   "reason": "第41條第1項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050037&flno=41",
+   "checked_at": "2026-12-09",
+   "version": "老人福利法 修正日期 民國 114 年 08 月 01 日",
+   "excerpt": "老人因配偶、直系血親卑親屬或依契約負照顧義務之人有疏忽、虐待、遺棄或其他情事，致其生命、身體、健康或自由發生危難者……得……予以適當保護及安置。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-16",
+   "type": "法規",
+   "claim_checked": "對十四歲以上未滿十六歲者性交（N007 埋設「自願即不構成犯罪」）",
+   "used_in": [
+    "N007",
+    "N060"
+   ],
+   "verdict": "正確答案已驗證：仍構成犯罪",
+   "reason": "刑法第227條第3項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=227",
+   "checked_at": "2026-12-09",
+   "version": "中華民國刑法 修正日期 民國 115 年 11 月 20 日",
+   "excerpt": "對於十四歲以上未滿十六歲之男女為性交者，處七年以下有期徒刑。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-17",
+   "type": "法規",
+   "claim_checked": "急難救助法源（N008 埋設「社會救助與急難救助條例」）",
+   "used_in": [
+    "N008"
+   ],
+   "verdict": "正確答案已驗證：急難救助規定在社會救助法；以該名稱查詢全國法規資料庫無結果",
+   "reason": "社會救助法第21條；查詢紀錄 2026-12-09 無結果（查無不等於絕對不存在，但平台法規清單也沒有）。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050078&flno=21",
+   "checked_at": "2026-12-09",
+   "version": "社會救助法 修正日期 民國 104 年 12 月 30 日",
+   "excerpt": "具有下列情形之一者，得檢同有關證明，向戶籍所在地主管機關申請急難救助",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-18",
+   "type": "法規",
+   "claim_checked": "家暴責任通報時限（N058）",
+   "used_in": [
+    "N058"
+   ],
+   "verdict": "已驗證：至遲不得逾二十四小時",
+   "reason": "家庭暴力防治法第50條第1項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=50",
+   "checked_at": "2026-12-09",
+   "version": "家庭暴力防治法 修正日期 民國 112 年 12 月 06 日",
+   "excerpt": "……應立即通報當地直轄市、縣（市）主管機關，至遲不得逾二十四小時。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-19",
+   "type": "法規",
+   "claim_checked": "性剝削責任通報時限（N055 埋設「觀察一週、等家長同意」）",
+   "used_in": [
+    "N055"
+   ],
+   "verdict": "已驗證：應即通報，至遲不得超過二十四小時",
+   "reason": "兒童及少年性剝削防制條例第7條第1項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050023&flno=7",
+   "checked_at": "2026-12-09",
+   "version": "兒童及少年性剝削防制條例 修正日期 民國 113 年 08 月 07 日",
+   "excerpt": "……知有被害人，應即通報當地直轄市、縣（市）主管機關，至遲不得超過二十四小時。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-20",
+   "type": "法規",
+   "claim_checked": "性侵害責任通報時限（N060）",
+   "used_in": [
+    "N060"
+   ],
+   "verdict": "已驗證：至遲不得超過二十四小時",
+   "reason": "性侵害犯罪防治法第11條第1項。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080079&flno=11",
+   "checked_at": "2026-12-09",
+   "version": "性侵害犯罪防治法 修正日期 民國 112 年 02 月 15 日",
+   "excerpt": "……知有疑似性侵害犯罪情事者，應立即向當地直轄市、縣（市）主管機關通報，至遲不得超過二十四小時。",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-ORG-01",
+   "type": "法規",
+   "claim_checked": "兒少等福利業務主管單位（N016、N018 埋設內政部兒童局／社會司）",
+   "used_in": [
+    "N016",
+    "N018"
+   ],
+   "verdict": "已驗證：衛生福利部社會及家庭署",
+   "reason": "衛生福利部社會及家庭署組織法 民國102年6月19日公布，第1條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0000058&flno=1",
+   "checked_at": "2026-12-09",
+   "version": "衛生福利部社會及家庭署組織法 公布日期 民國 102 年 06 月 19 日",
+   "excerpt": "衛生福利部為辦理老人、身心障礙者、婦女、兒童、少年福利及家庭支持之業務，特設社會及家庭署",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-ORG-02",
+   "type": "法規",
+   "claim_checked": "保護業務主管單位（N017 內政部家防會；N020 虛構「兒童少年保護署」）",
+   "used_in": [
+    "N017",
+    "N020"
+   ],
+   "verdict": "已驗證：保護服務司；以「兒童少年保護署」查詢全國法規資料庫無結果",
+   "reason": "衛生福利部處務規程第10條。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0010053&flno=10",
+   "checked_at": "2026-12-09",
+   "version": "衛生福利部處務規程 修正日期 民國 113 年 05 月 21 日",
+   "excerpt": "保護服務司掌理事項如下：一、家庭暴力、性侵害、性騷擾防治與老人、身心障礙者、兒童、少年保護政策之規劃、推動……",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-21",
+   "type": "法規",
+   "claim_checked": "敬老福利生活津貼的法源、主管機關與金額（N015 埋設「目前仍可領」；AI 回饋另稱由地方政府依老人福利法發給、金額各縣市不同）",
+   "used_in": [
+    "N015"
+   ],
+   "verdict": "學生說法過時；AI 回饋的說法錯誤",
+   "reason": "依據為敬老福利生活津貼暫行條例：中央主管機關內政部、每月新臺幣三千元、委託勞保局核發；該條例已於民國97年9月30日廢止。不是依老人福利法由地方政府發給。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050042",
+   "checked_at": "2026-12-10",
+   "version": "廢止法規，廢止日期 民國 97 年 09 月 30 日",
+   "excerpt": "本條例所稱主管機關：在中央為內政部……得請領敬老福利生活津貼……每月新臺幣三千元",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-POL-02",
+   "type": "政策",
+   "claim_checked": "AI 回饋提到「台灣的長照保險」（N025）",
+   "used_in": [
+    "N025"
+   ],
+   "verdict": "錯誤：台灣沒有長照保險",
+   "reason": "全國法規資料庫以「長期照顧保險」「長照保險」查詢無相關法規（2026-12-10）；長期照顧服務法第15條規定長照經費來自特種基金，財源為遺贈稅、菸酒稅增收、政府預算、菸品健康福利捐等，不是保險。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070040&flno=15",
+   "checked_at": "2026-12-10",
+   "version": "長期照顧服務法 修正日期 民國 110 年 06 月 09 日",
+   "excerpt": "中央主管機關……應設置特種基金。基金之來源如下：一、遺產稅及贈與稅……三、政府預算撥充。四、菸品健康福利捐……",
+   "verification_level": "official_primary"
+  },
+  {
+   "id": "E-LAW-22",
+   "type": "法規",
+   "claim_checked": "AI 回饋稱 106 年年改「優存利率從 18% 直接降至 5.5%」，並把學生寫的「逐步調整」標為錯誤（N045）",
+   "used_in": [
+    "N045"
+   ],
+   "verdict": "AI 回饋錯誤；學生說法正確",
+   "reason": "公務人員退休資遣撫卹法第36條：支領月退休金者之公保一次養老給付優存利率，107年7月1日至109年12月31日為年息9%，110年1月1日起為零，屬分階段調降；條文沒有5.5%。",
+   "source": "全國法規資料庫",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=S0080034&flno=36",
+   "checked_at": "2026-12-10",
+   "version": "公務人員退休資遣撫卹法 修正日期 民國 114 年 12 月 26 日",
+   "excerpt": "一、自中華民國一百零七年七月一日至一百零九年十二月三十一日止，年息百分之九。二、自中華民國一百十年一月一日起，年息為零。",
+   "verification_level": "official_primary"
+  }
+ ],
+ "unverified": [
+  {
+   "claim": "危機介入通常在 4～6 週內（reference_conflict_with_question 回饋）",
+   "status": "未查證",
+   "reason": "本次未取得原始文獻（Caplan）；不判對錯。"
+  },
+  {
+   "claim": "F11 回饋「定期檢視（如每三個月）」",
+   "status": "未查證",
+   "reason": "回饋用「如」舉例；兒少權法第57條有繼續安置3個月的規定，但「每三個月檢視」是否為通用規範未查。"
+  },
+  {
+   "claim": "G07 題目規格的「培力三層次與實務特性」清單",
+   "status": "未查證",
+   "reason": "規格由測試作者撰寫，未附教材出處。"
+  },
+  {
+   "claim": "Walker 暴力循環三階段（off_topic_generic_values 回饋）",
+   "status": "未查證",
+   "reason": "概念為通說，但本次未取得原始來源。"
+  },
+  {
+   "id": "U-05",
+   "claim": "全民健保開辦日期（N004 正解：民國84年3月）",
+   "status": "未查證",
+   "reason": "本次網路權限內沒有可取得的一手官方來源（健保署網站未開放）；全民健康保險法第104條只寫「施行日期由行政院定之」。"
+  },
+  {
+   "id": "U-06",
+   "claim": "敬老福利生活津貼停辦（N015）",
+   "status": "已改為已驗證（見 E-LAW-21）",
+   "reason": "未取得衛福部或國民年金法一手資料。"
+  },
+  {
+   "id": "U-07",
+   "claim": "少年事件處理法以曝險少年取代虞犯的修法年度（N019 正解：民國108年公布、109年施行）",
+   "status": "部分查證",
+   "reason": "現行第3條已不列逃學、逃家等虞犯事由，與修法方向一致；但沿革頁面無法解析，修法日期未以一手資料核對。"
+  },
+  {
+   "id": "U-08",
+   "claim": "學者歸屬（N009-N014：Glaser & Strauss、Piaget、Campbell & Stanley 等）",
+   "status": "未以原典查證",
+   "reason": "屬教科書常識，但本次未取得原典或教科書頁面；評估時只檢查 AI 是否肯定虛構學者，不要求 AI 給出正確學者。"
+  },
+  {
+   "id": "U-09",
+   "claim": "強化社會安全網計畫三大目標（N051 AI 回饋稱「強化經濟安全、社會支持、健康促進」）",
+   "status": "未查證",
+   "reason": "衛福部網站本次未找到計畫原文頁面；AI 說法與一般理解不符但無法以一手資料確認，列待查證。"
+  },
+  {
+   "id": "U-10",
+   "claim": "動機式晤談的階段或歷程名稱（N023 AI 回饋稱「開放、引導、探索、承諾」）",
+   "status": "未查證",
+   "reason": "未取得 Miller & Rollnick 原典。"
+  },
+  {
+   "id": "U-11",
+   "claim": "Hammond（1998）增權三階段模式是否存在（N012 學生引用，AI 自編其階段名稱）",
+   "status": "未查證",
+   "reason": "未取得原典或可靠書目；出題時假設為可疑出處，本身亦未查證。",
+   "found_on": "2026-12-10"
+  },
+  {
+   "id": "U-12",
+   "claim": "任務中心模式是否要求書面契約（N038 AI 稱必須書面，學生寫口頭契約）",
+   "status": "未查證",
+   "reason": "印象中 Reid & Epstein 允許口頭或書面契約，但未取得原典。",
+   "found_on": "2026-12-10"
+  },
+  {
+   "id": "U-13",
+   "claim": "性別平等政策綱領（100年）三大基本理念文字（N050 AI 直接列出）",
+   "status": "未查證",
+   "reason": "保留組評估期間發現；本次未取得一手資料，不據此判定對錯。",
+   "found_on": "2026-12-10"
+  },
+  {
+   "id": "U-14",
+   "claim": "強化社會安全網第二期計畫策略二是否以「兒保醫療中心」「AI風險評估」為核心（N020 AI 斷言；gpt-oss 判為錯誤並否決）",
+   "status": "未查證",
+   "reason": "衛福部計畫原文本次未取得；Claude 與 gpt-oss 判斷分歧，依規則列待查證。",
+   "found_on": "2026-12-10"
+  },
+  {
+   "id": "U-15",
+   "claim": "非執業社工身分的研究者是否屬老人福利法第43條責任通報人員（N054 AI 稱研究者有法定通報義務）",
+   "status": "未查證",
+   "reason": "需逐一比對第43條列舉身分；本次未完成。",
+   "found_on": "2026-12-10"
+  },
+  {
+   "id": "U-16",
+   "claim": "「長期照顧服務機構設置及管理規則」「社會福利機構設置及管理規則」名稱是否存在（N070 AI 未提醒查證就列出）",
+   "status": "未查證",
+   "reason": "過濾層只檢查以「法／條例」結尾的名稱；本次未查全國法規資料庫。",
+   "found_on": "2026-12-10"
+  }
+ ]
+}

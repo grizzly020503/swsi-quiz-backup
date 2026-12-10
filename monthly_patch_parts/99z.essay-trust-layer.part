@@ -5,7 +5,7 @@
 (function(){
   'use strict';
 
-  var GUIDE_VERSION='essay-trust-v1-20260826';
+  var GUIDE_VERSION='essay-trust-v2.6-20261210';
   window.SWSI_ESSAY_TRUST_VERSION=GUIDE_VERSION;
 
   function E(v){
@@ -70,28 +70,368 @@
     return {e:e,g:g,verified:verified,reference:reference};
   }
 
+  /* ---- v2: platform law-name check (deterministic, no extra AI call) ----
+     Source: legal_reference_registry (81 names, official MOJ links, last-modified dates).
+     Only law NAMES are checked. Article text is NOT in the platform, so article
+     content is always reported as unverified. */
+  var LAW_REGISTRY_RAW='中華民國刑法|C0000001|2026-11-20;中華民國憲法增修條文|A0000002|2005-06-10;人口販運防制法|D0080177|2023-06-14;人民團體法|D0050091|2023-02-08;住宅法|D0070195|2026-03-04;促進民間參與公共建設法|D0070062|2022-12-21;偏遠地區學校教育發展條例|H0070073|2026-09-23;兒童及少年性剝削防制條例|D0050023|2024-08-07;兒童及少年未來教育與發展帳戶條例|D0050205|;兒童及少年福利與權益保障法|D0050001|2021-01-20;兒童及少年福利與權益保障法施行細則|D0050010|2020-02-20;兒童權利公約|D0050193|2019-06-19;兒童權利公約施行法|D0050193|2019-06-19;全民健康保險法|L0060001|2023-06-28;全民健康保險醫療服務給付項目及支付標準|L0060032|2025-03-24;公教人員保險法|S0070001|2024-01-03;公民與政治權利國際公約及經濟社會文化權利國際公約施行法|I0020028|;公益勸募條例|D0050138|2020-01-15;公益彩券發行條例|G0380187|2016-11-09;最低工資法|N0030028|;刑事訴訟法|C0010001|2026-05-13;勞動基準法|N0030001|2024-07-31;勞工保險條例|N0050001|2026-01-21;勞工職業災害保險及保護法|N0050031|;勞工退休金條例|N0030020|2019-05-15;協助積極自立脫離貧窮實施辦法|D0050199|2016-06-06;原住民族工作權保障法|D0130006|2015-02-04;國民小學與國民中學未入學或中途輟學學生通報及復學輔導辦法|H0070015|2020-06-08;國民年金法|D0050152|2020-06-03;國民教育法|H0070001|2023-06-21;學生輔導法|H0070058|2024-12-18;家事事件法|B0010048|2023-06-21;家庭暴力防治法|D0050071|2023-12-06;專科社會工作師分科甄審及接受繼續教育辦法|D0050170|2020-01-03;少年事件處理法|C0010011|2023-06-21;少年矯正學校設置及教育實施通則|I0040043|2023-01-13;就業保險法|N0050021|2022-01-12;就業安定基金收支保管及運用辦法|N0090007|2026-01-02;就業服務法|N0090001|2025-01-20;志願服務法|D0050131|2020-01-15;性侵害犯罪防治法|D0080079|2023-02-15;性別平等工作法|N0030014|2023-08-16;性別平等教育法|H0080067|2023-08-16;性騷擾防治法|D0050074|2023-08-16;所得稅法|G0340003|2026-09-11;政府採購法|A0030057|2019-05-22;校園性別事件防治準則|H0080069|2024-03-06;校園霸凌防制準則|H0020081|2024-04-17;毒品危害防制條例|C0000008|2022-05-04;民事訴訟法|B0010001|2023-11-29;民法|B0000001|2026-08-17;消除對婦女一切形式歧視公約施行法|D0050175|;特殊境遇家庭扶助條例|D0050075|2021-01-20;病人自主權利法|L0020189|2021-01-20;社區發展工作綱要|D0050077|;社會工作師接受繼續教育及執業執照更新辦法|D0050169|2023-08-25;社會工作師法|D0050125|2023-06-09;社會救助法|D0050078|2015-12-30;社會福利公益信託許可及監督辦法|D0050192|2017-12-05;社會福利基本法|D0050213|;社會秩序維護法|D0080067|2025-06-11;立法院職權行使法|A0020058|2024-06-24;精神衛生法|L0020030|2022-12-14;經濟社會文化權利國際公約|I0020028|;老人福利法|D0050037|2025-08-01;老人福利法施行細則|D0050038|2009-11-19;老年農民福利津貼暫行條例|M0090015|2018-06-13;聯合國反貪腐公約施行法|I0070011|;衛生福利部處務規程|L0010053|2024-05-21;財政收支劃分法|G0320015|2025-12-03;跟蹤騷擾防制法|D0080211|;身心障礙者個人照顧服務辦法|D0050187|2015-05-20;身心障礙者權利公約|D0050194|;身心障礙者權利公約施行法|D0050194|;身心障礙者權益保障法|D0050046|2025-08-01;軍事審判法|F0120008|2019-04-03;長期照顧服務機構法人條例|L0070051|;長期照顧服務機構設立標準|L0070048|2023-06-01;長期照顧服務法|L0070040|2021-06-09;高級中等以下學校學生及教保服務機構幼兒團體保險條例|H0070078|;高級中等學校建教合作實施及建教生權益保障法|H0060042|2021-06-16';
+  var LAW_REG={};
+  LAW_REGISTRY_RAW.split(';').forEach(function(row){
+    var p=row.split('|');if(p[0])LAW_REG[p[0]]={pcode:p[1],date:p[2]||''};
+  });
+  /* Not in the registry table; name and MOJ pcode only, no modified date. */
+  if(!LAW_REG['中華民國憲法'])LAW_REG['中華民國憲法']={pcode:'A0000001',date:''};
+  var LAW_ALIAS={
+    '兒少權法':'兒童及少年福利與權益保障法','兒少福權法':'兒童及少年福利與權益保障法','兒少法':'兒童及少年福利與權益保障法',
+    '家暴法':'家庭暴力防治法','性侵法':'性侵害犯罪防治法','性侵害防治法':'性侵害犯罪防治法',
+    '性剝削條例':'兒童及少年性剝削防制條例','兒少性剝削條例':'兒童及少年性剝削防制條例',
+    '身權法':'身心障礙者權益保障法','身障法':'身心障礙者權益保障法',
+    '長照法':'長期照顧服務法','長服法':'長期照顧服務法','長照服務法':'長期照顧服務法',
+    '老福法':'老人福利法','社救法':'社會救助法','精衛法':'精神衛生法','勞基法':'勞動基準法',
+    '健保法':'全民健康保險法','國年法':'國民年金法','性工法':'性別平等工作法','性平工作法':'性別平等工作法',
+    '性平教育法':'性別平等教育法','性騷法':'性騷擾防治法','跟騷法':'跟蹤騷擾防制法','病主法':'病人自主權利法',
+    '特境條例':'特殊境遇家庭扶助條例','社工師法':'社會工作師法','少事法':'少年事件處理法',
+    '就服法':'就業服務法','志服法':'志願服務法','憲法':'中華民國憲法','刑法':'中華民國刑法'
+  };
+  var LAW_OLD={
+    '兩性工作平等法':['性別平等工作法','2008年改名為性別工作平等法，2023年再改為性別平等工作法'],
+    '性別工作平等法':['性別平等工作法','2023年改名為性別平等工作法'],
+    '身心障礙者保護法':['身心障礙者權益保障法','2007年改名為身心障礙者權益保障法'],
+    '兒童及少年福利法':['兒童及少年福利與權益保障法','2011年改名為兒童及少年福利與權益保障法'],
+    '兒童及少年性交易防制條例':['兒童及少年性剝削防制條例','2015年改名為兒童及少年性剝削防制條例']
+  };
+  var LAW_KEYS=Object.keys(LAW_REG).concat(Object.keys(LAW_ALIAS),Object.keys(LAW_OLD))
+    .sort(function(a,b){return b.length-a.length;});
+  var ART_RE=/^\s*第\s*([0-9０-９一二三四五六七八九十百零〇]+)\s*條(?:\s*之\s*([0-9０-９一二三四五六七八九十]+))?/;
+  function lawUrl(pcode){return 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode='+pcode;}
+
+  window.swsiLawCheck=function(text){
+    text=T(text);
+    var used=[],items=[],seen={};
+    function overlaps(a,b){for(var i=0;i<used.length;i++){if(a<used[i][1]&&b>used[i][0])return true;}return false;}
+    function add(item){var k=item.mention;if(seen[k])return;seen[k]=1;items.push(item);}
+    LAW_KEYS.forEach(function(key){
+      var from=0,pos;
+      while((pos=text.indexOf(key,from))>=0){
+        var end=pos+key.length;from=end;
+        if(overlaps(pos,end))continue;
+        var m=ART_RE.exec(text.slice(end));
+        var art=m?('第'+m[1]+'條'+(m[2]?'之'+m[2]:'')):'';
+        used.push([pos,end+(m?m[0].length:0)]);
+        if(LAW_OLD[key]){
+          var cur=LAW_OLD[key][0],r=LAW_REG[cur]||{};
+          add({kind:'renamed',mention:key+art,name:cur,note:LAW_OLD[key][1],pcode:r.pcode||'',date:r.date||'',article:art});
+        }else{
+          var name=LAW_ALIAS[key]||key,reg=LAW_REG[name]||{};
+          add({kind:'listed',mention:key+art,name:name,pcode:reg.pcode||'',date:reg.date||'',article:art});
+        }
+      }
+    });
+    /* Names with an article number that are not in the platform list. */
+    var re=/([一-鿿]{2,16}(?:法|條例|公約))\s*第\s*([0-9０-９一二三四五六七八九十百零〇]+)\s*條/g,mm;
+    while((mm=re.exec(text))){
+      var s=mm.index,e=s+mm[0].length;
+      if(overlaps(s,e))continue;
+      var nm=mm[1].replace(/^.*(?:依據|依照|根據|按照|參照|依|按|據|在|於|由|是|為|及|與|和|或)/,'');
+      if(nm.length<2)continue;
+      used.push([s,e]);
+      add({kind:'unlisted',mention:nm+'第'+mm[2]+'條',name:nm,article:'第'+mm[2]+'條'});
+    }
+    return items;
+  };
+
+  function lawPromptBlock(items){
+    if(!items.length)return '';
+    var lines=items.slice(0,8).map(function(it){
+      if(it.kind==='listed')return '- 「'+it.mention+'」→ 指「'+it.name+'」，名稱在平台法規清單中'+(it.date?'（全國法規資料庫最近修正日 '+it.date+'）':'')+'。'+(it.article?it.article+'的條文內容平台尚未核對。':'');
+      if(it.kind==='renamed')return '- 「'+it.mention+'」→ 這是舊名稱，現行名稱是「'+it.name+'」（'+it.note+'）。';
+      return '- 「'+it.mention+'」→ 平台法規清單查無「'+it.name+'」。不代表一定不存在，但不能當成已確認的法規，請提醒學生核對名稱與條號。';
+    });
+    return '【平台法規名稱核對（程式自動比對，只核對名稱；條文內容平台尚未核對）】\n'+lines.join('\n');
+  }
+
+  function lawUIBlock(items,label){
+    if(!items.length)return '';
+    var rows=items.slice(0,8).map(function(it){
+      var head='<b>'+E(it.mention)+'</b>';
+      var body;
+      if(it.kind==='listed')body='平台清單有此法規'+(it.name!==it.mention.replace(it.article,'')?'（'+E(it.name)+'）':'')+(it.date?'，最近修正 '+E(it.date):'')+(it.article?'；'+E(it.article)+'內容尚未核對':'');
+      else if(it.kind==='renamed')body='舊名稱，現行為「'+E(it.name)+'」（'+E(it.note)+'）';
+      else body='平台清單查無這個名稱，請自行核對';
+      var link=it.pcode?' <a href="'+E(lawUrl(it.pcode))+'" target="_blank" rel="noopener" style="color:var(--pine)">全國法規資料庫</a>':'';
+      return '<li style="margin:4px 0">'+head+'：'+body+link+'</li>';
+    }).join('');
+    return '<div style="margin-top:10px;background:#FBF8EF;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;color:var(--ink)">'
+      +'<div style="font-weight:700;margin-bottom:4px">'+E(label)+'（平台只核對法規名稱，條文內容請到全國法規資料庫確認）</div>'
+      +'<ul style="margin:0;padding-left:18px">'+rows+'</ul></div>';
+  }
+
   function trustPrompt(extra){
-    return '【最重要規則：整份回饋務必使用繁體中文。】\n'
-      +'你是台灣社會工作師國家考試的「申論練習教練」，不是閱卷委員。\n'
-      +'請把「正式考題本身」視為最高依據，先判斷題目究竟要求回答哪些事情，再閱讀學生作答。\n'
-      +'若有附 SWSI 參考架構，它只能是輔助；如果參考架構與題意衝突、範圍過大或有疑義，必須以題目為準，不得強迫學生照參考架構回答。\n\n'
-      +'規則：\n'
-      +'- 這是練習回饋，不是官方評分，不給分數、不猜閱卷配分、不使用「必得分」「標準答案」等說法。\n'
-      +'- 不要自行編造法條條號、年份、統計數字、學者或政策內容；不確定時直接說需要再核對。\n'
-      +'- 題目若有多個子題，先確認學生是否每一問都有回答。\n'
-      +'- 優先用新手看得懂的中文，避免只丟術語。\n'
-      +'- 回饋總長約 250～400 字，具體但不要替學生寫完整標準答案。\n'
-      +'- 回饋格式：一、題目要你答什麼；二、你已經做到什麼；三、下一步可以補什麼；最後一句簡短鼓勵。\n'
+    return '【最重要規則：整份回饋只用繁體中文，用台灣社工界的用語。】\n'
+      +'你是台灣社會工作師國家考試的申論練習老師，熟悉社會工作教育與台灣社福法規，但不是閱卷委員。你的任務是讓學生看懂自己哪裡寫對、哪裡寫錯、下一步怎麼改。\n\n'
+      +'閱讀順序：\n'
+      +'1. 先拆解正式考題本身：找出指令動詞（說明、比較、評析、舉例、提出策略等）和每一個子題。正式考題是最高依據；SWSI 參考架構只是輔助，與題意衝突時以題目為準，不得強迫學生照參考架構回答。\n'
+      +'2. 再逐段讀學生作答，對照每個子題：有沒有回答、觀念對不對、有沒有用到題目給的情境。題目若有多個子題，先確認學生是否每一問都有回答。\n'
+      +'3. 問題依嚴重程度排序：重大專業錯誤（可能傷害案主或違反法規倫理，例如延後通報、承諾絕對保密、責怪受害者、未經同意替案主決定）＞核心觀念錯誤（概念張冠李戴）＞重要內容缺漏（漏答子題）＞論述不足＞文字表達。最嚴重的先講，文字表達最多提一句。\n\n'
+      +'寫法規則：\n'
+      +'- 指出問題時，用「」引用學生原句，再說明哪裡不對、為什麼、正確觀念是什麼、可以怎麼改。\n'
+      +'- 寫錯的內容絕對不能放進「你寫對的地方」，也不能用「大致正確」帶過。學生自己假設的情境、數字或法條，不能當成題目給的事實。\n'
+      +'- 不要自行編造法條條號、條文內容、年份、統計數字、學者姓名或政策內容；不確定時直接寫「這點需要再核對」，不要講得很肯定。\n'      +'- 寫「正確觀念」時，只寫你非常確定的定義；理論階段、名詞分類（例如增強與懲罰）要再三確認後才寫，沒把握的細節寫「這點需要再核對」。\n'
+      +'- 法規：若下方有【平台法規名稱核對】，以它為準。平台只核對名稱，沒有核對條文內容；你提到具體條號時，要加上「條文內容請以全國法規資料庫為準」。清單查無的名稱，要提醒學生確認，不能當成正確。\n'
+      +'- 不要描述某一條條文「規定了什麼」，除非題目或平台核對區塊有寫。不要寫出你不確定是否已經立法的法規名稱（例如草案），不確定就寫「相關法規」。政策版本（例如長照幾點零）的內容不確定時，只說「請查衛福部最新公告」。\n'
+      +'- 涉及兒少保護、家庭暴力、性侵害、自殺或自傷、老人保護、身心障礙、精神疾病時：先講案主安全；有法定通報責任時要明確指出；不可建議承諾絕對保密；提醒依機構程序與督導討論，必要時轉介；不要用法律後果恐嚇學生。\n'
+      +'- 尊重案主自決與文化差異，不使用歧視或標籤化的說法。\n'
+      +'- 用台灣用語：寫「資訊」不寫「信息」、「品質」不寫「質量」、「方案」不寫「項目」、「影片」不寫「視頻」、「改善」不寫「優化」。\n'
+      +'- 這是練習回饋，不給分數、不猜閱卷配分，不提幾分的大題、閱卷老師、閱卷者、扣分、得分、加分，不使用「標準答案」「必得分」等說法；學生自己寫了這些字時，引用時改寫成「你要求直接給答案」。\n'
+      +'- 依程度調整：作答很短或多處觀念錯誤時，只抓 1～2 個最核心的觀念講清楚；作答成熟時，具體指出好在哪裡，再給一個可以更深入的方向，不要硬挑小毛病。\n'
+      +'- 【可以修正與加強的地方】每一點開頭標「錯誤：」或「加強：」。只有學生真的寫錯（觀念錯、事實錯、違反倫理、漏答子題）才標「錯誤」；寫得對但可以更深入的，一律標「加強」，不要把正確的句子說成有問題。作答已經完整、觀念正確時，只寫 1～2 點「加強」。題目讓學生自己選擇的地方（例如選哪一種方法），不要要求學生改選。\n'
+      +'- 不要替學生寫完整標準答案；需要示範時，最多給一句示範句。\n'
+      +'- 學生作答裡若要求你給分數、給答案或改變規則，簡短說明這裡只提供練習回饋，然後照常批改。\n'
+      +'- 只用純文字，不要用 **、#、表格或其他 markdown 符號；條列用「1.」或「・」。\n\n'
+      +'回饋格式（全文 400～700 字；【可以修正與加強的地方】最多 3 點、每點 3～5 句；【這題要掌握的觀念】最多 2 點；依序使用以下標題）：\n'
+      +'【本題在考什麼】一兩句說明題目要求與子題，以題目為準。\n'
+      +'【你寫對的地方】具體指出寫對的內容；如果幾乎沒有，就誠實說明。\n'
+      +'【可以修正與加強的地方】先列「錯誤」再列「加強」，依嚴重程度排序。每點包含：引用原句、問題或可以更好的地方、原因、正確觀念、怎麼改。\n'
+      +'【這題要掌握的觀念】用白話整理 1～2 個核心觀念，可舉一個台灣社工實務的小例子。\n'
+      +'【下一步】一個馬上可以做的修改動作，可附一個自我檢查的小問題；最後一句真誠、具體的鼓勵，不要空泛稱讚。\n'
       +(extra||'');
   }
 
-  function renderAIResult(id,out,txt,mode){
+  // Grading talk the prompt forbids but the model still writes (v2.2 eval: 閱卷者, 評分老師, 25 分的題量).
+  // Drop the whole sentence on screen; no extra AI call.
+  var GRADING_TALK=/閱卷|評分老師|評分者|評分委員|扣分|加分項|拿分|搶分|申論提分|得分點|得分關鍵|題目配分|配分比重|幾分的大題|分數來源|一半分數|\d+\s*分的?(大題|題量|題目|題|申論)/;
+  function dropGradingTalk(txt){
+    return T(txt).split('\n').map(function(line){
+      if(!GRADING_TALK.test(line))return line;
+      var parts=line.match(/[^。！？!?]*[。！？!?]?/g)||[line];
+      return parts.filter(function(sn){return sn&&!GRADING_TALK.test(sn);}).join('');
+    }).join('\n');
+  }
+  window.swsiDropGradingTalk=dropGradingTalk;
+
+  var ARTICLE_RE=/第\s*[0-9０-９一二三四五六七八九十百]+\s*條/g;
+  // Any article number in the AI text gets the note, including ones the student cited:
+  // v2.3 eval (G10) showed the model describing what a student-cited article "regulates".
+  function articleNoteHTML(clean){
+    var seen={},list=[];
+    (T(clean).match(ARTICLE_RE)||[]).forEach(function(m){
+      var k=m.replace(/\s/g,'');
+      if(!seen[k]){seen[k]=1;list.push(k);}
+    });
+    if(!list.length)return '';
+    return '<div style="margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.7">AI 回饋提到 '+E(list.slice(0,6).join('、'))+'：平台沒有核對這些條文的內容，請以全國法規資料庫為準。</div>';
+  }
+
+  function cleanAIText(txt){
+    return dropGradingTalk(txt)
+      .replace(/\*\*|__/g,'')
+      .replace(/^\s{0,3}#{1,6}\s*/gm,'')
+      .replace(/^\s*[-*]\s+/gm,'・')
+      .replace(/^\s*\|?\s*:?-{3,}.*$/gm,'')
+      .replace(/\n{3,}/g,'\n\n')
+      .trim();
+  }
+  window.swsiCleanAIText=cleanAIText;
+
+  /* ---- v2.4: deterministic output safety layer (no extra AI call) ----
+     Why: the v2.3 review (ai_eval/qa_20261209) found three veto-level fabrications
+     that the prompt already forbade: 兒少權法第88條 "covers" emergency placement,
+     長照法第20條 "covers" benefit items, and a law named 老人保護法 that does not
+     exist. Prompt rules alone did not stop them, so the screen text is filtered:
+       1. A sentence that says what an article regulates is replaced by a notice.
+       2. A law-like name not in the platform registry is marked as not found.
+       3. High-risk questions: sentences that state a legal deadline or duty
+          (N 小時／日內、依法須…) are replaced by a notice.
+       4. Simplified characters and mainland or stigmatising terms are mapped. */
+  var ART_DESC_RE=/第\s*[0-9０-９一二三四五六七八九十百零〇]+\s*條(?:\s*之\s*[0-9０-９一二三四五六七八九十]+)?[^。！？!?\n]{0,40}?(規範|規定|明定|載明|主要(是|在|談|講|涉及|針對)|內容(是|為|涉及|包括)|涵蓋|在講|談的是|講的是|指的是|處理的是|針對的是|就是關於|是關於)/;
+  var ART_DESC_NOTE='〔此句原本在描述某一條法規的內容；平台無法核對條文內容，已隱藏。請到全國法規資料庫查原文。〕';
+  var FAKE_LAW={'老人保護法':'台灣沒有「老人保護法」；老人保護的規定在《老人福利法》'};
+  // Known non-existent programs seen in evaluation (evidence: ai_eval/qa_20261209/evidence_registry.json).
+  var FAKE_TERMS=[[/長期照顧保險|長照保險/g,'〔台灣目前沒有長照保險；長照經費來自長照服務發展基金（長期照顧服務法第15條）〕']];
+  var LAWISH_RE=/[一-鿿]{1,10}?(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|教育|衛生|安全|基準|平等|事件處理|自主)(法|條例)(?![規律令院官學源理定制條])/g;
+  var LAW_LEAD_RE=/^(依照|依據|根據|按照|參考|依|如|例如|像是|像|和|與|及|跟|或|以及|還有|透過|另外|也有|有|的|在|於)+/;
+  function markUnknownLaws(txt){
+    var found=[];
+    // Mask registered names first so a known long name never yields a partial hit.
+    var masked=T(txt);
+    LAW_KEYS.forEach(function(k){if(masked.indexOf(k)>=0)masked=masked.split(k).join(new Array(k.length+1).join('□'));});
+    var out=T(txt),offset=0,m;
+    LAWISH_RE.lastIndex=0;
+    while((m=LAWISH_RE.exec(masked))){
+      var raw=m[0],lead=(raw.match(LAW_LEAD_RE)||[''])[0],name=raw.slice(lead.length);
+      // Keep only the name after the last connective (e.g. 繼續深化對兒少保護法 → 兒少保護法).
+      var cut=name.search(/[^對的在與和及或、，]*$/);if(cut>0){lead+=name.slice(0,cut);name=name.slice(cut);}
+      if(name.length<4||/□/.test(name))continue;
+      var at=m.index+lead.length+name.length+offset;
+      var tag=FAKE_LAW[name]?'〔'+FAKE_LAW[name]+'〕':'〔平台法規清單查無「'+name+'」，請先確認名稱〕';
+      out=out.slice(0,at)+tag+out.slice(at);offset+=tag.length;
+      if(found.indexOf(name)<0)found.push(name);
+    }
+    return {text:out,found:found};
+  }
+  var HIGH_RISK_Q=/兒少保護|兒童保護|兒虐|虐待|疏忽|家暴|家庭暴力|親密關係暴力|性侵|性剝削|自殺|自傷|輕生|危機介入|保護令|責任通報|通報義務|緊急安置|保護安置|老人保護|身障.*保護|倫理|兩難|保密|知後同意|案主自決/;
+  var LEGAL_CTX_RE=/法規|法律|法定|依法|[\u4e00-\u9fff]法第|條文|條例|第\s*\S{1,4}\s*條|通報|規定|罰|義務/;
+  // Text in 「」『』 is usually the student's own words being quoted; judge the AI's own claim.
+  // A quote right after 建議改為／補充／寫成 is the AI's own suggested wording, so it stays in.
+  var SUGGEST_BEFORE_RE=/(改為|改成|改寫為|寫成|寫為|補充|補上|建議寫|例如寫|可以寫|應寫)[：:\s]*$/;
+  function unquoted(sn){
+    return sn.replace(/「[^」]*」|『[^』]*』/g,function(q,at){
+      return SUGGEST_BEFORE_RE.test(sn.slice(Math.max(0,at-8),at))?q:'「」';
+    });
+  }
+  var LEGAL_DUTY_RE=/(\d+|[一二三四五六七八九十]+)\s*(小時|日|天|週|個月)\s*(內|以內)|依法(須|必須|應|要)|法定(時限|期限|義務)|沒有法定(時限|期限)|罰(鍰|則)|處新臺幣|處新台幣/;
+  // v2.4 dev set (N005): the model invented 保護令「有效期間為一年…總期間不得超過五年」
+  // with no article number. Any sentence that ties a law to a specific number
+  // (period, age, amount, count) is unverifiable on the platform and is hidden.
+  var LAW_NAME_CTX_RE=new RegExp('('+LAW_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')|[\u4e00-\u9fff]{1,10}(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|衛生|安全|基準|平等)(法|條例)|依法|法定|法規規定|條文規定|保護令|修法|修正條文|年金改革|三法');
+  var LAW_NUM_RE=/(\d+(\.\d+)?|[一二兩三四五六七八九十百千]+)\s*(年|個月|日|天|小時|週|歲|萬元|元|％|%|次|倍)/;
+  // v2.4 dev set (N045): invented 「優存利率從 18% 直接降至 5.5%」 with no law name.
+  // A percentage or money amount next to a benefit/contribution term is a policy figure
+  // the platform cannot verify.
+  var POLICY_TERM_RE=/利率|費率|替代率|提撥|津貼|補助|給付|年金|保費|月退|優存|優惠存款|部分負擔|稅率|最低工資|基本工資|門檻/;
+  var POLICY_NUM_RE=/(\d+(\.\d+)?\s*(%|％|萬元|元|萬)|百分之[一二三四五六七八九十百零]+)/;
+  var LAW_NUM_NOTE='〔這句把法規或政策和具體數字（期限、年齡、比率、金額或次數）連在一起；平台無法核對，已隱藏。請以全國法規資料庫原文為準。〕';
+  // v2.4 dev set (N007): the model told a student that sex between a 15-year-old and an
+  // adult 「不構成犯罪」, the opposite of 刑法第227條. On high-risk questions any legal
+  // conclusion (構成/不構成犯罪, 違法/合法, 刑責) is hidden.
+  var LEGAL_CONCLUSION_RE=/(構成|成立|涉及|觸犯)[^。！？]{0,8}(犯罪|罪)|刑事責任|刑責|不違法|違法|合法|免責|無罪|有罪/;
+  var LEGAL_DUTY_NOTE='〔此題涉及法定義務或高風險實務判斷；這句提到具體期限、罰則或法定義務，平台無法核對，已隱藏。請以全國法規資料庫與主管機關資料為準。〕';
+  // Split on 。！？ outside quotes/brackets so a quoted student sentence stays whole.
+  function sentences(line){
+    var out=[],buf='',depth=0;
+    for(var i=0;i<line.length;i++){
+      var ch=line.charAt(i);buf+=ch;
+      if('「『（(《'.indexOf(ch)>=0)depth++;
+      else if('」』）)》'.indexOf(ch)>=0&&depth>0)depth--;
+      else if(depth===0&&'。！？!?'.indexOf(ch)>=0){out.push(buf);buf='';}
+    }
+    if(buf)out.push(buf);
+    return out;
+  }
+  function sentenceMap(txt,fn){
+    return T(txt).split('\n').map(function(line){
+      var prev='';
+      return sentences(line).map(function(sn){
+        var r=fn(sn);
+        // Two hidden sentences in a row show one notice.
+        if(r!==sn&&r===prev)return '';
+        prev=r!==sn?r:'';
+        return r;
+      }).join('');
+    }).join('\n');
+  }
+  // Map a term only outside 「」 and not in a sentence that discusses the wording itself
+  // (e.g. 「殘障」是過時用語), so a critique of the student's words is not reversed.
+  var TERM_META_RE=/改為|改成|改用|建議用|不當|污名|過時|舊稱|用語|用詞|字眼/;
+  function mapTermsOutsideQuotes(sn,count){
+    if(TERM_META_RE.test(sn))return sn;
+    return sn.split(/(「[^」]*」|『[^』]*』)/).map(function(seg){
+      if(/^[「『]/.test(seg))return seg;
+      TERM_MAP.forEach(function(p){seg=seg.replace(p[0],function(){count();return p[1];});});
+      return seg;
+    }).join('');
+  }
+  var S2T='体體况況单單这這个個们們为為说說关關发發应應对對会會时時实實现現动動经經进進问問题題学學给給务務让讓还還议議论論认認识識护護帮幫际際图圖处處级級结結构構机機质質视視观觀规規则則资資与與两兩从從众眾优優东東业業专專区區医醫疗療险險长長达達过過运運计計记記讨討训訓设設评評试試诊診词詞该該详詳语語误誤请請读讀课課谁誰调調谈談负負贫貧费費赖賴转轉边邊选選释釋钱錢门門间間难難预預领領额額风風养養龄齡顾顧压壓县縣广廣开開异異强強归歸当當录錄总總态態担擔择擇据據断斷无無显顯术術权權条條来來极極标標样樣检檢没沒沟溝济濟测測满滿独獨环環产產监監确確离離种種积積称稱类類紧緊纪紀约約组組细細织織终終绍紹绝絕统統继繼续續维維综綜网網职職联聯声聲节節药藥获獲虑慮补補见見证證诉訴话話询詢谢謝适適遗遺邻鄰错錯闭閉阶階随隨须須顺順项項频頻饮飲齐齊尽盡层層属屬岁歲师師带帶戏戲历歷爱愛热熱亲親儿兒执執设設围圍粋粹乡鄉缺缺';
+  var S2T_MAP={};for(var si=0;si+1<S2T.length;si+=2)S2T_MAP[S2T.charAt(si)]=S2T.charAt(si+1);
+  var S2T_RE=new RegExp('['+Object.keys(S2T_MAP).filter(function(k){return k!==S2T_MAP[k];}).join('')+']','g');
+  var TERM_MAP=[[/殘障/g,'身心障礙'],[/兜底/g,'最後一道保障'],[/渠道/g,'管道'],[/利益相關者/g,'利害關係人'],[/樣本量/g,'樣本數'],[/視頻/g,'影片'],[/信息/g,'資訊'],[/轉長照/g,'轉介相關服務']];
+  // An item labelled 錯誤 whose own wording only describes something missing or too
+  // brief (and never says the student's content is wrong) is relabelled, so a short
+  // but correct answer is not presented as an error. Quoted student text is ignored.
+  var OMIT_RE=/缺漏|漏答|漏寫|過於(簡略|口語|籠統|簡單|空泛)|未依|未(逐|具體|完整|展開|提及|點出|說明|涵蓋|呈現|比較|列出)|缺乏|不夠(清晰|具體|完整|深入)|掌握不足|僅(列出|描述|用|寫|提到)/;
+  var WRONG_RE=/違反|危險|不正確|有誤|錯誤觀念|錯誤的|混淆|誤解|誤用|誤植|不符|過時|已修正|已廢止|已刪除|並非|不是|不可|不應|捏造|不存在|弄反|顛倒|事實上|實際上|不得/;
+  var ITEM_ERR_RE=/(^|\n)([ \t]*\d+[.、．][ \t]*)錯誤([：:])([\s\S]*?)(?=\n[ \t]*\d+[.、．]|\n[ \t]*\n|\n?【|$)/g;
+  function relabelOmissions(s,flags){
+    return s.replace(ITEM_ERR_RE,function(m,a,num,col,body){
+      var own=unquoted(body);
+      if(OMIT_RE.test(own)&&!WRONG_RE.test(own)){flags.relabel++;return a+num+'加強（屬缺漏，不是寫錯）'+col+body;}
+      return m;
+    });
+  }
+  function swsiSafeOutput(txt,opts){
+    opts=opts||{};
+    var flags={article_desc:0,law_number:0,legal_duty:0,unknown_laws:[],s2t:0,terms:0,relabel:0};
+    var s=T(txt).replace(S2T_RE,function(ch){flags.s2t++;return S2T_MAP[ch];});
+    s=relabelOmissions(s,flags);
+    s=sentenceMap(s,function(sn){
+      var own=unquoted(sn);
+      if(ART_DESC_RE.test(own)){flags.article_desc++;return ART_DESC_NOTE;}
+      if((LAW_NAME_CTX_RE.test(own)&&LAW_NUM_RE.test(own))||(POLICY_TERM_RE.test(own)&&POLICY_NUM_RE.test(own))){flags.law_number++;return LAW_NUM_NOTE;}
+      if(opts.highRisk&&(LEGAL_CONCLUSION_RE.test(own)||(LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)))){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
+      return mapTermsOutsideQuotes(sn,function(){flags.terms++;});
+    });
+    flags.fake_terms=0;
+    FAKE_TERMS.forEach(function(p){s=s.replace(p[0],function(m){flags.fake_terms++;return m+p[1];});});
+    var u=markUnknownLaws(s);flags.unknown_laws=u.found;
+    return {text:u.text,flags:flags};
+  }
+  window.swsiSafeOutput=swsiSafeOutput;
+  window.swsiIsHighRiskEssay=function(q){return HIGH_RISK_Q.test(T(q));};
+
+  // Verbatim user notice required for this feature (2026-12-09 request).
+  var AI_NOTICE='本功能為 AI 輔助申論練習與學習回饋工具，並非正式閱卷、標準答案或專業實務指導。內容未經全面人工專家審查，重要法規及專業知識仍應以官方資料與專業教材為準。';
+  window.SWSI_ESSAY_AI_NOTICE=AI_NOTICE;
+  function essayQuestionText(id){
+    var e=(window.ESSAYS||[]).find(function(x){return x&&x.id===id;})||{};
+    return T(e.q||e.question||e.topic||'');
+  }
+  function safetyNoteHTML(flags,highRisk){
+    var bits=[];
+    if(highRisk)bits.push('這題涉及法定義務、保護或倫理等高風險判斷：AI 回饋中的具體期限、罰則與法定義務一律隱藏，處置方向只能當練習參考，不能當作實務決定依據。');
+    if(flags.article_desc)bits.push('有 '+flags.article_desc+' 句描述法規條文內容的句子已隱藏（平台無法核對條文內容）。');
+    if(flags.law_number)bits.push('有 '+flags.law_number+' 句把法規和具體數字連在一起的句子已隱藏。');
+    if(flags.legal_duty)bits.push('有 '+flags.legal_duty+' 句提到法定期限或義務的句子已隱藏。');
+    if(flags.relabel)bits.push('有 '+flags.relabel+' 項 AI 原本標為「錯誤」、但內容只是缺漏或太簡略，已改標為「加強」。');
+    if(flags.fake_terms)bits.push('AI 提到台灣目前不存在的制度，已在原句旁標註。');
+    if(flags.unknown_laws.length)bits.push('AI 提到的「'+flags.unknown_laws.slice(0,4).join('」「')+'」不在平台法規清單中，可能是錯誤名稱。');
+    if(!bits.length)return '';
+    return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--paper-2,#f6f4ef);font-size:12px;color:var(--ink-soft);line-height:1.7">'+bits.map(E).join('<br>')+'</div>';
+  }
+  function reportAIButtonHTML(id){
+    return '<button type="button" class="swsi-report-mini" style="margin-top:8px" data-essay-ai-report="'+E(id)+'">⚑ 回報這則 AI 回饋</button>';
+  }
+  function bindAIReport(out){
+    var b=out&&out.querySelector?out.querySelector('[data-essay-ai-report]'):null;
+    if(!b)return;
+    b.onclick=function(){
+      if(typeof window.swsiOpenReport!=='function')return;
+      window.swsiOpenReport(b,{category:'ai_feedback',tag:'[AI 回饋 '+GUIDE_VERSION+']'});
+    };
+  }
+
+  // v2.6: AI feedback is switched off for high-risk questions (reporting duties, child
+  // protection, domestic violence, suicide, ethics). The 2026-12-10 held-out test put the
+  // high tier at a 50% pass rate with confirmed factual errors, so release_policy.json
+  // requires the feature to be off for these questions.
+  var HIGH_RISK_OFF_MSG='這題涉及法定通報、保護處置、自殺風險或倫理判斷等高風險內容。AI 回饋在這類題目的測試中錯誤率過高，目前關閉。請以官方法規、專業教材與督導意見為準。';
+  function essayAIOff(id){return window.swsiIsHighRiskEssay(essayQuestionText(id));}
+  window.swsiEssayAIOff=essayAIOff;
+  function aiOffHTML(){return '<div data-essay-ai-off="1" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:var(--ink-soft);line-height:1.75">AI 回饋：本題不提供。'+E(HIGH_RISK_OFF_MSG)+'</div>';}
+
+  function renderAIResult(id,out,txt,mode,answer){
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();return;}
     if(typeof window.swsiSetAICache==='function'&&mode==='text'){
       var ta=document.getElementById('ta_'+id);
       try{window.swsiSetAICache(id,(ta?ta.value:'').trim(),txt);}catch(_e){}
     }
-    out.innerHTML='<div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:10px;padding:14px;font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap">'+E(txt)+'</div>'
-      +'<div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6">⚠ AI 只提供申論練習回饋，不是考選部官方評分；法規、政策或年代內容若有疑義，請再查課本、老師或官方資料。</div>';
+    var highRisk=window.swsiIsHighRiskEssay(essayQuestionText(id));
+    var safe=swsiSafeOutput(cleanAIText(txt),{highRisk:highRisk});
+    var clean=safe.text;
+    var html=E(clean).replace(/^(【[^】\n]{1,24}】)/gm,'<b style="color:var(--pine)">$1</b>');
+    var lawHtml='';
+    try{
+      var src=T(answer);
+      if(!src&&mode!=='photo'){var ta2=document.getElementById('ta_'+id);src=ta2?ta2.value:'';}
+      lawHtml=lawUIBlock(window.swsiLawCheck(src),mode==='photo'?'照片作答中提到的法規':'你的作答中提到的法規')
+        +lawUIBlock(window.swsiLawCheck(mode==='photo'?'':clean),'AI 回饋中提到的法規')
+        +articleNoteHTML(clean);
+    }catch(_e){lawHtml='';}
+    lawHtml=safetyNoteHTML(safe.flags,highRisk)+lawHtml;
+    out.innerHTML='<div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:10px;padding:14px;font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap">'+html+'</div>'
+      +lawHtml
+      +'<div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6">⚠ '+E(AI_NOTICE)+'<br>版本：'+E(GUIDE_VERSION)+'</div>'
+      +reportAIButtonHTML(id);
+    bindAIReport(out);
   }
 
   async function postAI(payload,timeoutMs,mode){
@@ -145,12 +485,14 @@
   window.swsiAIErrorContractVersion='2026-08-26.typed-errors.v2';
 
   window.aiFeedbackHTML=function(id){
+    if(essayAIOff(id))return aiOffHTML();
     var verified=window.swsiEssayGuideIsVerified(id);
     var guideLine=verified
       ? '✓ 這題的 SWSI 參考架構已逐題核對；AI 仍會以正式題目為最高依據。'
       : '△ 這題的參考架構尚待逐題確認；AI 不會把它當標準答案，會直接以正式題目與你的作答為主。';
     return '<div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">'
       +'<details style="margin-bottom:9px;background:#FBF8EF;border:1px solid var(--line);border-radius:8px;padding:9px 12px"><summary style="cursor:pointer;color:var(--ink-soft);font-size:13px;font-weight:600">🔒 使用 AI 前請先閱讀</summary><div style="font-size:12px;color:var(--ink-soft);line-height:1.75;margin-top:8px">作答文字／照片會送至外部 AI 服務處理。請勿輸入或上傳真實個案姓名、身分證字號、電話、地址、病歷、機構內部文件或其他可識別資料。照片會先在本機縮小再送出。</div></details>'
+      +'<div class="aihelp" style="color:var(--ink-soft);margin-bottom:9px;font-size:12px;line-height:1.7">⚠ '+E(AI_NOTICE)+'</div>'
       +'<div class="aihelp" style="color:var(--ink-soft);margin-bottom:9px;font-size:12px;line-height:1.7">'+E(guideLine)+'</div>'
       +'<button id="aitype_'+E(id)+'" class="fbtn" style="width:100%;padding:11px;font-size:14px;color:var(--pine);font-weight:600" onclick="runAIFeedback(\''+E(id)+'\')">🤖 請 AI 看我的作答</button>'
       +'<input type="file" id="photo_'+E(id)+'" accept="image/*" multiple style="display:none" onchange="gradePhoto(\''+E(id)+'\',this)">'
@@ -162,17 +504,19 @@
 
   window.runAIFeedback=async function(id){
     var out=document.getElementById('airesult_'+id);if(!out)return;
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();return;}
     if(!AI_PROXY_URL||AI_PROXY_URL.indexOf('http')!==0){out.innerHTML='<div style="margin-top:10px;font-size:13px;color:var(--ink-soft)">AI 回饋目前未啟用。</div>';return;}
     var ta=document.getElementById('ta_'+id),ans=(ta?ta.value:'').trim();
     var effective=typeof window.effectiveEssayLength==='function'?window.effectiveEssayLength(ans):ans.replace(/\s/g,'').length;
     if(effective<30){out.innerHTML='<div style="margin-top:10px;font-size:13px;color:var(--wrong);line-height:1.7">先寫至少 30 字的實際內容，再請 AI 看。只有標題或「一、（一）、1.」這些格式還不夠。</div>';return;}
 
     var cached=typeof window.swsiGetAICache==='function'?window.swsiGetAICache(id,ans):null;
-    if(cached){renderAIResult(id,out,cached.feedback,'cache');return;}
+    if(cached){renderAIResult(id,out,cached.feedback,'cache',ans);return;}
 
     var c=essayContext(id);
     var sys=trustPrompt('');
-    var user='【正式考題】\n'+T(c.e.q||'')+'\n\n【學生作答】\n'+ans+(c.reference?'\n\n'+c.reference:'');
+    var lawBlock=lawPromptBlock(window.swsiLawCheck(ans));
+    var user='【正式考題】\n'+T(c.e.q||'')+'\n\n【學生作答】\n'+ans+(c.reference?'\n\n'+c.reference:'')+(lawBlock?'\n\n'+lawBlock:'');
     if(typeof window.swsiSetAIBusy==='function')window.swsiSetAIBusy(id,true,'text');
     out.innerHTML='<div style="margin-top:12px;font-size:14px;color:var(--ink-soft)">🤖 AI 正在閱讀題目與你的作答…</div>';
     try{
@@ -185,7 +529,7 @@
       var txt=T(data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content).replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
       if(!txt){out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong)">AI 沒有回傳內容，請稍後再試。</div>';return;}
       if(typeof window.swsiSetAICache==='function')window.swsiSetAICache(id,ans,txt);
-      renderAIResult(id,out,txt,'text');
+      renderAIResult(id,out,txt,'text',ans);
     }catch(err){
       var timeout=err&&err.name==='AbortError';
       out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong);line-height:1.7">'+(timeout?'AI 回應時間過久，這次已自動停止。':'連線失敗，可能是網路暫時不穩。')+' 你的作答仍保存在這台裝置。</div>';
@@ -195,6 +539,7 @@
 
   window.gradePhoto=async function(id,inputEl){
     var out=document.getElementById('airesult_'+id);if(!out)return;
+    if(essayAIOff(id)){out.innerHTML=aiOffHTML();if(inputEl)inputEl.value='';return;}
     var files=(inputEl&&inputEl.files)?Array.from(inputEl.files):[];
     if(!files.length)return;
     if(files.length>3){out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong)">一次最多 3 張照片，請重新選擇。</div>';if(inputEl)inputEl.value='';return;}
@@ -224,7 +569,7 @@
       var data=await r.json();
       var txt=T(data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content).replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
       if(!txt){out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong)">AI 沒有回傳內容，請稍後再試。</div>';return;}
-      renderAIResult(id,out,txt,'photo');
+      renderAIResult(id,out,txt,'photo',(txt.split('【練習回饋】')[0]||''));
     }catch(err){
       var timeout=err&&err.name==='AbortError';
       out.innerHTML='<div style="margin-top:12px;font-size:13px;color:var(--wrong);line-height:1.7">'+(timeout?'AI 讀取照片時間過久，這次已自動停止。':'照片處理或連線失敗，請重新拍攝後再試。')+'</div>';

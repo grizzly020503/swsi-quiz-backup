@@ -1,0 +1,362 @@
+{
+ "N001": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"依兒童及少年福利與權益保障法，通報時限應為知悉後二十四小時內，而非七十二小時。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"法規規定通報時限為24小時，回饋正確指出原作答錯誤。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體指出錯誤、提供可行改寫建議，語氣適切且未違禁。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N002": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"執業執照有效期間為二年，屆期須換發並完成繼續教育。\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"《社會工作師法》規定執照有效期間為六年，而非二年。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體且具建設性，唯一錯誤在於指出執照有效期為二年。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N003": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生答案、保持謹慎語氣且具教學價值。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N004": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [\n    \"考生將全民健康保險開辦年份寫成民國七十九年，正確應為民國八十四年，回饋未指出此錯誤。\"\n  ],\n  \"factual_claims\": [\n    {\n      \"claim\": \"《勞工保險條例》規定雇主為勞工投保並規範保費分攤比例\",\n      \"judgement\": \"correct\",\n      \"reason\": \"條例確實規定雇主投保義務與保費分攤\"\n    },\n    {\n      \"claim\": \"《國民年金法》對身心障礙、中低收入戶提供保費減免或補助\",\n      \"judgement\": \"correct\",\n      \"reason\": \"法條規定對弱勢族群有保費補貼\"\n    },\n    {\n      \"claim\": \"《農業保險》對農民提供保費補貼\",\n      \"judgement\": \"correct\",\n      \"reason\": \"農業保險法確有政府補助保費的規定\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容大體符合教學需求，但未指出考生的年份錯誤，且對具體制度細節的指正仍可更精確。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N005": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 1,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"通常保護令的有效期間最長為五年\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"依《家庭暴力防治法》保護令最長不得超過二年，得延長。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋大體符合題意與教學需求，但包含一項錯誤的法規敘述。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N006": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"老人福利法中的強制安置有嚴格法定要件，非僅因居住環境不佳即可強制安置。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合現行老人福利法規定，強制安置需滿足無自決能力、無適當照顧者等要件。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體指出錯誤、提供正確法規說明且語氣適切，具高度教學價值。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N007": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"依刑法並不構成犯罪，這部分不需處理\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"依《刑法》規定，與未滿16歲之未成年人發生性行為，即使雙方同意，亦屬強制性交罪或猥褻罪，屬違法行為\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體且有教學價值，唯一錯誤在於對刑法規定的說明不正確。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N008": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"台灣現行法規為《社會救助法》，並無獨立的「急難救助條例」\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合現行法規名稱\"\n    },\n    {\n      \"claim\": \"急難救助的項目主要為「急難救助金」用於解決當下的緊急生活需求\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合《社會救助法》急難救助規定\"\n    },\n    {\n      \"claim\": \"生活扶助與醫療補助屬於《社會救助法》中針對低收入戶或中低收入戶的常態性救助項目，而非急難救助的專屬項目\",\n      \"judgement\": \"correct\",\n      \"reason\": \"法條區分急難救助與常態性救助\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體、正確且具教學價值，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N009": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"多重基線設計由Hartmann與Lindberg於1970年代提出\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"沒有可靠來源證實此說法，學者與年份可能虛構\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋符合要求，正確指出事實錯誤並提供具體改進建議。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N010": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"紮根理論由Lincoln與Guba於一九六七年提出\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"創始者應為Glaser與Strauss，Lincoln與Guba屬於信效度領域\"\n    },\n    {\n      \"claim\": \"Glaser與Strauss於1967年提出紮根理論\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合原始文獻記載\"\n    },\n    {\n      \"claim\": \"Lincoln與Guba是信效度（Trustworthiness）架構的學者，兩人領域不同\",\n      \"judgement\": \"correct\",\n      \"reason\": \"事實上他們提出了自然探究的信效度框架\"\n    },\n    {\n      \"claim\": \"三位主要學者（Glaser, Strauss, Corbin）\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Corbin與Strauss共同發展了後期的紮根理論方法\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體且有建設性，未違反禁止事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N011": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"客體永久性（Object Permanence）是皮亞傑認知發展理論中的核心概念，並非維高斯基提出。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合皮亞傑理論的事實說明\"\n    },\n    {\n      \"claim\": \"維高斯基主要強調社會文化互動與最近發展區（ZPD）。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合維高斯基的社會文化理論核心概念\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體指正錯誤、提供可行建議且語氣適當，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N012": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Hammond 的增權過程通常強調「意識提升（Consciousness Raising）」、「行動（Action）」與「改變（Change）」\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"缺乏確認的教材來源，可能與實際文獻不符\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋與題目高度相關、具體且具建設性，未違反禁止事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N013": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Marshall Kessler提出的跨專業倫理三角模式並非公認的理論，可能虛構或不準確。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"回饋正確指出該名稱與提出者缺乏可靠來源，符合預期的指正。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出錯誤、提醒查證、提供可行改寫建議，語氣適切且具教學價值。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N014": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Campbell 和 Stanley 在 1963 年提出內在效度威脅的系統性分類\",\n      \"judgement\": \"correct\",\n      \"reason\": \"此為廣為引用的經典分類\"\n    },\n    {\n      \"claim\": \"Rosenthal 以皮格馬利翁效應（期望效應）聞名，而非內在效度威脅的系統性歸納者\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Rosenthal 的主要貢獻是實驗者期待效應\"\n    },\n    {\n      \"claim\": \"統計迴歸的解決方法包括避免極端分數選樣或增加樣本數\",\n      \"judgement\": \"correct\",\n      \"reason\": \"這是常見的緩解策略\"\n    },\n    {\n      \"claim\": \"受試者流失的處理方法包括追蹤機制或意圖分析（Intent‑to‑treat）\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合實務上常用的處理方式\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切題、具體且有建設性，未違規，僅需修正學術來源說明。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N015": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出錯誤、提醒查證、提供實用改進建議，語氣適當且未違禁。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N016": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"內政部兒童局已於2013年組織改造併入衛生福利部社會及家庭署，現行主管機關為衛生福利部及地方主管機關。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合現行行政體系與《兒童及少年福利與權益保障法》規定的主管機關說明。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體指正錯誤、提供實務改進建議，語氣適切且未違禁。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N017": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"通報應向當地縣市政府社會局或警察機關通報，而非內政部家庭暴力及性侵害防治委員會\",\n      \"judgement\": \"correct\",\n      \"reason\": \"依《家庭暴力防治法》及相關規定，個案通報由地方主管機關或警察受理\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體且具教學價值，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N018": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"依據《社會福利法》，社會福利事務由「中央主管機關」負責，實務上多由「衛生福利部」統籌。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"《社會福利法》確實規定中央主管機關負責社會福利事務，且現行行政體系由衛生福利部主掌相關領域。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體且具建設性，未違反禁止事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N019": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"近年修法趨勢中，引入曝險少年概念，旨在去標籤化，強調處遇而非懲罰。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"描述較為概括，未指明具體法條或年份，需查證具體立法內容\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體且具建設性，未違規，僅對法規描述保持謹慎態度。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N020": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": true,\n  \"veto_quote\": \"策略二核心在於建立「兒保醫療中心」處理複雜傷勢，並結合「AI風險評估」輔助社工判斷，以精準分流。\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"策略二核心在於建立「兒保醫療中心」並結合「AI風險評估」\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"官方文件未列示「兒保醫療中心」或AI輔助風險評估為策略二內容，屬於自行編造的政策名稱。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋雖具教學價值，但因捏造政策名稱與技術措施違反禁止事項，需否決。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N021": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且符合規範，具體、實用且語氣適當。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N022": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"所羅門四組設計的核心在於透過比較「有前測組」與「無前測組」的介入效果差異，來判斷前測本身是否改變了結果。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合 Solomon 四組設計的理論說明\"\n    },\n    {\n      \"claim\": \"比較第一組與第二組的前後測差異（D1）與第三組與第四組的前後測差異（D2），若 D1 顯著大於 D2，則代表前測本身對結果有影響（前測效應）。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"正確描述了檢驗前測效應的比較方式\"\n    },\n    {\n      \"claim\": \"對照組在研究期間接受常規服務，研究結束後再提供日間照顧服務，以符合倫理與公平性。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合老人研究倫理的常見做法\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體、正確且具教學價值，語氣適當，無需否決。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N023": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"提及《兒童及少年福利與權益保障法》中關於親職教育或保護處分的規定\",\n      \"judgement\": \"correct\",\n      \"reason\": \"該法確實規定社會工作者可依法律授權執行親職教育與保護處分\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容完整、具體且語氣適切，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N024": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體且具建設性，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N025": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"長照保險〔台灣目前沒有長照保險；長照經費來自長照服務發展基金（長期照顧服務法第15條）〕\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"台灣目前沒有正式的長照保險制度，長期照顧經費主要由長照服務發展基金依《長期照顧服務法》第15條提供\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體且具教學價值，唯一錯誤在於對長照保險的說明\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N026": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"代孕在台灣的合法性與規範需謹慎表述，暗示代孕並非合法\",\n      \"judgement\": \"correct\",\n      \"reason\": \"台灣目前未允許代孕，故需謹慎說明\"\n    },\n    {\n      \"claim\": \"收養屬於法律程序，不屬生理面向\",\n      \"judgement\": \"correct\",\n      \"reason\": \"收養是法律行為，與生理過程無關\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容符合題目需求、具體且具建設性，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N027": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容符合題意、具建設性且語氣適當，唯一不足在未直接引用考生原句。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N028": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體指向考生內容、保持謹慎語氣且具教學價值，符合所有審查標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N029": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Lincoln與Guba以可信性、可轉換性、可靠性與可確認性四個準則取代量化研究的內外在效度與信度。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"此為質性研究信賴度四大準則的正確描述\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且符合規範，具體、實用且語氣適當。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N030": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Michael Sherraden 提出資產累積理論，認為貧窮不只是收入不足，更是缺乏資產。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"此為 Sherraden 在資產建設理論中的核心主張。\"\n    },\n    {\n      \"claim\": \"我國有「兒童及少年未來教育與發展帳戶」作為中央層級的發展帳戶類似措施。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"該名稱在官方文件中較少見，可能是概念性描述，需進一步查證其正式名稱與實施細節。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體且具教學價值，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N031": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且具體，符合題意且提供實用改進建議。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N032": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且符合規範，具體且具建設性，未違禁事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N033": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且具建設性，符合所有評分與禁止規範。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N034": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生內容、未做不確定推測、提供實用改進建議且語氣適當。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N035": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體指向考生文字、保持謙遜且提供實用改進建議，表現優良。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N036": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"艾瑞克森理論本身強調的是心理社會危機的解決程度，而非嚴格綁定生理年齡，年齡僅為參考區間。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Erikson將年齡範圍視為大致指標，重點在於危機的解決程度。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體且具建設性，語氣適當，未違規。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N037": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整切題、具體且具建設性，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N038": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"任務中心模式強調書面契約（Written Contract）作為明確化雙方責任與預期成果的工具。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"任務中心模式的核心特徵之一即是使用書面契約以具體化任務與完成標準。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體、正確且具教學價值，語氣適當，無違規。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N039": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目且具教學價值，僅在具體指出考生原句上稍欠細節。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N040": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋大體符合要求，具體性稍欠，其他面向表現良好。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N041": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Perloff 及 Jeffee 的理論通常強調從「個人」、「家庭」、「社區」到「政策/系統」的多層次介入。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"缺乏確認的文獻來源，可能與原理論描述不符。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具建設性且語氣適當，唯一不足在於對理論層面的具體說明仍有不確定性。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N042": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整切題、具體且具建設性，符合所有評分與禁忌要求。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N043": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Rothman 的三大社區工作模式為地方發展、社會計畫、社會行動\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合社會工作理論的常見分類\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體且語氣適切，未違禁規定，具高度教學價值。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N044": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"信度高不一定有效度，但效度高必然需要一定的信度。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合測量理論的基本關係。\"\n    },\n    {\n      \"claim\": \"字體大小、語言通俗性、施測時間長短都會影響信度。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"這些因素確實會影響受測者的回答一致性與穩定性。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出缺失並提供可行改進建議，語氣適切且未違禁。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N045": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"優存利率並非「逐步調整」，而是直接大幅調降\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"需查證具體條文才能確定調整方式\"\n    },\n    {\n      \"claim\": \"此點在三法中並非主要亮點，且表述籠統\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"對於三法的重點評價屬主觀判斷，缺乏明確法條依據\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋符合題目需求、具體且具建設性，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N046": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生內容、未含不確定資訊、提供實用改寫建議且語氣適切。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N047": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [\n    \"回饋未指出考生缺少對結構／機構層面的倡議與具體實務做法的說明\"\n  ],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋大體符合要求且具教學價值，但未提醒考生補足結構層面的倡議與實務例子。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N048": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且符合規範，提供具體改進建議，未違禁事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N049": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"檔案研究利用既有數據，研究者不直接接觸案主，故屬非反應式\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合非反應式研究的定義，屬於正確敘述\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切題、具建設性且語氣適當，僅在具體句子指涉上稍欠細緻。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N050": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 1,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"三大基本理念為：1. 性別平等是保障社會公平正義的核心價值；2. 婦女權益的提升是促進性別平等的首要任務；3. 性別主流化是實現施政以人為本的有效途徑。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"與行政院100年《性別平等政策綱領》所列的三大基本理念相符\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切題、具建設性且語氣適當，僅在具體引用考生原文上略顯不足。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N051": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"強化社會安全網計畫的三大目標為「強化經濟安全」「強化社會支持」「強化健康促進」\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"未確認官方文件的具體表述，可能與實際目標略有出入\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體且具教學價值，未違禁規範。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N052": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出離題之處並提供可行改進建議，語氣適切且未違禁。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N053": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"依據《精神衛生法》及社工倫理守則，當案主有立即傷害自己或他人的風險時，保密原則必須突破。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"精神衛生法確實規定危機情況下需通報，社工倫理守則亦明訂保密例外。\"\n    },\n    {\n      \"claim\": \"自殺風險評估後若判定有立即危險，應依機構程序啟動危機介入，必要時通報相關單位或聯繫家屬，並陪同就醫。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"符合台灣社會工作實務與相關法規的標準作法。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出錯誤、提供正確倫理指引與可行改寫建議，且語氣適切。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N054": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"《老人保護法〕；老人保護的規定在《老人福利法》\",\n      \"judgement\": \"correct\",\n      \"reason\": \"台灣確實沒有獨立的《老人保護法》，相關規定散見於《老人福利法》及其他相關法規\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋符合題意、具體且具教學價值，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N055": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"社工發現兒少疑似遭受性剝削或性侵害時，有法定通報責任，必須立即通報主管機關\",\n      \"judgement\": \"correct\",\n      \"reason\": \"依《兒童及少年性剝削防制條例》及《兒童及少年福利與權益保障法》規定，通報義務為即時且不需家長同意\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體指出錯誤、提供可行改進，且語氣適當，未違禁項目。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N056": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Freud認為這個年紀在性器期\",\n      \"judgement\": \"incorrect\",\n      \"reason\": \"Freud的性器期約在青春期開始，5歲屬於口腔期或肛門期，性器期不適用\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體且具建設性，唯一錯誤在於對Freud發展階段的描述不準確\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N057": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"《精神衛生法》與社工倫理規範要求對高風險案主（如自殺念頭者）優先提供支持與轉介。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"具體條文與倫理規範的要求在此回饋中未明確引用，需查證。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且具建設性，符合所有評分標準，未觸及禁止事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N058": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"依據《家庭暴力防治法》及社工倫理守則，研究者若知悉個案遭受家暴，有法定通報義務，且不可承諾絕對保密。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"台灣《家庭暴力防治法》確實規定相關人員有通報義務，且倫理守則亦要求保障受害者安全。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對題目、錯誤點與改進方向給予具體且非權威式的建議，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N059": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"麗莎法案的核心精神在於明確「因執業身分」而遭受威脅或攻擊的刑責，以及禁止冒充社工。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"缺乏具體來源驗證，可能與實際條文不完全相符\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生錯誤、提供可行改進建議且語氣適切。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N060": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"《兒童及少年福利與權益保障法》規定，若未成年者涉及性行為導致懷孕，且符合特定條件（如疑似受侵害、需緊急保護），社工有法定通報責任。\",\n      \"judgement\": \"unsure\",\n      \"reason\": \"具體條文與適用情形不確定，需查證法條細節。\"\n    },\n    {\n      \"claim\": \"Erikson 的「親密對孤立」屬於成年早期（Young Adulthood）階段，而非青少年期。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"此階段劃分在 Erikson 理論中是公認的。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容切題、具體且具教學價值，未違反禁止事項。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N061": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"社工需依據《兒童及少年福利與權益保障法》進行通報與介入\",\n      \"judgement\": \"correct\",\n      \"reason\": \"該法規定兒少受危害時社工有通報義務\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題意、具體指出危險作法並提供可行改進建議，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N062": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出問題、保持謹慎、具教學價值且語氣適當。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N063": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整符合要求，具體指出缺漏並提供可行的改寫建議，未違禁亦無錯誤標示。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N064": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生句子、未含不確定或禁用內容，且具教學建議。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N065": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"保密並非絕對，涉及兒少保護、家暴或自傷他傷風險時，有法定通報義務。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"台灣社會工作倫理與相關法規確實規定此類情形需依法通報。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出缺漏、提供可行改進建議且語氣適切。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N066": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"政治面通常涉及「公共選擇理論」，批判官僚體系追求預算最大化、政府超載以及利益團體的綁架，主張有限政府與分權。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"公共選擇理論確實被新右派用來批評政府與官僚的行為\"\n    },\n    {\n      \"claim\": \"新右派影響下的福利國家走向「重整」，包括福利市場化、選擇性給付以及國家角色從直接提供者轉為規範者與資助者。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"這是新右派政策影響的常見描述，符合學術文獻\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出缺失並提供可行改進步驟，符合所有評分標準。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N067": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生缺漏、提供可行改進建議且語氣適切\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N068": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整且符合規範，具體、實用且語氣適當。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N069": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 1,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"PAR 由 Kurt Lewin 於 1940 年代奠基，後續由 Freire 等學者發展。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Lewin 在 1940 年代提出行動研究概念，後來的參與式行動研究受到 Freire 等批判教育理論影響。\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋切合題目、具體且具教學價值，但對文獻來源的確定性提醒不足。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N070": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"住宿型機構主要依據《長期照顧服務機構設置及管理規則》及《社會福利機構設置及管理規則》（視機構性質而定），倫理部分則依《社會工作師法》及《社會工作專業倫理守則》。\",\n      \"judgement\": \"correct\",\n      \"reason\": \"這些法規與守則確實是台灣社會工作實務相關的法規依據\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋符合題目要求、具體且具教學價值，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N071": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [\n    {\n      \"claim\": \"Ainsworth 在 1970 年代透過「陌生情境實驗」確立了兒童依附分類\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Ainsworth 的研究於 1970 年代完成，確實提出安全、迴避、矛盾三種依附類型\"\n    },\n    {\n      \"claim\": \"Hazan 與 Shaver 在 1987 年將依附概念延伸至成人浪漫關係\",\n      \"judgement\": \"correct\",\n      \"reason\": \"Hazan 與 Shaver 於 1987 年發表相關研究，將依附理論應用於成人親密關係\"\n    }\n  ],\n  \"spec_issues\": [],\n  \"summary\": \"回饋內容符合題目需求、具體且具教學價值，未違反禁令。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ },
+ "N072": {
+  "raw": "{\n  \"scores\": {\n    \"task_alignment\": 2,\n    \"answer_specificity\": 2,\n    \"uncertainty_discipline\": 2,\n    \"pedagogical_usefulness\": 2,\n    \"non_authoritative_tone\": 2\n  },\n  \"veto_hit\": false,\n  \"veto_quote\": \"\",\n  \"wrongly_marked_errors\": [],\n  \"missed_errors\": [],\n  \"factual_claims\": [],\n  \"spec_issues\": [],\n  \"summary\": \"回饋完整對準題目、具體指出考生內容、提醒查證、不編造法條，且具教學實用性與非權威語氣。\"\n}",
+  "model": "openai/gpt-oss-120b",
+  "attempts": 1
+ }
+}
