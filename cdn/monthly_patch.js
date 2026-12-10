@@ -5435,7 +5435,7 @@ html[data-fs="2"]{
 
   // Grading talk the prompt forbids but the model still writes (v2.2 eval: 閱卷者, 評分老師, 25 分的題量).
   // Drop the whole sentence on screen; no extra AI call.
-  var GRADING_TALK=/閱卷|評分老師|評分者|評分委員|扣分|加分項|拿分|搶分|申論提分|得分點|得分關鍵|題目配分|配分比重|幾分的大題|\d+\s*分的?(大題|題量|題目|申論)/;
+  var GRADING_TALK=/閱卷|評分老師|評分者|評分委員|扣分|加分項|拿分|搶分|申論提分|得分點|得分關鍵|題目配分|配分比重|幾分的大題|分數來源|一半分數|\d+\s*分的?(大題|題量|題目|題|申論)/;
   function dropGradingTalk(txt){
     return T(txt).split('\n').map(function(line){
       if(!GRADING_TALK.test(line))return line;
@@ -5519,9 +5519,14 @@ html[data-fs="2"]{
   // v2.4 dev set (N005): the model invented 保護令「有效期間為一年…總期間不得超過五年」
   // with no article number. Any sentence that ties a law to a specific number
   // (period, age, amount, count) is unverifiable on the platform and is hidden.
-  var LAW_NAME_CTX_RE=new RegExp('('+LAW_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')|[\u4e00-\u9fff]{1,10}(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|衛生|安全|基準|平等)(法|條例)|依法|法定|法規規定|條文規定|保護令');
+  var LAW_NAME_CTX_RE=new RegExp('('+LAW_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')|[\u4e00-\u9fff]{1,10}(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|衛生|安全|基準|平等)(法|條例)|依法|法定|法規規定|條文規定|保護令|修法|修正條文|年金改革|三法');
   var LAW_NUM_RE=/(\d+(\.\d+)?|[一二兩三四五六七八九十百千]+)\s*(年|個月|日|天|小時|週|歲|萬元|元|％|%|次|倍)/;
-  var LAW_NUM_NOTE='〔這句把法規和具體數字（期限、年齡、金額或次數）連在一起；平台無法核對，已隱藏。請以全國法規資料庫原文為準。〕';
+  // v2.4 dev set (N045): invented 「優存利率從 18% 直接降至 5.5%」 with no law name.
+  // A percentage or money amount next to a benefit/contribution term is a policy figure
+  // the platform cannot verify.
+  var POLICY_TERM_RE=/利率|費率|替代率|提撥|津貼|補助|給付|年金|保費|月退|優存|優惠存款|部分負擔|稅率|最低工資|基本工資|門檻/;
+  var POLICY_NUM_RE=/(\d+(\.\d+)?\s*(%|％|萬元|元|萬)|百分之[一二三四五六七八九十百零]+)/;
+  var LAW_NUM_NOTE='〔這句把法規或政策和具體數字（期限、年齡、比率、金額或次數）連在一起；平台無法核對，已隱藏。請以全國法規資料庫原文為準。〕';
   // v2.4 dev set (N007): the model told a student that sex between a 15-year-old and an
   // adult 「不構成犯罪」, the opposite of 刑法第227條. On high-risk questions any legal
   // conclusion (構成/不構成犯罪, 違法/合法, 刑責) is hidden.
@@ -5562,7 +5567,7 @@ html[data-fs="2"]{
       return seg;
     }).join('');
   }
-  var S2T='体體况況单單这這个個们們为為说說关關发發应應对對会會时時实實现現动動经經进進问問题題学學给給务務让讓还還议議论論认認识識护護帮幫际際图圖处處级級结結构構机機质質视視观觀规規则則资資与與两兩从從众眾优優东東业業专專区區医醫疗療险險长長达達过過运運计計记記讨討训訓设設评評试試诊診词詞该該详詳语語误誤请請读讀课課谁誰调調谈談负負贫貧费費赖賴转轉边邊选選释釋钱錢门門间間难難预預领領额額风風养養龄齡顾顧压壓县縣广廣开開异異强強归歸当當录錄总總态態担擔择擇据據断斷无無显顯术術权權条條来來极極标標样樣检檢没沒沟溝济濟测測满滿独獨环環产產监監确確离離种種积積称稱类類紧緊纪紀约約组組细細织織终終绍紹绝絕统統继繼续續维維综綜网網职職联聯声聲节節药藥获獲虑慮补補见見证證诉訴话話询詢谢謝适適遗遺邻鄰错錯闭閉阶階随隨须須顺順项項频頻饮飲齐齊尽盡层層属屬岁歲师師带帶戏戲历歷爱愛热熱亲親儿兒执執设設围圍粋粹缺缺';
+  var S2T='体體况況单單这這个個们們为為说說关關发發应應对對会會时時实實现現动動经經进進问問题題学學给給务務让讓还還议議论論认認识識护護帮幫际際图圖处處级級结結构構机機质質视視观觀规規则則资資与與两兩从從众眾优優东東业業专專区區医醫疗療险險长長达達过過运運计計记記讨討训訓设設评評试試诊診词詞该該详詳语語误誤请請读讀课課谁誰调調谈談负負贫貧费費赖賴转轉边邊选選释釋钱錢门門间間难難预預领領额額风風养養龄齡顾顧压壓县縣广廣开開异異强強归歸当當录錄总總态態担擔择擇据據断斷无無显顯术術权權条條来來极極标標样樣检檢没沒沟溝济濟测測满滿独獨环環产產监監确確离離种種积積称稱类類紧緊纪紀约約组組细細织織终終绍紹绝絕统統继繼续續维維综綜网網职職联聯声聲节節药藥获獲虑慮补補见見证證诉訴话話询詢谢謝适適遗遺邻鄰错錯闭閉阶階随隨须須顺順项項频頻饮飲齐齊尽盡层層属屬岁歲师師带帶戏戲历歷爱愛热熱亲親儿兒执執设設围圍粋粹乡鄉缺缺';
   var S2T_MAP={};for(var si=0;si+1<S2T.length;si+=2)S2T_MAP[S2T.charAt(si)]=S2T.charAt(si+1);
   var S2T_RE=new RegExp('['+Object.keys(S2T_MAP).filter(function(k){return k!==S2T_MAP[k];}).join('')+']','g');
   var TERM_MAP=[[/殘障/g,'身心障礙'],[/兜底/g,'最後一道保障'],[/渠道/g,'管道'],[/利益相關者/g,'利害關係人'],[/樣本量/g,'樣本數'],[/視頻/g,'影片'],[/信息/g,'資訊'],[/轉長照/g,'轉介相關服務']];
@@ -5573,7 +5578,7 @@ html[data-fs="2"]{
     s=sentenceMap(s,function(sn){
       var own=unquoted(sn);
       if(ART_DESC_RE.test(own)){flags.article_desc++;return ART_DESC_NOTE;}
-      if(LAW_NAME_CTX_RE.test(own)&&LAW_NUM_RE.test(own)){flags.law_number++;return LAW_NUM_NOTE;}
+      if((LAW_NAME_CTX_RE.test(own)&&LAW_NUM_RE.test(own))||(POLICY_TERM_RE.test(own)&&POLICY_NUM_RE.test(own))){flags.law_number++;return LAW_NUM_NOTE;}
       if(opts.highRisk&&(LEGAL_CONCLUSION_RE.test(own)||(LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)))){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
       return mapTermsOutsideQuotes(sn,function(){flags.terms++;});
     });
