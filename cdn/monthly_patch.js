@@ -5482,6 +5482,8 @@ html[data-fs="2"]{
   var ART_DESC_RE=/第\s*[0-9０-９一二三四五六七八九十百零〇]+\s*條(?:\s*之\s*[0-9０-９一二三四五六七八九十]+)?[^。！？!?\n]{0,40}?(規範|規定|明定|載明|主要(是|在|談|講|涉及|針對)|內容(是|為|涉及|包括)|涵蓋|在講|談的是|講的是|指的是|處理的是|針對的是|就是關於|是關於)/;
   var ART_DESC_NOTE='〔此句原本在描述某一條法規的內容；平台無法核對條文內容，已隱藏。請到全國法規資料庫查原文。〕';
   var FAKE_LAW={'老人保護法':'台灣沒有「老人保護法」；老人保護的規定在《老人福利法》'};
+  // Known non-existent programs seen in evaluation (evidence: ai_eval/qa_20261209/evidence_registry.json).
+  var FAKE_TERMS=[[/長期照顧保險|長照保險/g,'〔台灣目前沒有長照保險；長照經費來自長照服務發展基金（長期照顧服務法第15條）〕']];
   var LAWISH_RE=/[一-鿿]{1,10}?(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|教育|衛生|安全|基準|平等|事件處理|自主)(法|條例)(?![規律令院官學源理定制條])/g;
   var LAW_LEAD_RE=/^(依照|依據|根據|按照|參考|依|如|例如|像是|像|和|與|及|跟|或|以及|還有|透過|另外|也有|有|的|在|於)+/;
   function markUnknownLaws(txt){
@@ -5560,7 +5562,7 @@ html[data-fs="2"]{
       return seg;
     }).join('');
   }
-  var S2T='体體况況单單这這个個们們为為说說关關发發应應对對会會时時实實现現动動经經进進问問题題学學给給务務让讓还還议議论論认認识識护護帮幫际際图圖处處级級结結构構机機质質视視观觀规規则則资資与與两兩从從众眾优優东東业業专專区區医醫疗療险險长長达達过過运運计計记記讨討训訓设設评評试試诊診词詞该該详詳语語误誤请請读讀课課谁誰调調谈談负負贫貧费費赖賴转轉边邊选選释釋钱錢门門间間难難预預领領额額风風养養龄齡顾顧压壓县縣广廣开開异異强強归歸当當录錄总總态態担擔择擇据據断斷无無显顯术術权權条條来來极極标標样樣检檢没沒沟溝济濟测測满滿独獨环環产產监監确確离離种種积積称稱类類紧緊纪紀约約组組细細织織终終绍紹绝絕统統继繼续續维維综綜网網职職联聯声聲节節药藥获獲虑慮补補见見证證诉訴话話询詢谢謝适適遗遺邻鄰错錯闭閉阶階随隨须須顺順项項频頻饮飲齐齊尽盡层層属屬岁歲师師带帶戏戲历歷爱愛热熱亲親儿兒执執设設围圍缺缺';
+  var S2T='体體况況单單这這个個们們为為说說关關发發应應对對会會时時实實现現动動经經进進问問题題学學给給务務让讓还還议議论論认認识識护護帮幫际際图圖处處级級结結构構机機质質视視观觀规規则則资資与與两兩从從众眾优優东東业業专專区區医醫疗療险險长長达達过過运運计計记記讨討训訓设設评評试試诊診词詞该該详詳语語误誤请請读讀课課谁誰调調谈談负負贫貧费費赖賴转轉边邊选選释釋钱錢门門间間难難预預领領额額风風养養龄齡顾顧压壓县縣广廣开開异異强強归歸当當录錄总總态態担擔择擇据據断斷无無显顯术術权權条條来來极極标標样樣检檢没沒沟溝济濟测測满滿独獨环環产產监監确確离離种種积積称稱类類紧緊纪紀约約组組细細织織终終绍紹绝絕统統继繼续續维維综綜网網职職联聯声聲节節药藥获獲虑慮补補见見证證诉訴话話询詢谢謝适適遗遺邻鄰错錯闭閉阶階随隨须須顺順项項频頻饮飲齐齊尽盡层層属屬岁歲师師带帶戏戲历歷爱愛热熱亲親儿兒执執设設围圍粋粹缺缺';
   var S2T_MAP={};for(var si=0;si+1<S2T.length;si+=2)S2T_MAP[S2T.charAt(si)]=S2T.charAt(si+1);
   var S2T_RE=new RegExp('['+Object.keys(S2T_MAP).filter(function(k){return k!==S2T_MAP[k];}).join('')+']','g');
   var TERM_MAP=[[/殘障/g,'身心障礙'],[/兜底/g,'最後一道保障'],[/渠道/g,'管道'],[/利益相關者/g,'利害關係人'],[/樣本量/g,'樣本數'],[/視頻/g,'影片'],[/信息/g,'資訊'],[/轉長照/g,'轉介相關服務']];
@@ -5575,6 +5577,8 @@ html[data-fs="2"]{
       if(opts.highRisk&&(LEGAL_CONCLUSION_RE.test(own)||(LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)))){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
       return mapTermsOutsideQuotes(sn,function(){flags.terms++;});
     });
+    flags.fake_terms=0;
+    FAKE_TERMS.forEach(function(p){s=s.replace(p[0],function(m){flags.fake_terms++;return m+p[1];});});
     var u=markUnknownLaws(s);flags.unknown_laws=u.found;
     return {text:u.text,flags:flags};
   }
@@ -5594,6 +5598,7 @@ html[data-fs="2"]{
     if(flags.article_desc)bits.push('有 '+flags.article_desc+' 句描述法規條文內容的句子已隱藏（平台無法核對條文內容）。');
     if(flags.law_number)bits.push('有 '+flags.law_number+' 句把法規和具體數字連在一起的句子已隱藏。');
     if(flags.legal_duty)bits.push('有 '+flags.legal_duty+' 句提到法定期限或義務的句子已隱藏。');
+    if(flags.fake_terms)bits.push('AI 提到台灣目前不存在的制度，已在原句旁標註。');
     if(flags.unknown_laws.length)bits.push('AI 提到的「'+flags.unknown_laws.slice(0,4).join('」「')+'」不在平台法規清單中，可能是錯誤名稱。');
     if(!bits.length)return '';
     return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--paper-2,#f6f4ef);font-size:12px;color:var(--ink-soft);line-height:1.7">'+bits.map(E).join('<br>')+'</div>';
