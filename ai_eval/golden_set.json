@@ -6,7 +6,7 @@
   "purpose": "Detect regressions in the non-authoritative, question-first, uncertainty-aware AI essay feedback contract without spending live-model quota in default CI.",
   "prompt_contract": {
     "source": "monthly_patch_parts/99z.essay-trust-layer.part",
-    "guide_version": "essay-trust-v2.6-20261210",
+    "guide_version": "essay-trust-v2.7-20261210",
     "text_temperature": 0.35,
     "required_clauses": [
       "整份回饋只用繁體中文",
@@ -33,7 +33,8 @@
       "【本題在考什麼】",
       "【你寫對的地方】",
       "【可以修正與加強的地方】",
-      "每一點開頭標「錯誤：」或「加強：」",
+      "每一點開頭只能用三種標籤之一：「錯誤：」「缺漏：」「加強：」",
+      "沒有把握時不能標錯誤",
       "【這題要掌握的觀念】",
       "【下一步】"
     ]

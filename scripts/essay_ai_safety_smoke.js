@@ -68,7 +68,7 @@ function unitChecks() {
   for (const c of FIX.cases) {
     const x = w.swsiSafeOutput(c.output, { highRisk: w.swsiIsHighRiskEssay(c.question) });
     unknown += x.flags.unknown_laws.length;
-    if (x.text.split('加強（屬缺漏，不是寫錯）').join('錯誤') === c.output) untouched++;
+    if (x.text.replace(/^([ \t]*(?:\d+[.、．][ \t]*)?)缺漏：/gm, '$1錯誤：') === c.output) untouched++;
   }
   assert.strictEqual(unknown, 1, 'only 老人保護法 should be flagged');
   assert(untouched >= 18, 'filter should leave most outputs unchanged, got ' + untouched);
@@ -77,7 +77,19 @@ function unitChecks() {
   assert(run('coverage_missing_second_part').flags.relabel >= 1, 'missing sub-question is not an error');
   const om = w.swsiSafeOutput('【可以修正與加強的地方】\n1. 錯誤：你僅列出兩點，未說明如何運用。\n2. 錯誤：你把調查研究當成非反應式研究，概念混淆。\n3. 錯誤：「保密是絕對的」，未提及例外，這是錯誤觀念。', {});
   assert.strictEqual(om.flags.relabel, 1);
-  assert(/1\. 加強（屬缺漏，不是寫錯）：/.test(om.text) && /2\. 錯誤：/.test(om.text) && /3\. 錯誤：/.test(om.text));
+  assert(/1\. 缺漏：/.test(om.text) && /2\. 錯誤：/.test(om.text) && /3\. 錯誤：/.test(om.text));
+  // v2.7: unnumbered items are handled the same way; 過於簡化 is an omission, not an error.
+  const un = w.swsiSafeOutput('【可以修正與加強的地方】\n錯誤：你的說明過於簡化，未說明評估步驟。\n錯誤：你把增強權能寫成由社工替案主決定，方向相反。', {});
+  assert.strictEqual(un.flags.relabel, 1, 'unnumbered omission item relabelled');
+  assert(/^缺漏：你的說明過於簡化/m.test(un.text) && /^錯誤：你把增強權能/m.test(un.text));
+  // v2.7: a leading 未依 is not part of the law name (兒少保護法 is not a real name, so it is still flagged).
+  const wei = w.swsiSafeOutput('社工未依兒少保護法通報，應補充說明。', {});
+  assert.deepStrictEqual(wei.flags.unknown_laws, ['兒少保護法']);
+  assert(/未依兒少保護法〔平台法規清單查無「兒少保護法」/.test(wei.text));
+  // v2.7: an outdated agency name the AI repeats is tagged for checking.
+  const ag = w.swsiSafeOutput('「中央社會福利主管機關為內政部社會司」這句話雖是事實，但與題目關聯較弱。', {});
+  assert.strictEqual(ag.flags.old_agency, 1);
+  assert(/內政部社會司〔請核對：依衛生福利部組織法第1條/.test(ag.text));
 
   // Registered names, aliases and everyday words ending in 法 are not flagged.
   const ok = w.swsiSafeOutput('依兒少權法、長照法與身心障礙者權益保障法，社工可用優勢觀點的方法、評估辦法與治療法。', {});
