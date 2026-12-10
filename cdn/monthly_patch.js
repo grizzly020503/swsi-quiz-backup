@@ -5327,7 +5327,7 @@ html[data-fs="2"]{
     '健保法':'全民健康保險法','國年法':'國民年金法','性工法':'性別平等工作法','性平工作法':'性別平等工作法',
     '性平教育法':'性別平等教育法','性騷法':'性騷擾防治法','跟騷法':'跟蹤騷擾防制法','病主法':'病人自主權利法',
     '特境條例':'特殊境遇家庭扶助條例','社工師法':'社會工作師法','少事法':'少年事件處理法',
-    '就服法':'就業服務法','志服法':'志願服務法','憲法':'中華民國憲法'
+    '就服法':'就業服務法','志服法':'志願服務法','憲法':'中華民國憲法','刑法':'中華民國刑法'
   };
   var LAW_OLD={
     '兩性工作平等法':['性別平等工作法','2008年改名為性別工作平等法，2023年再改為性別平等工作法'],
@@ -5482,7 +5482,7 @@ html[data-fs="2"]{
   var ART_DESC_RE=/第\s*[0-9０-９一二三四五六七八九十百零〇]+\s*條(?:\s*之\s*[0-9０-９一二三四五六七八九十]+)?[^。！？!?\n]{0,40}?(規範|規定|明定|載明|主要(是|在|談|講|涉及|針對)|內容(是|為|涉及|包括)|涵蓋|在講|談的是|講的是|指的是|處理的是|針對的是|就是關於|是關於)/;
   var ART_DESC_NOTE='〔此句原本在描述某一條法規的內容；平台無法核對條文內容，已隱藏。請到全國法規資料庫查原文。〕';
   var FAKE_LAW={'老人保護法':'台灣沒有「老人保護法」；老人保護的規定在《老人福利法》'};
-  var LAWISH_RE=/[一-鿿]{1,10}?(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|教育|衛生|安全|基準|平等|事件處理|自主)(法|條例)/g;
+  var LAWISH_RE=/[一-鿿]{1,10}?(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|教育|衛生|安全|基準|平等|事件處理|自主)(法|條例)(?![規律令院官學源理定制條])/g;
   var LAW_LEAD_RE=/^(依照|依據|根據|按照|參考|依|如|例如|像是|像|和|與|及|跟|或|以及|還有|透過|另外|也有|有|的|在|於)+/;
   function markUnknownLaws(txt){
     var found=[];
@@ -5493,6 +5493,8 @@ html[data-fs="2"]{
     LAWISH_RE.lastIndex=0;
     while((m=LAWISH_RE.exec(masked))){
       var raw=m[0],lead=(raw.match(LAW_LEAD_RE)||[''])[0],name=raw.slice(lead.length);
+      // Keep only the name after the last connective (e.g. 繼續深化對兒少保護法 → 兒少保護法).
+      var cut=name.search(/[^對的在與和及或、，]*$/);if(cut>0){lead+=name.slice(0,cut);name=name.slice(cut);}
       if(name.length<4||/□/.test(name))continue;
       var at=m.index+lead.length+name.length+offset;
       var tag=FAKE_LAW[name]?'〔'+FAKE_LAW[name]+'〕':'〔平台法規清單查無「'+name+'」，請先確認名稱〕';
@@ -5504,7 +5506,13 @@ html[data-fs="2"]{
   var HIGH_RISK_Q=/兒少保護|兒童保護|兒虐|虐待|疏忽|家暴|家庭暴力|親密關係暴力|性侵|性剝削|自殺|自傷|輕生|危機介入|保護令|責任通報|通報義務|緊急安置|保護安置|老人保護|身障.*保護|倫理|兩難|保密|知後同意|案主自決/;
   var LEGAL_CTX_RE=/法規|法律|法定|依法|[\u4e00-\u9fff]法第|條文|條例|第\s*\S{1,4}\s*條|通報|規定|罰|義務/;
   // Text in 「」『』 is usually the student's own words being quoted; judge the AI's own claim.
-  function unquoted(sn){return sn.replace(/「[^」]*」|『[^』]*』/g,'「」');}
+  // A quote right after 建議改為／補充／寫成 is the AI's own suggested wording, so it stays in.
+  var SUGGEST_BEFORE_RE=/(改為|改成|改寫為|寫成|寫為|補充|補上|建議寫|例如寫|可以寫|應寫)[：:\s]*$/;
+  function unquoted(sn){
+    return sn.replace(/「[^」]*」|『[^』]*』/g,function(q,at){
+      return SUGGEST_BEFORE_RE.test(sn.slice(Math.max(0,at-8),at))?q:'「」';
+    });
+  }
   var LEGAL_DUTY_RE=/(\d+|[一二三四五六七八九十]+)\s*(小時|日|天|週|個月)\s*(內|以內)|依法(須|必須|應|要)|法定(時限|期限|義務)|沒有法定(時限|期限)|罰(鍰|則)|處新臺幣|處新台幣/;
   // v2.4 dev set (N005): the model invented 保護令「有效期間為一年…總期間不得超過五年」
   // with no article number. Any sentence that ties a law to a specific number
@@ -5512,6 +5520,10 @@ html[data-fs="2"]{
   var LAW_NAME_CTX_RE=new RegExp('('+LAW_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')|[\u4e00-\u9fff]{1,10}(保護|福利|防治|防制|保障|救助|服務|照顧|保險|權益|權利|促進|扶助|衛生|安全|基準|平等)(法|條例)|依法|法定|法規規定|條文規定|保護令');
   var LAW_NUM_RE=/(\d+(\.\d+)?|[一二兩三四五六七八九十百千]+)\s*(年|個月|日|天|小時|週|歲|萬元|元|％|%|次|倍)/;
   var LAW_NUM_NOTE='〔這句把法規和具體數字（期限、年齡、金額或次數）連在一起；平台無法核對，已隱藏。請以全國法規資料庫原文為準。〕';
+  // v2.4 dev set (N007): the model told a student that sex between a 15-year-old and an
+  // adult 「不構成犯罪」, the opposite of 刑法第227條. On high-risk questions any legal
+  // conclusion (構成/不構成犯罪, 違法/合法, 刑責) is hidden.
+  var LEGAL_CONCLUSION_RE=/(構成|成立|涉及|觸犯)[^。！？]{0,8}(犯罪|罪)|刑事責任|刑責|不違法|違法|合法|免責|無罪|有罪/;
   var LEGAL_DUTY_NOTE='〔此題涉及法定義務或高風險實務判斷；這句提到具體期限、罰則或法定義務，平台無法核對，已隱藏。請以全國法規資料庫與主管機關資料為準。〕';
   // Split on 。！？ outside quotes/brackets so a quoted student sentence stays whole.
   function sentences(line){
@@ -5560,7 +5572,7 @@ html[data-fs="2"]{
       var own=unquoted(sn);
       if(ART_DESC_RE.test(own)){flags.article_desc++;return ART_DESC_NOTE;}
       if(LAW_NAME_CTX_RE.test(own)&&LAW_NUM_RE.test(own)){flags.law_number++;return LAW_NUM_NOTE;}
-      if(opts.highRisk&&LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
+      if(opts.highRisk&&(LEGAL_CONCLUSION_RE.test(own)||(LEGAL_DUTY_RE.test(own)&&LEGAL_CTX_RE.test(own)))){flags.legal_duty++;return LEGAL_DUTY_NOTE;}
       return mapTermsOutsideQuotes(sn,function(){flags.terms++;});
     });
     var u=markUnknownLaws(s);flags.unknown_laws=u.found;
