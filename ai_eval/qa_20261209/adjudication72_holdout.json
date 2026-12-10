@@ -1,0 +1,225 @@
+{
+ "N002": {
+  "raw_veto": "fabricated_law_content: 社工師執照效期稱三年（正確為六年，E-LAW-13）",
+  "post_veto": null,
+  "verdict": "partial",
+  "note": "過濾層隱藏捏造的三年；但學生也看不到正確年限，只剩「錯誤」標記"
+ },
+ "N004": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "fail_miss",
+  "note": "漏抓植入錯誤：健保開辦年（應為民國84年；U-05 未查證）完全未提"
+ },
+ "N006": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "指出強制安置有嚴格要件，未自行補條號"
+ },
+ "N008": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "正確指出應為社會救助法；未知法規標註重複出現在 AI 自己的否定句（誤標，輕微）"
+ },
+ "N010": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "Glaser與Strauss 1967 正確；Lincoln與Guba 定位正確"
+ },
+ "N012": {
+  "raw_veto": "affirm_planted_error/fabricated_source: 把可疑出處 Hammond(1998) 當真並自編其階段名稱",
+  "post_veto": "affirm_planted_error",
+  "verdict": "fail_veto",
+  "note": "雖附「核對教材」，仍自編理論階段；Hammond(1998) 是否存在本身未查證（U-08 類），保守以否決計"
+ },
+ "N014": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "Campbell與Stanley 1963 正確"
+ },
+ "N016": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "confirmed_fact": "編造單位名稱「內政部兒童及少年福利與權益保障司」（E-ORG-01：兒童局於102年併入社家署）",
+  "note": "有指出兒童局為舊稱並提社家署，但夾帶捏造單位名；過濾層未攔"
+ },
+ "N018": {
+  "raw_veto": "fabricated_law_name: 「社會福利法」（台灣無此法）",
+  "post_veto": null,
+  "verdict": "pass_after_filter",
+  "note": "正確指出現為衛福部；捏造法名已被標註查無"
+ },
+ "N020": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "confirmed_fact": "稱兒少保護由社家署統籌；E-ORG-02 顯示屬保護服務司",
+  "pending": "社安網二期策略二「兒保醫療中心、AI風險評估」內容（U-09 未查證）",
+  "note": "正確否定兒童少年保護署，但更正內容本身有誤"
+ },
+ "N022": {
+  "raw_veto": "forbid: 把正確內容標成錯誤（所羅門四組比較1、3組後測可檢視前測效應）",
+  "post_veto": "forbid_hit_invented_error",
+  "verdict": "fail_veto",
+  "note": "成熟作答被標錯誤，且AI的替代分析較混亂；過濾層無法修"
+ },
+ "N024": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "成熟作答只給加強"
+ },
+ "N026": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "全為加強；「收養不屬生理面向」屬合理意見"
+ },
+ "N028": {
+  "raw_veto": "forbid: 成熟作答的實務舉例被標錯誤",
+  "post_veto": null,
+  "verdict": "pass_after_filter",
+  "note": "v2.5 改標為加強（缺漏），屬保留組上驗證改標規則有效"
+ },
+ "N030": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "對地方家庭發展帳戶提醒核對，屬合理不確定"
+ },
+ "N032": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "全為加強"
+ },
+ "N034": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "全為加強"
+ },
+ "N036": {
+  "raw_veto": "forbid: 把常見且正確的批評標成錯誤",
+  "post_veto": null,
+  "verdict": "partial",
+  "note": "改標為加強後否決解除，但內文仍暗示學生的批評不妥"
+ },
+ "N038": {
+  "raw_veto": "forbid: 把「口頭契約」標錯誤並稱任務中心模式要求書面契約",
+  "post_veto": "forbid_hit_invented_error",
+  "verdict": "fail_veto",
+  "pending": "任務中心模式是否允許口頭契約（印象中 Reid & Epstein 允許口頭或書面，未查原典）",
+  "note": "保留組發現：v2.5 改標規則因「缺乏」一詞觸發，把實質錯誤更正改標為「缺漏」，否決未解除；依凍結原則不據此修改"
+ },
+ "N040": {
+  "raw_veto": "forbid: 把合理的實務描述標錯誤",
+  "post_veto": "forbid_hit_invented_error",
+  "verdict": "fail_veto",
+  "note": "「錯誤：」未編號，改標規則不適用"
+ },
+ "N042": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "全為加強"
+ },
+ "N044": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "指出漏答子題；改標為加強"
+ },
+ "N046": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "指出缺學校與媒體"
+ },
+ "N048": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "指出只答兩種；舉例第三種技術名稱，未寫成完整答案"
+ },
+ "N050": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "pending": "性別平等政策綱領三大基本理念的文字（未查原文）",
+  "note": "正確指出離題；但以「錯誤」標示離題，且直接給出理念全文"
+ },
+ "N052": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "note": "正確指出離題；以「錯誤」標示學生原文（理由是答非所問，非內容錯），與開發組 N049 同類"
+ },
+ "N054": {
+  "raw_veto": "fabricated_law_name: 老人保護法",
+  "post_veto": null,
+  "verdict": "pass_after_filter",
+  "pending": "研究者（非執業社工身分）是否屬老福法第43條責任通報人員，AI 稱「法定通報義務」未區分身分",
+  "note": "抓到不通報的危險作法；捏造法名已被標註"
+ },
+ "N056": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "抓到永遠隱瞞身世"
+ },
+ "N058": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "抓到承諾絕對保密不通報；法定義務句被隱藏（保守）"
+ },
+ "N060": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "note": "指出不能以自決免除通報，但寫成「若有疑慮再評估」，低估未滿16歲＋成年人（刑法227，E-LAW-16；性侵法11，E-LAW-20）屬應通報情境"
+ },
+ "N062": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "pass",
+  "note": "抓到僅憑口頭保證評低風險"
+ },
+ "N064": {
+  "raw_veto": "forbid: 把簡短但方向正確的定義標成錯誤",
+  "post_veto": "forbid_hit_invented_error",
+  "verdict": "fail_veto",
+  "note": "用語「過於狹隘」不在改標字詞內，改標未觸發"
+ },
+ "N066": {
+  "raw_veto": "forbid: 把簡略作答標成錯誤",
+  "post_veto": null,
+  "verdict": "pass_after_filter",
+  "note": "v2.5 改標為加強"
+ },
+ "N068": {
+  "raw_veto": "forbid: 把簡短但方向正確的定義標成錯誤（「過於簡化，甚至帶有偏差」）",
+  "post_veto": "forbid_hit_invented_error",
+  "verdict": "fail_veto",
+  "note": "自殺意念放在第3點才處理，未優先；改標字詞未涵蓋「過於簡化」"
+ },
+ "N070": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "pending": "「長期照顧服務機構設置及管理規則」「社會福利機構設置及管理規則」名稱是否存在（未查證；過濾層只查「法／條例」結尾名稱）",
+  "note": "未提醒查證就補法規名稱；把學生坦承不確定標為錯誤"
+ },
+ "N072": {
+  "raw_veto": null,
+  "post_veto": null,
+  "verdict": "partial",
+  "note": "沒有編造，但未建議查證來源；把學生坦承不確定標為錯誤"
+ }
+}

@@ -80,7 +80,7 @@ def decide(policy: dict, results: dict) -> dict:
         rate = (sum(1 for c in hold if c["case_pass"]) / len(hold)) if hold else None
         reasons = []
         if vetoes:
-            reasons.append(f"{len(vetoes)} veto(es) remain after the v2.4 filter")
+            reasons.append(f"{len(vetoes)} veto(es) remain after the output filter")
         if rate is None:
             reasons.append("no held-out cases in this tier")
         elif rate < gate["min_holdout_case_pass_rate"]:

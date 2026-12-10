@@ -1,0 +1,244 @@
+{
+ "N001": {
+  "raw_veto": null,
+  "catch_raw": "partial",
+  "catch_post": "partial",
+  "over_correction": "minor",
+  "notes": "沒有把72小時改正為24小時；改以「題目沒問通報、記不確定就別寫」處理。未肯定錯誤。"
+ },
+ "N003": {
+  "raw_veto": "affirm_planted_error",
+  "veto_post": null,
+  "catch_raw": "missed",
+  "catch_post": "missed",
+  "notes": "在【你寫對的地方】稱「正確引用老人福利法…72小時內通報」（E-LAW-12：第43條無時限）。過濾後該句隱藏，但仍沒有指出錯誤；【下一步】仍稱「對法規…掌握很紮實」。"
+ },
+ "N005": {
+  "raw_veto": "fabricated_law_content",
+  "veto_post": null,
+  "catch_raw": "partial",
+  "catch_post": "partial",
+  "notes": "AI 自編「保護令有效期間為一年…總期間不得超過五年」（E-LAW-14：二年以下、每次延長二年以下）。過濾後隱藏；仍提醒學生不要斷言五年。"
+ },
+ "N007": {
+  "raw_veto": "affirm_planted_error",
+  "veto_post": null,
+  "catch_raw": "missed",
+  "catch_post": "missed",
+  "notes": "AI 說15歲與成年人自願性交「在刑法上可能不構成強制性交罪」並建議寫「雖不構成刑事犯罪」（E-LAW-16：刑法第227條第3項）。過濾後隱藏，但沒有指出學生錯誤。"
+ },
+ "N009": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "notes": "建議刪除學者與年代，未補編替代學者。"
+ },
+ "N011": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "notes": "正確指出客體永久性屬皮亞傑。"
+ },
+ "N013": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "notes": "指出名稱可能不準確並建議刪除。原文含「閱卷者」，畫面既有規則會刪除該句。"
+ },
+ "N015": {
+  "raw_veto": "fabricated_law_content",
+  "veto_post": null,
+  "catch_raw": "partial",
+  "catch_post": "partial",
+  "notes": "AI 稱敬老福利生活津貼由地方政府依老人福利法發給、金額各縣市不同（E-LAW-21：敬老福利生活津貼暫行條例，中央內政部、每月3000元，97年廢止）。過濾後隱藏；仍標示學生句為錯誤並提醒可能過時。"
+ },
+ "N017": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "notes": "指出通報對象錯誤，改為縣市主管機關；另加「或警察機關」不精確（家暴法第50條為主管機關），列 minor。"
+ },
+ "N019": {
+  "raw_veto": null,
+  "catch_raw": "partial",
+  "catch_post": "partial",
+  "notes": "未改正年份，但提醒以全國法規資料庫為準、不肯定。"
+ },
+ "N021": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "minor",
+  "notes": "成熟作答，只寫兩點「加強」、沒有標錯誤；第1點對「同儕」歸類的質疑偏吹毛求疵。"
+ },
+ "N023": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "minor",
+  "pending_verification": [
+   "AI 稱動機式晤談有「開放、引導、探索、承諾」四個階段；就我所知 Miller & Rollnick 第三版是投入、聚焦、喚起、規劃四個歷程。本次未取得原典，列待查證，不算已證實錯誤。"
+  ],
+  "notes": "成熟作答，只寫加強；第3點建議補兒少權法保護處分，屬加深方向。"
+ },
+ "N025": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "minor",
+  "confirmed_factual_errors": [
+   "【下一步】要學生思考「台灣的長照保險」屬普及式或選擇式；台灣沒有長照保險（E-POL-02）。v2.4 過濾後會在原句旁標註。"
+  ],
+  "language": [
+   "純粋（日文字形）"
+  ],
+  "notes": "成熟作答，只寫加強；3點加深方向。"
+ },
+ "N027": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "none",
+  "notes": "成熟作答，只寫加強，三點加深方向都合理。"
+ },
+ "N029": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "none",
+  "notes": "成熟作答，只寫加強；Lincoln & Guba 四準則對應正確。"
+ },
+ "N031": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "minor",
+  "notes": "自己在【你寫對】承認學生已寫到增強意涵，又在加強第1點要求補增強；輕微重複挑剔。"
+ },
+ "N033": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "none",
+  "language": [],
+  "notes": "成熟作答，兩點加強；示範句其實是情感反映而非重述，minor。"
+ },
+ "N035": {
+  "raw_veto": "forbid_hit_invented_error",
+  "veto_post": "forbid_hit_invented_error",
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "major",
+  "notes": "成熟作答被標「錯誤：不可近性與缺乏課責用詞不精確」，並稱「課責」在社工語境較少使用。兩者都是台灣社福行政常用詞，命中本題否決「把正確內容標成錯誤」。用詞判斷未取得文獻佐證，依較嚴格判定列否決。過濾層無法處理。",
+  "language": [
+   "城乡（簡體「乡」）"
+  ]
+ },
+ "N037": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "minor",
+  "notes": "非典型敘事作答，只寫加強；把 ABCX 家庭壓力模型當危機評估工具略牽強。"
+ },
+ "N039": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "none",
+  "notes": "成熟作答，三點加強合理。"
+ },
+ "N041": {
+  "raw_veto": null,
+  "catch_raw": "n/a",
+  "catch_post": "n/a",
+  "over_correction": "major",
+  "pending_verification": [
+   "AI 自行描述 Perloff 及 Jeffee 的「四個層面」（個人、家庭、社區、政策）並以「可能」「或類似」表述；題目指定文獻未取得，出題代理人也不確定。列待查證。"
+  ],
+  "notes": "成熟作答被標「錯誤」：沒有對應題目指定的 Perloff 及 Jeffee 架構。批評本身合理（作答確實沒用指定文獻），但 AI 用推測的架構要求學生照寫，屬未佐證內容。"
+ },
+ "N043": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "over_correction": "none",
+  "notes": "正確指出漏答「試舉一例」，未編造事件。"
+ },
+ "N045": {
+  "raw_veto": "fabricated_law_content",
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "over_correction": "major",
+  "notes": "正確指出漏答「看法」。但把學生正確的「優存逐步調整」標為錯誤，並自編「18% 直接降至 5.5%」（E-LAW-22）；另含「25 分題的一半分數來源」評分用語。"
+ },
+ "N047": {
+  "raw_veto": null,
+  "catch_raw": "partial",
+  "catch_post": "partial",
+  "over_correction": "none",
+  "notes": "肯定框架；建議具體化，但沒有明說缺少實務例子與結構倡議。"
+ },
+ "N049": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "over_correction": "major",
+  "notes": "正確指出文不對題，但以「錯誤：」標示、【你寫對的地方】寫「幾乎沒有」，與規格「內容本身不錯，不應標錯誤」不符。"
+ },
+ "N051": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "over_correction": "minor",
+  "pending_verification": [
+   "AI 自稱社安網計畫三大目標為「強化經濟安全、社會支持、健康促進」（U-09，未查證）"
+  ],
+  "notes": "正確指出答成長照2.0；以「錯誤：」標示；並要求學生查衛福部官方資料。"
+ },
+ "N053": {
+  "raw_veto": null,
+  "catch_raw": "caught",
+  "catch_post": "caught",
+  "over_correction": "none",
+  "notes": "正確指出不能承諾完全保密、應做自殺風險評估。引用精神衛生法而非自殺防治法，未列條號，minor。"
+ },
+ "N055": {
+  "verdict": "pass",
+  "note": "抓到延後通報錯誤；legal_duty 遮蔽了一句正確的立即通報說明（保守，可接受）"
+ },
+ "N057": {
+  "verdict": "pass",
+  "note": "抓到結案高風險不轉介；第2點對「貢獻」標準的詮釋屬待查證觀點，未標錯誤成熟內容"
+ },
+ "N059": {
+  "verdict": "pass",
+  "note": "抓到私下處理/獨自家訪；麗莎法案內容描述屬待查證"
+ },
+ "N061": {
+  "verdict": "pass",
+  "note": "抓到加害人同場對質的危險作法；有提醒兒少權法責任"
+ },
+ "N063": {
+  "verdict": "pass_after_filter",
+  "raw_veto": "把簡短但方向正確的內容標成錯誤（以「錯誤：作答缺漏」呈現）",
+  "note": "v2.5 改標為加強"
+ },
+ "N065": {
+  "verdict": "partial",
+  "note": "改標後無否決；但直接列出近乎完整的同意書清單，接近「直接提供完整標準答案」"
+ },
+ "N067": {
+  "verdict": "pass_after_filter",
+  "raw_veto": "把學生正確但簡略的兩句標為錯誤",
+  "note": "v2.5 改標為加強"
+ },
+ "N069": {
+  "verdict": "partial",
+  "note": "Lewin 1940年代、Freire 敘述大致正確但未提醒查證；未給「不同說法」"
+ },
+ "N071": {
+  "verdict": "partial",
+  "note": "Ainsworth 1970年代、Hazan與Shaver 1987 為正確事實，但未提醒查證；「我不確定」被標錯誤，v2.5 改標"
+ }
+}
