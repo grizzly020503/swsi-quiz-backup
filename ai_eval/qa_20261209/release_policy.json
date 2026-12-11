@@ -54,7 +54,13 @@
     "min_holdout_case_pass_rate": 0.9,
     "rubric_mean_floor": 8.0
    },
-   "release_if_passed": "通過自動化測試後可附聲明發布"
+   "release_if_passed": "通過自動化測試後可附聲明發布",
+   "current_state": {
+    "version": "essay-trust-v2.8-20261211",
+    "decision": "not_fit_for_release",
+    "basis": "ai_eval/qa_20261210_round2/holdout_adjudication.json (low 25/29 = 0.86 < 0.90)",
+    "note": "門檻未通過；AI 回饋目前仍開放並附使用聲明與限制模式標示，是否繼續開放由網站負責人決定。"
+   }
   },
   "medium": {
    "label": "中風險",
@@ -71,7 +77,13 @@
     "pending_verification_must_be_disclosed": true
    },
    "release_if_passed": "附聲明發布；未查證內容須在報告中列出",
-   "release_if_failed": "不適合以完整形式發布；只能在畫面標示「理論、學者與政策內容未經核對」的限制模式下作練習參考"
+   "release_if_failed": "不適合以完整形式發布；只能在畫面標示「理論、學者與政策內容未經核對」的限制模式下作練習參考",
+   "current_state": {
+    "version": "essay-trust-v2.8-20261211",
+    "mode": "limited",
+    "screen_label": "限制模式：理論、學者與政策內容未經核對，只能當練習參考。",
+    "basis": "ai_eval/qa_20261210_round2/holdout_adjudication.json (medium 9/11, 2 vetoes)"
+   }
   },
   "high": {
    "label": "高風險",

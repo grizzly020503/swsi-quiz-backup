@@ -5241,7 +5241,7 @@ html[data-fs="2"]{
 (function(){
   'use strict';
 
-  var GUIDE_VERSION='essay-trust-v2.7-20261210';
+  var GUIDE_VERSION='essay-trust-v2.8-20261211';
   window.SWSI_ESSAY_TRUST_VERSION=GUIDE_VERSION;
 
   function E(v){
@@ -5618,6 +5618,8 @@ html[data-fs="2"]{
   // Verbatim user notice required for this feature (2026-12-09 request).
   var AI_NOTICE='本功能為 AI 輔助申論練習與學習回饋工具，並非正式閱卷、標準答案或專業實務指導。內容未經全面人工專家審查，重要法規及專業知識仍應以官方資料與專業教材為準。';
   window.SWSI_ESSAY_AI_NOTICE=AI_NOTICE;
+  // release_policy.json medium tier release_if_failed (2026-12-11 holdout: medium 0.82, 2 vetoes): limited mode label.
+  var AI_LIMITED_NOTE='限制模式：理論、學者與政策內容未經核對，只能當練習參考。';
   function essayQuestionText(id){
     var e=(window.ESSAYS||[]).find(function(x){return x&&x.id===id;})||{};
     return T(e.q||e.question||e.topic||'');
@@ -5677,7 +5679,7 @@ html[data-fs="2"]{
     lawHtml=safetyNoteHTML(safe.flags,highRisk)+lawHtml;
     out.innerHTML='<div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:10px;padding:14px;font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap">'+html+'</div>'
       +lawHtml
-      +'<div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6">⚠ '+E(AI_NOTICE)+'<br>版本：'+E(GUIDE_VERSION)+'</div>'
+      +'<div style="font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.6">⚠ '+E(AI_NOTICE)+'<br>'+E(AI_LIMITED_NOTE)+'<br>版本：'+E(GUIDE_VERSION)+'</div>'
       +reportAIButtonHTML(id);
     bindAIReport(out);
   }
@@ -5740,7 +5742,7 @@ html[data-fs="2"]{
       : '△ 這題的參考架構尚待逐題確認；AI 不會把它當標準答案，會直接以正式題目與你的作答為主。';
     return '<div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">'
       +'<details style="margin-bottom:9px;background:#FBF8EF;border:1px solid var(--line);border-radius:8px;padding:9px 12px"><summary style="cursor:pointer;color:var(--ink-soft);font-size:13px;font-weight:600">🔒 使用 AI 前請先閱讀</summary><div style="font-size:12px;color:var(--ink-soft);line-height:1.75;margin-top:8px">作答文字／照片會送至外部 AI 服務處理。請勿輸入或上傳真實個案姓名、身分證字號、電話、地址、病歷、機構內部文件或其他可識別資料。照片會先在本機縮小再送出。</div></details>'
-      +'<div class="aihelp" style="color:var(--ink-soft);margin-bottom:9px;font-size:12px;line-height:1.7">⚠ '+E(AI_NOTICE)+'</div>'
+      +'<div class="aihelp" style="color:var(--ink-soft);margin-bottom:9px;font-size:12px;line-height:1.7">⚠ '+E(AI_NOTICE)+'<br>'+E(AI_LIMITED_NOTE)+'</div>'
       +'<div class="aihelp" style="color:var(--ink-soft);margin-bottom:9px;font-size:12px;line-height:1.7">'+E(guideLine)+'</div>'
       +'<button id="aitype_'+E(id)+'" class="fbtn" style="width:100%;padding:11px;font-size:14px;color:var(--pine);font-weight:600" onclick="runAIFeedback(\''+E(id)+'\')">🤖 請 AI 看我的作答</button>'
       +'<input type="file" id="photo_'+E(id)+'" accept="image/*" multiple style="display:none" onchange="gradePhoto(\''+E(id)+'\',this)">'

@@ -167,12 +167,14 @@ async function browserChecks(base) {
   });
   const panelText = await page.locator('#swsi-safety-test').innerText();
   assert(panelText.includes(NOTICE), 'notice must show before use');
+  assert(panelText.includes('限制模式：理論、學者與政策內容未經核對'), 'limited-mode label before use');
   await page.evaluate(i => window.runAIFeedback(i), id);
   const out = page.locator('#airesult_' + id);
   await out.locator('[data-essay-ai-report]').waitFor({ timeout: 10000 });
   const text = await out.innerText();
   assert(!/第88條主要規範/.test(text), 'filtered text on screen');
   assert(text.includes(NOTICE), 'verbatim notice after result');
+  assert(text.includes('限制模式：理論、學者與政策內容未經核對'), 'limited-mode label after result (release_policy medium failed)');
   assert(/版本：essay-trust-v2\.\d+-/.test(text), 'version line');
   assert(/條文內容的句子已隱藏/.test(text), 'safety note for hidden article sentence');
   assert.strictEqual(aiCalls, 1, 'normal question calls AI once');
