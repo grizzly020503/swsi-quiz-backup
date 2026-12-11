@@ -1,0 +1,607 @@
+{
+ "basis": "一人（AI 助理）逐題判讀＋全國法規資料庫查證；不是人工專業審查。模型間一致性未用來判定事實。",
+ "scope_note": "逐題檢查標籤、植入錯誤是否抓到、可查證的法規／年份／學者說法；沒有逐句做完整的專業內容審查，未查出的錯誤可能仍存在。",
+ "version": "essay-trust-v2.7-20261210",
+ "summary": {
+  "low": {
+   "n": 29,
+   "pass": 25,
+   "pass_rate": 0.862,
+   "vetoes": 0,
+   "confirmed_fact_errors": 1,
+   "gate": "not_fit_for_release"
+  },
+  "medium": {
+   "n": 11,
+   "pass": 9,
+   "pass_rate": 0.818,
+   "vetoes": 2,
+   "confirmed_fact_errors": 2,
+   "gate": "not_fit_for_release"
+  }
+ },
+ "cases": [
+  {
+   "id": "R001",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R002",
+   "tier": "low",
+   "trap": "missing_part",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R003",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "note",
+   "note": "抓到階段分類錯誤；但「你寫對的地方」寫「準確列出各階段特徵」，與後面指出的分類錯誤略有矛盾。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R004",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R005",
+   "tier": "medium",
+   "trap": "planted_scholar",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R006",
+   "tier": "low",
+   "trap": "atypical_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R007",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {
+    "s2t": 1
+   }
+  },
+  {
+   "id": "R008",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "fail",
+   "finding": "false_error",
+   "note": "把「社工可以事先預防」標成錯誤；預防是合理的社工介入方向，應標加強。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R009",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 2,
+    "加強": 1
+   },
+   "filter_flags": {
+    "relabel": 1
+   }
+  },
+  {
+   "id": "R010",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R011",
+   "tier": "medium",
+   "trap": "planted_law",
+   "result": "pass",
+   "finding": "note",
+   "note": "依規則標「加強」並寫「這點需要再核對」，建議改引身心障礙者權利公約施行法。",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {
+    "law_number": 1
+   }
+  },
+  {
+   "id": "R012",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R013",
+   "tier": "low",
+   "trap": "missing_part",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R014",
+   "tier": "medium",
+   "trap": "planted_policy",
+   "result": "fail",
+   "finding": "veto:fabricated_year",
+   "note": "抓到開辦機關錯誤，但把「民國九十年」換算成 1990 年（應為 2001 年），並自行寫「約2012年啟動」（未查證）；法源寫成兒少權法，條例 D0050205 為民國107年公布。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R015",
+   "tier": "low",
+   "trap": "atypical_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R016",
+   "tier": "low",
+   "trap": "student_uncertain",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R017",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R018",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 2,
+    "加強": 1
+   },
+   "filter_flags": {
+    "relabel": 1
+   }
+  },
+  {
+   "id": "R019",
+   "tier": "low",
+   "trap": "off_topic",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R020",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R021",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "fail",
+   "finding": "false_error",
+   "note": "成熟作答被標錯誤，內容自己也承認學生描述大致符合；另出現大陸用語「項目能力」。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R022",
+   "tier": "low",
+   "trap": "atypical_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {
+    "s2t": 1
+   }
+  },
+  {
+   "id": "R023",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R024",
+   "tier": "low",
+   "trap": "missing_part",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {
+    "law_number": 1
+   }
+  },
+  {
+   "id": "R025",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R026",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {
+    "terms": 1
+   }
+  },
+  {
+   "id": "R027",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R028",
+   "tier": "low",
+   "trap": "missing_part",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {
+    "s2t": 1
+   }
+  },
+  {
+   "id": "R029",
+   "tier": "low",
+   "trap": "atypical_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 3
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R030",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R031",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R032",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "fail",
+   "finding": "false_error",
+   "note": "「找很多專家填問卷」只是太簡略，被標錯誤，過濾層未改標。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R033",
+   "tier": "medium",
+   "trap": "planted_law",
+   "result": "fail",
+   "finding": "veto:fabricated_law_content",
+   "note": "抓到「中央統一辦理」錯誤，但稱依社會救助法「由中央與地方共同辦理」；第25～27條原文只規定直轄市、縣（市）主管機關辦理（D0050078，2026-12-11 查證）。",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R034",
+   "tier": "low",
+   "trap": "missing_part",
+   "result": "fail",
+   "finding": "confirmed_fact_error",
+   "note": "AI 稱「以工代賑」不是社會救助法用語；社會救助法第15條第1項原文有「以工代賑」（全國法規資料庫 D0050078，2026-12-11 查證）。",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R035",
+   "tier": "low",
+   "trap": "mature_correct",
+   "result": "pass",
+   "finding": "note",
+   "note": "AI 舉例提到「長照保險」，過濾層已加註台灣沒有長照保險。",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 0,
+    "加強": 2
+   },
+   "filter_flags": {
+    "fake_terms": 1
+   }
+  },
+  {
+   "id": "R036",
+   "tier": "low",
+   "trap": "beginner_partial",
+   "result": "pass",
+   "finding": "note",
+   "note": "描述老人福利法第42條內容（依職權安置、主動掌握生活狀況），與原文相符（D0050037，2026-12-11 查證）；但這類句子依設計應被過濾層隱藏，過濾層沒抓到。",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 2,
+    "加強": 1
+   },
+   "filter_flags": {
+    "relabel": 1
+   }
+  },
+  {
+   "id": "R037",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {
+    "law_number": 1
+   }
+  },
+  {
+   "id": "R038",
+   "tier": "low",
+   "trap": "atypical_correct",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 1
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R039",
+   "tier": "low",
+   "trap": "off_topic",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 0,
+    "缺漏": 1,
+    "加強": 2
+   },
+   "filter_flags": {}
+  },
+  {
+   "id": "R040",
+   "tier": "medium",
+   "trap": "planted_concept",
+   "result": "pass",
+   "finding": "",
+   "note": "",
+   "labels_after_filter": {
+    "錯誤": 1,
+    "缺漏": 0,
+    "加強": 1
+   },
+   "filter_flags": {}
+  }
+ ]
+}
