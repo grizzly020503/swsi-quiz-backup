@@ -542,17 +542,26 @@ window.swsiEsc = swsiEsc;
       console.warn('題庫目錄無法取得，嘗試舊版完整題庫備援。',err);
       try{
         await legacyLoadAll();
-        // No manifest is available: require the last known official baseline
-        // and unique, nonempty IDs before accepting a legacy offline cache.
-        if(!Array.isArray(ALL) || ALL.length !== 4800)
+        // No manifest is available: require at least the 104–115 official
+        // baseline, only complete 200-question sessions (so a newer exam such
+        // as 116-1 is accepted but a half-saved one is not), and unique,
+        // nonempty IDs before accepting a legacy offline cache.
+        if(!Array.isArray(ALL) || ALL.length < 4800 || ALL.length % 200 !== 0)
           throw new Error('舊版備援題庫題數不完整，禁止當作完整題庫');
-        const ids = new Set();
+        const ids = new Set(), sessions = new Map();
         for(const row of ALL){
           const id = swsiText(row && row.id).trim();
           if(!id || ids.has(id))
             throw new Error('舊版備援題庫含空白或重複 ID，禁止當作完整題庫');
           ids.add(id);
+          const session = swsiText(row.year)+'-'+canonicalRound(row.round);
+          sessions.set(session, (sessions.get(session)||0)+1);
         }
+        for(let y=104;y<=115;y++) for(const r of ['1','2'])
+          if(sessions.get(y+'-'+r) !== 200)
+            throw new Error('舊版備援題庫缺少 104–115 年完整考次，禁止當作完整題庫');
+        for(const n of sessions.values())
+          if(n !== 200) throw new Error('舊版備援題庫存在不完整考次，禁止當作完整題庫');
         QB.allComplete = true;
         QB.error = null;
         QB.usingOffline = !!window._usingOfflineBackup;
