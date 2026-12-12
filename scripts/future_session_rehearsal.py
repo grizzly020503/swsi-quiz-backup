@@ -23,6 +23,7 @@ import copy
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,10 +128,11 @@ def main() -> int:
     print(f"synthetic {NEW_YEAR}-1 added: bank now {total} questions")
     if args.no_checks:
         return 0
-    tmp = target / ".rehearsal-tmp"
-    tmp.mkdir(exist_ok=True)
     failed = 0
-    for name, code, tail in run_checks(target, tmp):
+    # Reports go outside the checkout: audit scripts refuse in-repo output.
+    with tempfile.TemporaryDirectory(prefix="swsi-rehearsal-") as tmpdir:
+        results = run_checks(target, Path(tmpdir))
+    for name, code, tail in results:
         print(f"{'PASS' if code == 0 else 'FAIL'}  {name}  ::  {tail}")
         failed += code != 0
     print(f"FUTURE SESSION REHEARSAL {'OK' if not failed else 'FAILED'}: "
