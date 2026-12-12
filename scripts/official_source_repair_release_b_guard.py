@@ -142,6 +142,7 @@ LIVE_FIELDS = TEXT + GRADING + ('exp_why', 'analysis_status')
 
 
 def live_state(rows_live: list) -> str:
+    from explanation_successors import advance
     proof = json.loads((ROOT / PROOF).read_text(encoding='utf-8'))
     rows = proof['rows']
     require(sorted(r['id'] for r in rows_live) == sorted(rows), 'live row set mismatch')
@@ -150,7 +151,9 @@ def live_state(rows_live: list) -> str:
     if all(official(r, rows[r['id']]['after']) for r in rows_live):
         for r in rows_live:
             if r['id'] in proof['explanation_kept_ids']:
-                require(r.get('exp_why') == rows[r['id']]['after'].get('exp_why'), 'kept explanation lost in production ' + r['id'])
+                # Later recorded hand-written rewrites (explanation_successors) are the only accepted change.
+                kept = advance(r['id'], {'exp_why': rows[r['id']]['after'].get('exp_why')})['exp_why']
+                require(r.get('exp_why') == kept, 'kept explanation lost in production ' + r['id'])
             else:
                 # Cleared by the release; the AI job may regenerate it afterwards.
                 require(r.get('analysis_status') in ('pending', 'analyzing', 'ready', 'review'), 'unexpected analysis state ' + r['id'])

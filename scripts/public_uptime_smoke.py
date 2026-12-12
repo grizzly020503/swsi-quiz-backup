@@ -371,8 +371,9 @@ def main() -> int:
             )
             fallback_signals = json.loads(body)
             fallback_signal_items = fallback_signals.get("items") or []
-            if int(fallback_signals.get("questions_loaded", -1)) != 4800:
-                raise AssertionError("Netlify fallback signals: questions_loaded != 4800")
+            fallback_count = int(fallback_signals.get("questions_loaded", -1))
+            if not 4800 <= fallback_count <= question_total or fallback_count % 200:
+                raise AssertionError("Netlify fallback signals: historical baseline/available question count invalid")
             if int(fallback_signals.get("item_count", -1)) != len(fallback_signal_items) or not fallback_signal_items:
                 raise AssertionError("Netlify fallback signals: item_count mismatch or empty")
 

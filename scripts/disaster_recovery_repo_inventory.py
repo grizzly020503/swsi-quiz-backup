@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from question_bank_shape import manifest_total
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -40,8 +42,10 @@ for marker in ("status: 410", "Deprecated bulk MOJ downloader", "sync-legal-watc
 
 manifest_path = ROOT / "cdn/question-shards/manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-require(manifest.get("total_questions") == 4800, "question total is not 4800")
-require(manifest.get("shard_count") == 24, "question shard count is not 24")
+try:
+    expected_total = manifest_total(manifest)
+except ValueError as exc:
+    raise AssertionError(f"question manifest shape invalid: {exc}") from exc
 
 shard_dir = manifest_path.parent
 expected_shards = {row["file"] for row in manifest["shards"]}
@@ -67,7 +71,7 @@ for row in manifest["shards"]:
         f"{row['file']}: question count mismatch",
     )
     total += len(questions)
-require(total == 4800, f"loaded shard total mismatch: {total}")
+require(total == expected_total, f"loaded shard total mismatch: {total} != {expected_total}")
 
 # Scan for high-confidence credential VALUE formats. Environment variable names
 # such as SUPABASE_SERVICE_ROLE_KEY are expected source code and are not secrets.

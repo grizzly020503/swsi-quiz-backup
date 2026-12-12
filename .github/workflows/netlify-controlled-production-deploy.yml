@@ -183,7 +183,9 @@ jobs:
           assert int(current.get('source_feed_count') or 0) >= 17, current.get('source_feed_count')
           feed_error_count = current.get('feed_error_count')
           assert feed_error_count is not None and int(feed_error_count) == 0, feed_error_count
-          assert int(signals.get('questions_loaded') or 0) == 4800
+          # 104–115 baseline is 4,800; newer complete 200-question sessions may follow.
+          questions_loaded = int(signals.get('questions_loaded') or 0)
+          assert questions_loaded >= 4800 and questions_loaded % 200 == 0, questions_loaded
           assert int(signals.get('item_count') or -1) == len(signals.get('items') or [])
           assert int(events.get('event_count') or -1) == len(events.get('events') or [])
           assert int(trends.get('event_count') or -1) == len(trends.get('trends') or [])
@@ -192,7 +194,7 @@ jobs:
           print(
               'NETLIFY CONTROLLED PREDEPLOY CONTRACT OK '
               f"sources={current['source_feed_count']} "
-              f"signals={signals['item_count']}/4800 "
+              f"signals={signals['item_count']}/{signals['questions_loaded']} "
               f"events={events['event_count']} "
               f"trends={trends['event_count']}/history-v2.2"
           )
@@ -330,7 +332,9 @@ jobs:
           assert int(current.get('source_feed_count') or 0) >= 17
           feed_error_count = current.get('feed_error_count')
           assert feed_error_count is not None and int(feed_error_count) == 0
-          assert int(signals.get('questions_loaded') or 0) == 4800
+          # 104–115 baseline is 4,800; newer complete 200-question sessions may follow.
+          questions_loaded = int(signals.get('questions_loaded') or 0)
+          assert questions_loaded >= 4800 and questions_loaded % 200 == 0, questions_loaded
           assert int(signals.get('item_count') or -1) == len(signals.get('items') or [])
           assert int(events.get('event_count') or -1) == len(events.get('events') or [])
           assert int(trends.get('event_count') or -1) == len(trends.get('trends') or [])
@@ -339,7 +343,7 @@ jobs:
           print(
               'NETLIFY CONTROLLED PRODUCTION HTTP CHECK OK '
               f"sources={current['source_feed_count']} "
-              f"signals={signals['item_count']}/4800 "
+              f"signals={signals['item_count']}/{signals['questions_loaded']} "
               f"events={events['event_count']} "
               f"trends={trends['event_count']}/history-v2.2"
           )

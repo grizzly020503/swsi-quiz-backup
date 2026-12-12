@@ -252,12 +252,12 @@ jobs:
 
           curl --silent --show-error --fail "$ORIGIN/question-shards/manifest.json?verify=$GITHUB_RUN_ID" -o /tmp/question-manifest.json
           python - <<'PY'
-          import json
+          import json, sys
+          sys.path.insert(0, 'scripts')
+          from question_bank_shape import manifest_total
           m = json.load(open('/tmp/question-manifest.json', encoding='utf-8'))
-          assert int(m['total_questions']) == 4800, m
-          assert int(m['shard_count']) == 24, m
-          assert len(m['shards']) == 24, m
-          print('QUESTION CORPUS OK: 4800 / 24 shards')
+          total = manifest_total(m)
+          print(f"QUESTION CORPUS OK: {total} / {m['shard_count']} shards")
           PY
 
           cors_code="$(curl --silent --show-error -X OPTIONS \
