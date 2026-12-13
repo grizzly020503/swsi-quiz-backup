@@ -146,9 +146,9 @@
             <h3>iPhone／iPad（用 Safari）</h3>
             <ol class="swsi-install-steps">
               <li>用 <b>Safari</b> 打開 SWSI 網站。</li>
-              <li>點畫面下方的<b>分享按鈕</b>（方框加向上箭頭）。<br>如果下方只看到 <span class="swsi-install-key">⋯</span>，先點它，再點「分享」。iPad 的分享按鈕在右上角。</li>
+              <li>點網址列旁的 <span class="swsi-install-key">⋯</span>，再點「分享」。<br>舊版 iOS 是直接點畫面下方的分享按鈕（方框加向上箭頭）。iPad 的按鈕在右上角。</li>
               <li>往下滑，點 <span class="swsi-install-key">加入主畫面</span>。</li>
-              <li>名稱可以不改，點右上角的 <span class="swsi-install-key">加入</span>。</li>
+              <li>如果看到「以網頁 App 開啟」的開關，請保持<b>打開</b>（綠色）。名稱可以不改，點右上角的 <span class="swsi-install-key">加入</span>。</li>
               <li>回到手機桌面，找到 SWSI 圖示，之後點它就能開啟。</li>
             </ol>
             <div class="swsi-public-info-note">用 iPhone 的 Chrome 也可以：點網址列旁的分享按鈕，再點「加入主畫面」。找不到這個選項時，改用 Safari 最穩。</div>
@@ -159,12 +159,12 @@
             <button type="button" class="swsi-install-action" data-install-prompt hidden>直接安裝到手機</button>
             <ol class="swsi-install-steps">
               <li>用 <b>Chrome</b> 打開 SWSI 網站。</li>
-              <li>點右上角的 <span class="swsi-install-key">⋮</span>（三個點）。</li>
-              <li>點 <span class="swsi-install-key">安裝應用程式</span> 或 <span class="swsi-install-key">加到主畫面</span>（不同手機的字樣略有不同）。</li>
-              <li>跳出確認視窗時，點 <span class="swsi-install-key">安裝</span>。</li>
+              <li>點網址列右邊的 <span class="swsi-install-key">⋮</span>（三個點）。網址列設在畫面下方的手機，⋮ 在右下角。</li>
+              <li>在選單裡點 <span class="swsi-install-key">安裝並建立捷徑</span>。<br>舊版 Chrome 叫「加到主畫面」，有些手機會直接顯示「安裝應用程式」，點哪一個都可以。</li>
+              <li>跳出視窗後點 <span class="swsi-install-key">安裝</span>。如果同時看到「安裝」和「建立捷徑」，選「安裝」。</li>
               <li>回到手機桌面或應用程式列表，找到 SWSI 圖示，之後點它就能開啟。</li>
             </ol>
-            <div class="swsi-public-info-note">三星手機用內建的「網際網路」瀏覽器時，可點下方選單找「新增頁面至」→「主畫面」。找不到時，改用 Chrome 最穩。</div>
+            <div class="swsi-public-info-note">選單裡找不到上面任何一個選項時：先把 Chrome 更新到最新版，重新整理頁面再打開選單。三星手機內建的「網際網路」瀏覽器選單不一樣，建議直接改用 Chrome 照上面步驟做。</div>
           </section>
           <h3>安裝後要注意</h3>
           <ul>
