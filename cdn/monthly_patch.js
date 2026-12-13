@@ -2882,6 +2882,9 @@ html[data-fs="2"]{
       +row(swsiIcon('essay'),'我要練申論',drafts?('申論練習：這台裝置有 '+drafts+' 份草稿可接著寫'):'申論練習：歷屆申論與 AI 回饋',"swsiLearningAction('essay')",'', 'data-swsi-scenario="essay"')
       +row(swsiIcon('review'),'我要複習錯題',rv.due?('錯題複習：今天 '+rv.due+' 題到期'):(rv.active?('錯題複習：尚有 '+rv.active+' 題未熟練'):'錯題複習：目前沒有待複習題'),"swsiLearningAction('review')",'', 'data-swsi-scenario="review"')
       +'</div></div>'
+      +'<div class="swsi-myhub-list swsi-myhub-feedback">'
+      +row('旗','回報問題／提供建議','題目有錯、網站壞掉或有建議都可以告訴我們',"SWSI_FEEDBACK.openGeneral(this)")
+      +'</div>'
       +'<details class="swsi-myhub-more"><summary>更多與平台資訊</summary><div class="swsi-myhub-list">'
       +'<button type="button" class="swsi-myhub-row admin" data-swsi-admin-entry hidden onclick="swsiOpenAdminCenter()"><span class="ico">'+swsiIcon('chart')+'</span><span class="copy"><span class="label">管理中心</span><span class="meta">管理者專用</span></span><span class="arrow">'+swsiIcon('arrow')+'</span></button>'
       +row(swsiIcon('arrow'),'分享 SWSI','分享官方公開網址','swsiSharePlatform()')
@@ -2889,7 +2892,6 @@ html[data-fs="2"]{
       +row(swsiIcon('papers'),'資料來源','正式考題以官方資料為準',"swsiOpenPublicInfo('sources',this)")
       +row(swsiIcon('mine'),'隱私說明','了解平台保存哪些資料',"swsiOpenPublicInfo('privacy',this)")
       +row(swsiIcon('law'),'使用條款','免費分享與商業使用邊界',"swsiOpenPublicInfo('terms',this)")
-      +row('旗','回報問題／提供建議','協助改善網站或題目內容',"SWSI_FEEDBACK.openGeneral(this)")
       +'<button type="button" class="swsi-myhub-row admin-login" data-swsi-admin-login onclick="swsiOpenAdminCenter()"><span class="ico">'+swsiIcon('mine')+'</span><span class="copy"><span class="label">管理者入口</span><span class="meta">僅管理者使用</span></span><span class="arrow">'+swsiIcon('arrow')+'</span></button>'
       +'</div></details></section>';
   }
@@ -4776,7 +4778,17 @@ html[data-fs="2"]{
     st.textContent=`
       .swsi-report-mini{border:0;background:transparent;color:#68736E;font-family:'Noto Sans TC',sans-serif;font-size:11.5px;font-weight:700;line-height:1.3;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:none;white-space:nowrap}
       .swsi-report-mini:focus-visible{color:var(--pine-deep);text-decoration:underline;text-underline-offset:3px}@media(hover:hover) and (pointer:fine){.swsi-report-mini:hover{color:var(--pine-deep);text-decoration:underline;text-underline-offset:3px}}
-      .qmeta>.swsi-report-mini{margin:-10px -8px -10px auto}
+      .qmeta>.swsi-report-mini{margin:-6px 0 -6px auto}
+      .qcard .qmeta>.swsi-report-mini,.swsi-report-after .swsi-report-mini{font-size:13.5px;color:#3F5A4C;border:1px solid #C9D3CD;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;gap:4px}
+      @media(hover:hover) and (pointer:fine){.qcard .qmeta>.swsi-report-mini:hover,.swsi-report-after .swsi-report-mini:hover{border-color:#3F5A4C;text-decoration:none}}
+      .qcard .qmeta>.swsi-report-mini:active,.swsi-report-after .swsi-report-mini:active{transform:scale(.97)}
+      .swsi-report-after{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:12px 14px;border:1px dashed #C9D3CD;border-radius:14px;background:rgba(255,255,255,.6)}
+      .swsi-report-after>span{font-family:'Noto Sans TC',sans-serif;font-size:14.5px;color:#3B4540;line-height:1.5}
+      .swsi-report-home{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 6px;padding:14px 16px;border-radius:16px;border:1px solid #DCE4DF;background:#fff}
+      .swsi-report-home>span{font-family:'Noto Sans TC',sans-serif;font-size:15px;color:#3B4540;line-height:1.5}
+      .swsi-report-home>span b{display:block;color:#1F2A24;font-size:15.5px}
+      .swsi-report-home>button{border:1px solid #C9D3CD;background:#fff;color:#3F5A4C;border-radius:999px;min-height:44px;padding:0 16px;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer;white-space:nowrap}
+      .swsi-report-home>button:active{transform:scale(.97)}
       .swsi-report-inline{display:flex;justify-content:flex-end;align-items:center;margin:4px 0 9px}
       .ecard.open>.swsi-report-inline{margin:10px 0 2px;padding-top:7px;border-top:1px solid rgba(220,228,223,.7)}
       .swsi-report-footer-btn{border:0;background:transparent;color:#68736E;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:700;cursor:pointer;padding:5px 8px;margin-top:3px;text-decoration:underline;text-decoration-color:#B9C2BD;text-underline-offset:3px}
@@ -4970,6 +4982,8 @@ html[data-fs="2"]{
     var c=currentContext(),key=contextKey(c);lastContextKey=key;
     if(c.context_type==='mcq'){
       var meta=document.querySelector('#app .qcard .qmeta');if(meta&&!meta.querySelector('.swsi-report-mini'))meta.appendChild(makeMini());
+      var exp=document.querySelector('#app .qcard .exp');
+      if(exp&&!exp.querySelector(':scope > .swsi-report-after')){var after=document.createElement('div');after.className='swsi-report-after';var t=document.createElement('span');t.textContent='覺得答案或解析怪怪的？';var ab=makeMini();ab.textContent='⚑ 回報這題';ab.setAttribute('aria-label','回報這題的答案或解析');after.appendChild(t);after.appendChild(ab);exp.appendChild(after);}
       return;
     }
     if(c.context_type==='theory'||c.context_type==='law'){
@@ -4980,7 +4994,17 @@ html[data-fs="2"]{
     }
   }
 
-  function enhance(){ensureFooter();ensureContextButton();}
+  function ensureHomeReport(){
+    var tools=document.querySelector('#app .swsi-v4-tools');if(!tools||document.querySelector('#app .swsi-report-home'))return;
+    var anchor=document.querySelector('#app .swsi-install-home')||tools;
+    var box=document.createElement('section');box.className='swsi-report-home';box.setAttribute('aria-label','回報問題');
+    box.innerHTML='<span><b>發現題目錯誤或網站問題？</b>也歡迎提供建議，我們會逐一查看。</span>';
+    var b=document.createElement('button');b.type='button';b.textContent='⚑ 回報問題';b.setAttribute('aria-label','回報網站問題或提供建議');
+    b.onclick=function(){if(window.SWSI_FEEDBACK&&typeof window.SWSI_FEEDBACK.openGeneral==='function')window.SWSI_FEEDBACK.openGeneral(b);else window.swsiOpenReport(b);};
+    box.appendChild(b);anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  }
+
+  function enhance(){ensureFooter();ensureContextButton();ensureHomeReport();}
   window.SWSI_FEEDBACK={version:VERSION,endpoint:ENDPOINT,currentContext:currentContext,open:function(){window.swsiOpenReport();}};
   enhance();
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('swsi-report-backdrop'))closeReport();});
