@@ -4337,7 +4337,11 @@ html[data-fs="2"]{
       .swsi-install-action.ghost{background:var(--paper);color:var(--brand-deep);border:1px solid var(--brand)}
       .swsi-install-action:active{transform:scale(.98)}
       .swsi-install-action:focus-visible,.swsi-install-device button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-      .swsi-install-home{margin:18px 0 4px}
+      .swsi-install-home{margin:18px 0 4px;position:relative}
+      .swsi-install-home.is-top{margin:14px 0 18px}
+      .swsi-install-home.is-top>button[data-swsi-public-info]{background:#FBF1E6;border-color:#E8C9A8;padding-right:52px}
+      .swsi-install-home.is-top .ico{background:#fff}
+      .swsi-install-home .swsi-install-dismiss{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink-3);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
       .swsi-install-home button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line-2);background:var(--paper);border-radius:16px;padding:14px 16px;min-height:64px;cursor:pointer;color:var(--ink);font:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
       .swsi-install-home button:active{transform:scale(.98)}
       .swsi-install-home button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
@@ -4744,15 +4748,29 @@ html[data-fs="2"]{
 
   // Home entry for the install guide, after the optional study tools; hidden
   // when SWSI is already opened from the home screen.
+  var INSTALL_DISMISS_KEY='swsi.installHome.dismissed';
+  function installDismissed(){try{return localStorage.getItem(INSTALL_DISMISS_KEY)==='1';}catch(_e){return false;}}
   function ensureHomeInstall(){
     var tools=document.querySelector('#app .swsi-v4-tools');
+    var existing=document.querySelector('#app .swsi-install-home.is-top');
+    if(existing){var heroNow=document.querySelector('#app .swsi-focus-hero');if(heroNow&&existing.previousElementSibling!==heroNow)heroNow.parentNode.insertBefore(existing,heroNow.nextSibling);return;}
     if(!tools||document.querySelector('#app .swsi-install-home'))return;
     if(installDevice().standalone)return;
+    var hero=document.querySelector('#app .swsi-focus-hero');
+    var top=!!hero&&!installDismissed();
     var box=document.createElement('section');
-    box.className='swsi-install-home';
+    box.className='swsi-install-home'+(top?' is-top':'');
     box.setAttribute('aria-label','安裝到手機');
-    box.innerHTML='<button type="button" data-swsi-public-info="install"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"></path></svg></span><span><b>安裝到手機</b><small>iPhone、Android 都有步驟</small></span><span class="go" aria-hidden="true">→</span></button>';
-    tools.parentNode.insertBefore(box,tools.nextSibling);
+    box.innerHTML='<button type="button" data-swsi-public-info="install"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"></path></svg></span><span><b>'+(top?'把題庫加到手機桌面':'安裝到手機')+'</b><small>'+(top?'像 App 一樣一點就開':'iPhone、Android 都有步驟')+'</small></span>'+(top?'':'<span class="go" aria-hidden="true">→</span>')+'</button>'+(top?'<button type="button" class="swsi-install-dismiss" aria-label="先不要，移到頁面下方">×</button>':'');
+    if(top){
+      box.querySelector('.swsi-install-dismiss').addEventListener('click',function(){
+        try{localStorage.setItem(INSTALL_DISMISS_KEY,'1');}catch(_e){}
+        box.remove();ensureHomeInstall();
+      });
+      hero.parentNode.insertBefore(box,hero.nextSibling);
+    }else{
+      tools.parentNode.insertBefore(box,tools.nextSibling);
+    }
   }
 
   ensureFooterBrand();
@@ -5000,7 +5018,8 @@ html[data-fs="2"]{
 
   function ensureHomeReport(){
     var tools=document.querySelector('#app .swsi-v4-tools');if(!tools||document.querySelector('#app .swsi-report-home'))return;
-    var anchor=document.querySelector('#app .swsi-install-home')||tools;
+    var bottomInstall=document.querySelector('#app .swsi-install-home:not(.is-top)');
+    var anchor=bottomInstall||tools;
     var box=document.createElement('section');box.className='swsi-report-home';box.setAttribute('aria-label','回報問題');
     box.innerHTML='<span><b>發現題目錯誤或網站問題？</b>也歡迎提供建議，我們會逐一查看。</span>';
     var b=document.createElement('button');b.type='button';b.textContent='⚑ 回報問題';b.setAttribute('aria-label','回報網站問題或提供建議');
