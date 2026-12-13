@@ -131,6 +131,13 @@ LIVE_FIELDS = ('id', 'question', 'opt_a', 'opt_b', 'opt_c', 'opt_d', 'answer', '
                'exp_why', 'exp_others', 'exp_trap', 'analysis_status')
 
 
+def released_states(proof: dict) -> dict:
+    """Postimage of each row, advanced through the recorded explanation successors."""
+    from explanation_successors import advance
+    return {i: advance(i, {k: proof['rows'][i]['after'].get(k) for k in LIVE_FIELDS if k != 'id'})
+            for i in proof['source_repair_ids'] + proof['moex_sync_followup_ids']}
+
+
 def live_state(rows: list[dict]) -> str:
     """Classify production: all 14 rows at preimage (not yet applied) or postimage (released)."""
     proof = json.loads((ROOT / PROOF).read_text(encoding='utf-8'))
@@ -138,7 +145,8 @@ def live_state(rows: list[dict]) -> str:
     require(sorted(r['id'] for r in rows) == sorted(ids), 'live row set mismatch')
     def same(row, ref):
         return all(row.get(k) == ref.get(k) for k in LIVE_FIELDS if k != 'id')
-    after = all(same(r, proof['rows'][r['id']]['after']) for r in rows)
+    states = released_states(proof)
+    after = all(same(r, states[r['id']]) for r in rows)
     if after:
         return 'LIVE_RELEASED_POSTIMAGES'
     # Before the guarded SQL: source rows equal their recorded preimage; HBSE-115-2-026

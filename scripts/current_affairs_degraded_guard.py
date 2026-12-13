@@ -15,6 +15,8 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from question_bank_shape import question_count_ok
+
 SNAPSHOTS = (
     "current_affairs.json",
     "current_affairs_signals.json",
@@ -57,10 +59,10 @@ def last_good_snapshot(root: Path, now: datetime) -> float:
         or not isinstance(news.get("items"), list)
         or not news["items"]):
         raise ValueError("last-good current-affairs source contract invalid")
-    if (int(signals.get("questions_loaded", -1)) != 4800
+    if (not question_count_ok(signals.get("questions_loaded", -1))
         or not isinstance(signals.get("items"), list)
         or int(signals.get("item_count", -1)) != len(signals["items"])):
-        raise ValueError("last-good 4,800-question signal contract invalid")
+        raise ValueError("last-good question-count signal contract invalid")
     if (not isinstance(events.get("events"), list)
         or int(events.get("event_count", -1)) != len(events["events"])
         or not isinstance(trends.get("trends"), list)

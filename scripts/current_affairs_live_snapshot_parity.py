@@ -20,6 +20,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from question_bank_shape import question_count_ok
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://wandering-wave-4418.c022050333.workers.dev"
 KINDS = ("current_affairs_signals", "current_affairs_events", "current_affairs_trends")
@@ -65,8 +67,8 @@ def expected(root: Path) -> dict[str, tuple[bytes, dict]]:
         items = payload.get(key)
         if not isinstance(items, list) or len(items) < 1:
             raise ValueError(f"tracked {kind} has empty or missing {key}")
-        if kind == "current_affairs_signals" and payload.get("questions_loaded") != 4800:
-            raise ValueError("tracked signals question count not 4800")
+        if kind == "current_affairs_signals" and not question_count_ok(payload.get("questions_loaded")):
+            raise ValueError("tracked signals question count does not cover the 4,800 baseline")
         baseline[kind] = (raw, payload)
     return baseline
 

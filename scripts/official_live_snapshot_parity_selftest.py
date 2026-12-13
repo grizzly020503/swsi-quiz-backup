@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from question_bank_shape import BASELINE_QUESTIONS
 from official_live_snapshot_parity import compare, check_local
 from historical_source_url_repair_plan import load_local_shards
 
 
 def main() -> int:
     baseline = load_local_shards()
-    assert len(baseline) == 4800
+    # 104–115 is the 4,800-row baseline; newer complete sessions may follow.
+    corpus = len(baseline)
+    assert corpus >= BASELINE_QUESTIONS and corpus % 200 == 0, corpus
     initial = check_local(baseline)
     assert initial["status"] == "MATCH"
-    assert initial["expected_questions"] == initial["live_questions"] == 4800
+    assert initial["expected_questions"] == initial["live_questions"] == corpus
 
     def single_mutation(field: str, changed_value) -> dict:
         observed = [dict(x) for x in baseline]
@@ -72,7 +75,7 @@ def main() -> int:
 
     assert not initial["database_written"] and not initial["release_approved"]
     assert baseline[0] == q0, "a QA helper mutated the official input"
-    print("OFFICIAL LIVE SNAPSHOT PARITY SELFTEST OK: 4800, 19k+ choices; official, grading, count, future, metadata negatives")
+    print(f"OFFICIAL LIVE SNAPSHOT PARITY SELFTEST OK: {corpus}, 19k+ choices; official, grading, count, future, metadata negatives")
     return 0
 
 

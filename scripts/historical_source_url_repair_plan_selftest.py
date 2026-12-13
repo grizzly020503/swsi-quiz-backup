@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from historical_source_url_repair_plan import load_local_shards, propose
+from question_bank_shape import BASELINE_QUESTIONS
 
 
 def altered_url(url: str, *, s: str) -> str:
@@ -30,7 +31,9 @@ def must_reject(rows: list[dict], phrase: str) -> None:
 
 def main() -> int:
     rows = load_local_shards()
-    assert len(rows) == 4800
+    # 104–115 is the 4,800-row baseline; newer complete sessions may follow.
+    corpus = len(rows)
+    assert corpus >= BASELINE_QUESTIONS and corpus % 200 == 0, corpus
     no_change = propose(rows)
     assert no_change["status"] == "NO_CHANGE" and no_change["proposed_url_changes"] == 0
 
@@ -119,7 +122,7 @@ def main() -> int:
         assert not url_out.exists(), "unsafe URL must not become a proposal"
         core = json.loads(core_out.read_text(encoding="utf-8"))
         assert core["status"] == "MATCH", "core parity excludes URL-only proof"
-        assert core["expected_questions"] == core["live_questions"] == 4800
+        assert core["expected_questions"] == core["live_questions"] == corpus
         assert core["release_approved"] is False and core["database_written"] is False
 
     # Offline/full-corpus failure must not suppress scheduled live-source QA.
@@ -146,12 +149,15 @@ def main() -> int:
     wrong_code[index]["source_url"] = original["source_url"].replace("code=112030", "code=000000")
     must_reject(wrong_code, "wrong exam_code")
 
-    must_reject(rows[:-1], "historical coverage incomplete")
+    # Drop a 104–115 row; dropping a newer-session row would leave the
+    # historical baseline complete, which is correctly not rejected.
+    historical_drop = next(i for i, r in enumerate(rows) if str(r.get("year")) == "104")
+    must_reject(rows[:historical_drop] + rows[historical_drop + 1:], "historical coverage incomplete")
     duplicates = [dict(r) for r in rows]
     duplicates[1]["id"] = duplicates[0]["id"]
     must_reject(duplicates, "duplicate question ID")
 
-    print("SOURCE URL PROPOSAL SELFTEST OK: 4800 no-op, source-only proposal, five safety rejections")
+    print(f"SOURCE URL PROPOSAL SELFTEST OK: {corpus} no-op, source-only proposal, five safety rejections")
     return 0
 
 

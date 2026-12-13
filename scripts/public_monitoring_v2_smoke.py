@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from question_bank_shape import manifest_total
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -226,7 +228,9 @@ def main() -> int:
         assert set(row).issubset(allowed_law_fields), row
 
     assert health.get("status") == "ok"
-    assert int(health.get("expected_total_questions") or 0) == 4800
+    published_total = manifest_total(json.loads(
+        (ROOT / "cdn/question-shards/manifest.json").read_text(encoding="utf-8")))
+    assert int(health.get("expected_total_questions") or 0) == published_total
     assert isinstance(sync.get("included_exams"), list)
 
     owner = (ROOT / "monthly_patch_parts/89.public-branding-info.part").read_text(encoding="utf-8")
@@ -295,7 +299,7 @@ def main() -> int:
     print(
         "PUBLIC MONITORING V2 CONTRACT OK: "
         f"sources={len(source_rows)}/{news['source_feed_count']}, news={len(items)}, events={len(event_rows)}, trends={len(trend_rows)}, "
-        f"laws={laws['matched_count']}/{laws['watch_count']}, questions=4800, five-radar-ui=yes"
+        f"laws={laws['matched_count']}/{laws['watch_count']}, questions={published_total}, five-radar-ui=yes"
     )
     return 0
 

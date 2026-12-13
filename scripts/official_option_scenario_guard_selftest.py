@@ -9,6 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from question_bank_shape import BASELINE_QUESTIONS
 from official_option_scenario_guard import read_rows, scan, validate_live_baseline, verified_shared_case_groups
 
 EXAMPLES = [
@@ -29,8 +30,11 @@ def row(ident: str, choice: str) -> dict:
 def main() -> int:
     verified_candidate = read_rows()
     base = scan(verified_candidate)
-    assert base["scanned_questions"] == 4800
-    assert base["scanned_options"] == 19200
+    # 104–115 is the 4,800-row baseline; newer complete sessions may follow.
+    corpus = len(verified_candidate)
+    assert corpus >= BASELINE_QUESTIONS and corpus % 200 == 0, corpus
+    assert base["scanned_questions"] == corpus
+    assert base["scanned_options"] == corpus * 4
     validate_live_baseline(verified_candidate)
     shared = verified_shared_case_groups(verified_candidate)
     assert shared["required_groups"] == 3 and shared["required_dependent_questions"] == 10, shared
@@ -70,7 +74,10 @@ def main() -> int:
     assert any(x["id"] == "R-105-2-16" and x["reason"] ==
                "missing_or_wrong_dependent_question_identity" for x in missing["context_risks"])
 
-    for invalid in ([], verified_candidate[:-1], verified_candidate + [verified_candidate[0]]):
+    # Drop/duplicate a 104–115 row (rows are session-sorted, so [0] is 104-1):
+    # removing a newer-session row would correctly leave the baseline complete.
+    assert str(verified_candidate[0]["year"]) == "104", verified_candidate[0]["id"]
+    for invalid in ([], verified_candidate[1:], verified_candidate + [verified_candidate[0]]):
         try:
             validate_live_baseline(invalid)
         except ValueError as exc:
@@ -83,7 +90,7 @@ def main() -> int:
         duplicate_number = [dict(row) for row in verified_candidate]
         victim = next(row for row in duplicate_number if row["id"] == "R-105-2-16")
         victim["qno"] = invalid_number
-        assert len(duplicate_number) == 4800
+        assert len(duplicate_number) == corpus
         try:
             validate_live_baseline(duplicate_number)
         except ValueError as exc:
@@ -140,7 +147,7 @@ def main() -> int:
         assert proc.returncode == 2, (proc.stdout, proc.stderr)
         report = json.loads(report_file.read_text(encoding="utf-8"))
         assert report["dataset_scope"] == "input_export"
-        assert report["scanned_questions"] == 4800
+        assert report["scanned_questions"] == corpus
         assert report["blocking_suspicions"] >= 1
         assert any(x["id"] == "R-107-2-04" and x["field"] == "opt_d" for x in report["risks"])
         assert report["official_core_modified"] is False and report["release_approval"] is False
@@ -154,7 +161,7 @@ def main() -> int:
         assert "duplicate" in str(exc)
     else:
         raise AssertionError("duplicate question ID was not rejected")
-    print("OFFICIAL OPTION SCENARIO SELFTEST OK: 4800 checked, 3 source-bug examples detected, no writes")
+    print(f"OFFICIAL OPTION SCENARIO SELFTEST OK: {corpus} checked, 3 source-bug examples detected, no writes")
     return 0
 
 

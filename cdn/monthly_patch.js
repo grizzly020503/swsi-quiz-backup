@@ -542,17 +542,26 @@ window.swsiEsc = swsiEsc;
       console.warn('題庫目錄無法取得，嘗試舊版完整題庫備援。',err);
       try{
         await legacyLoadAll();
-        // No manifest is available: require the last known official baseline
-        // and unique, nonempty IDs before accepting a legacy offline cache.
-        if(!Array.isArray(ALL) || ALL.length !== 4800)
+        // No manifest is available: require at least the 104–115 official
+        // baseline, only complete 200-question sessions (so a newer exam such
+        // as 116-1 is accepted but a half-saved one is not), and unique,
+        // nonempty IDs before accepting a legacy offline cache.
+        if(!Array.isArray(ALL) || ALL.length < 4800 || ALL.length % 200 !== 0)
           throw new Error('舊版備援題庫題數不完整，禁止當作完整題庫');
-        const ids = new Set();
+        const ids = new Set(), sessions = new Map();
         for(const row of ALL){
           const id = swsiText(row && row.id).trim();
           if(!id || ids.has(id))
             throw new Error('舊版備援題庫含空白或重複 ID，禁止當作完整題庫');
           ids.add(id);
+          const session = swsiText(row.year)+'-'+canonicalRound(row.round);
+          sessions.set(session, (sessions.get(session)||0)+1);
         }
+        for(let y=104;y<=115;y++) for(const r of ['1','2'])
+          if(sessions.get(y+'-'+r) !== 200)
+            throw new Error('舊版備援題庫缺少 104–115 年完整考次，禁止當作完整題庫');
+        for(const n of sessions.values())
+          if(n !== 200) throw new Error('舊版備援題庫存在不完整考次，禁止當作完整題庫');
         QB.allComplete = true;
         QB.error = null;
         QB.usingOffline = !!window._usingOfflineBackup;
@@ -4535,17 +4544,21 @@ html[data-fs="2"]{
       var qr=await monitorFetch(location.origin+'/question-shards/manifest.json?'+bust);
       if(!qr.ok)throw new Error('manifest HTTP '+qr.status);
       var qm=await qr.json();
-      if(Number(qm.total_questions)!==4800||Number(qm.shard_count)!==24||!Array.isArray(qm.shards)||qm.shards.length!==24)throw new Error('題庫 manifest 基線不符');
+      // 104–115 is the immutable baseline (24 sessions x 200). Newer complete
+      // sessions (116-1 ...) may follow, so require at least the baseline and an
+      // internally consistent manifest instead of an exact 4,800 total.
+      var qn=Number(qm.total_questions),qs=Number(qm.shard_count);
+      if(!Array.isArray(qm.shards)||qs!==qm.shards.length||qs<24||Number(qm.baseline_shard_count)!==24||qn<4800||qn!==qs*200||qm.shards.some(function(x){return Number(x&&x.question_count)!==200;}))throw new Error('題庫 manifest 基線不符');
       var hr=await monitorFetch(location.origin+'/auto/health.json?'+bust);
       if(!hr.ok)throw new Error('health HTTP '+hr.status);
       var health=await hr.json();
-      if(health.status!=='ok'||Number(health.expected_total_questions)!==4800)throw new Error('題庫 health 不正常');
+      if(health.status!=='ok'||Number(health.expected_total_questions)!==qn)throw new Error('題庫 health 不正常');
       var sr=await monitorFetch(location.origin+'/auto/sync_state.json?'+bust);
       if(!sr.ok)throw new Error('sync HTTP '+sr.status);
       var sync=await sr.json();
       if(!Array.isArray(sync.included_exams))throw new Error('考選部同步狀態格式異常');
       var exams=sync.included_exams.map(function(x){return String(x&&x.exam_code||'');}).filter(Boolean);
-      monitorItem('questions','ok','題庫 4,800 題／24 shards、health 正常；考選部自動同步考次：'+(exams.length?exams.join('、'):'目前無新增考次')+'。');
+      monitorItem('questions','ok','題庫 '+qn.toLocaleString('en-US')+' 題／'+qs+' shards、health 正常；考選部自動同步考次：'+(exams.length?exams.join('、'):'目前無新增考次')+'。');
       ok++;
     }catch(e){monitorItem('questions','bad','題庫監測失敗：'+(e&&e.message?e.message:'無法核對'));bad++;}
 

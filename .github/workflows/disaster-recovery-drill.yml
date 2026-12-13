@@ -184,12 +184,13 @@ jobs:
           grep -q "const VERSION = 'v7'" _site/sw.js
           grep -q 'swsi-exam-date-label' _site/monthly_patch.js
           python - <<'PY'
-          import json
+          import json, sys
           from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from question_bank_shape import manifest_total
           m=json.loads(Path('cdn/question-shards/manifest.json').read_text(encoding='utf-8'))
-          assert m['total_questions']==4800
-          assert m['shard_count']==24
-          print('STATIC RECOVERY BUILD OK questions=4800 shards=24 sw=v7')
+          total=manifest_total(m)
+          print(f"STATIC RECOVERY BUILD OK questions={total} shards={m['shard_count']} sw=v7")
           PY
 
       - name: Install isolated browser runtime
