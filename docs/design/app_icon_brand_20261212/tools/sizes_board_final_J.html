@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;padding:28px;background:#f5f5f2;font:16px "Noto Sans CJK TC",sans-serif;color:#333;width:1180px}
+h2{font-size:18px;margin:8px 0 14px}.r{display:flex;align-items:flex-end;gap:34px;margin-bottom:34px}.c{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px}
+.z img{image-rendering:pixelated}</style>
+<h2>正式版（用於 60px 以上：180 / 192 / 512）</h2><div class=r id=a></div>
+<h2>小尺寸簡化版（只用於 favicon 32 / 16）</h2><div class=r id=b></div>
+<script>for(const[id,n]of[['a','master_any_1024'],['b','master_small_1024']]){const r=document.getElementById(id);
+for(const s of[180,60,32,16])r.innerHTML+=`<div class=c><img src="out/_b_${n}_${s}.png" width=${s} height=${s}>${s}px 實際大小</div>`;
+for(const[s,z]of[[32,4],[16,8]])r.innerHTML+=`<div class="c z"><img src="out/_b_${n}_${s}.png" width=${s*z} height=${s*z}>${s}px 放大 ${z}×</div>`}</script>

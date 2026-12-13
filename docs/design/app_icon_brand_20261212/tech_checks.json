@@ -1,0 +1,50 @@
+{
+ "A_window": {
+  "bg": "51,85,79",
+  "main": "240,216,168",
+  "contrast": 5.91,
+  "coverage": 0.12,
+  "maxRadiusFrac": 0.622,
+  "maskable_safe": true
+ },
+ "B_cairn": {
+  "bg": "79,126,118",
+  "main": "248,248,240",
+  "contrast": 4.3,
+  "coverage": 0.094,
+  "maxRadiusFrac": 0.585,
+  "maskable_safe": true
+ },
+ "C_pebbles": {
+  "bg": "243,236,223",
+  "main": "80,128,120",
+  "contrast": 3.8,
+  "coverage": 0.106,
+  "maxRadiusFrac": 0.627,
+  "maskable_safe": true
+ },
+ "D_arches": {
+  "bg": "251,248,241",
+  "main": "192,208,200",
+  "contrast": 1.51,
+  "coverage": 0.174,
+  "maxRadiusFrac": 0.671,
+  "maskable_safe": true
+ },
+ "E_boat": {
+  "bg": "79,126,118",
+  "main": "248,248,240",
+  "contrast": 4.3,
+  "coverage": 0.084,
+  "maxRadiusFrac": 0.528,
+  "maskable_safe": true
+ },
+ "G_door": {
+  "bg": "51,85,79",
+  "main": "240,216,168",
+  "contrast": 5.91,
+  "coverage": 0.16,
+  "maxRadiusFrac": 0.728,
+  "maskable_safe": true
+ }
+}

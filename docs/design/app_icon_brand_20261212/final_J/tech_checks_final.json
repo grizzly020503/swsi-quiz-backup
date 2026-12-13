@@ -1,0 +1,39 @@
+{
+ "paper": [
+  249,
+  233,
+  207
+ ],
+ "element_vs_paper": {
+  "big_head": 6.54,
+  "big_body": 7.94,
+  "small_head": 2.32,
+  "small_body": 2.1,
+  "leaf": 2.46,
+  "orange_leaf": 1.76
+ },
+ "tile_vs_wallpaper": {
+  "light_wall_(242,242,247)": 1.07,
+  "dark_wall_(28,28,30)": 14.25,
+  "black": 17.58
+ },
+ "maskable": {
+  "content_frac": 0.7,
+  "ink_outside_r0.40_px": 0,
+  "max_ink_radius_frac": 0.362
+ },
+ "files_bytes": {
+  "apple-touch-icon.png": 28886,
+  "favicon-16.png": 717,
+  "favicon-32.png": 1919,
+  "icon-192.png": 32701,
+  "icon-512.png": 230668,
+  "icon-maskable-192.png": 32403,
+  "icon-maskable-512.png": 231375,
+  "mock_homescreens.png": 1564467,
+  "mock_maskable.png": 423350,
+  "preview-60-small.png": 4662,
+  "preview-60.png": 6174,
+  "sizes_board.png": 121963
+ }
+}
