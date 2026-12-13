@@ -201,9 +201,19 @@
     };
     try{
       var client=(typeof window.swsiGetClientId==='function')?window.swsiGetClientId():('swsi_feedback_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
-      var res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-SWSI-Client-ID':client},body:JSON.stringify(payload)});
+      // Time out instead of leaving 「送出中…」 forever on a stalled network.
+      var ctrl=(typeof AbortController==='function')?new AbortController():null;
+      var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+      var res;
+      try{res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-SWSI-Client-ID':client},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined});}
+      catch(netErr){throw new Error(netErr&&netErr.name==='AbortError'?'連線逾時，回報沒有送出。請確認網路後再按一次。':'網路連不上，回報沒有送出。請確認網路後再按一次。');}
+      finally{if(timer)clearTimeout(timer);}
       var data={};try{data=await res.json();}catch(_e){}
       if(!res.ok)throw new Error(data&&data.error&&data.error.message?data.error.message:'回報暫時無法送出，請稍後再試。');
+      // Only a stored report carries ok:true and a report number. A 2xx page
+      // from Wi-Fi login portals or proxies must not look like success.
+      var reportNo=Number(data&&data.report_no);
+      if(!data||data.ok!==true||!Number.isInteger(reportNo)||reportNo<=0)throw new Error('伺服器沒有確認收到這筆回報，請稍後再按一次。');
       var dialog=ov.querySelector('.swsi-report-dialog');
       dialog.innerHTML='<div class="swsi-report-receipt"><div class="check">✓</div><h3>收到</h3><p>'+H(data.message||'我們會核對這個問題。你可以繼續作答。')+'</p>'+(data.report_no?'<div class="no">回報編號 #'+H(data.report_no)+'</div>':'')+'<button class="swsi-report-done" type="button" onclick="swsiCloseReport()">繼續使用 SWSI</button></div>';
     }catch(err){

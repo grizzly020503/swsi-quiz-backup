@@ -3,7 +3,9 @@
    - HTML（index.html / 導覽請求）：強制 no-store 網路優先 → 線上拿最新版，離線才用快取。
    - auto/ 考選部增量題庫：網路優先 → 有新考次立即更新，離線使用最近快取。
    - 會影響判題／內容的可變靜態檔（monthly patch、essay guides、manifest）：no-store 網路優先。
-   - 圖示等真正靜態資產：快取優先。
+   - 圖示（App icon / apple-touch-icon / favicon / 分享預覽圖）：網路優先，離線才用快取。
+     圖示換版時檔名不變；若用快取優先，已安裝 SW 的使用者會永遠拿到舊圖示。
+   - 其他真正靜態資產：快取優先。
    - 跨網域（Cloudflare 題庫 shard、Supabase、AI）：完全不攔截，永遠走網路；題庫離線由 IndexedDB 處理。
 */
 const VERSION = 'v7';
@@ -113,6 +115,9 @@ self.addEventListener('fetch', function (e) {
   var isMutableStatic = url.pathname.endsWith('/monthly_patch.js')
     || url.pathname.endsWith('/essay_guides.js')
     || url.pathname.endsWith('/manifest.json');
+  var isIcon = url.pathname.indexOf('/icons/') !== -1
+    || url.pathname.endsWith('/apple-touch-icon.png')
+    || url.pathname.endsWith('/og-image.jpg');
 
   if (isDoc) {
     e.respondWith(networkFirstAfterCleanup(req, './index.html', true));
@@ -126,6 +131,11 @@ self.addEventListener('fetch', function (e) {
 
   if (isMutableStatic) {
     e.respondWith(networkFirstAfterCleanup(req, null, true));
+    return;
+  }
+
+  if (isIcon) {
+    e.respondWith(networkFirstAfterCleanup(req, null, false));
     return;
   }
 

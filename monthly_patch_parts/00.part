@@ -1132,7 +1132,10 @@ window.swsiEsc = swsiEsc;
     if(!a) return;
     try{
       const u=new URL(a.getAttribute('href'),location.href);
-      if(u.protocol!=='https:' && u.protocol!=='http:'){
+      // Same-origin blob: links are local file downloads (draft / learning
+      // backups) created by this page; blocking them silently broke backups.
+      const ownBlob=u.protocol==='blob:' && u.origin===location.origin && a.hasAttribute('download');
+      if(u.protocol!=='https:' && u.protocol!=='http:' && !ownBlob){
         ev.preventDefault();
         alert('已阻擋不安全的連結。');
       }
