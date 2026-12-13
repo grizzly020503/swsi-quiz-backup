@@ -2983,6 +2983,7 @@ html[data-fs="2"]{
     document.head.appendChild(st);
   }
 })();
+
 /* ===== SWSI Learning Backup 2026-12-13 =====
    Learning records live in this browser's localStorage only. On iPhone the
    Safari tab and the Home Screen app keep separate storage, so a student who
