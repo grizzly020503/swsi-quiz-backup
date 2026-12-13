@@ -1132,7 +1132,10 @@ window.swsiEsc = swsiEsc;
     if(!a) return;
     try{
       const u=new URL(a.getAttribute('href'),location.href);
-      if(u.protocol!=='https:' && u.protocol!=='http:'){
+      // Same-origin blob: links are local file downloads (draft / learning
+      // backups) created by this page; blocking them silently broke backups.
+      const ownBlob=u.protocol==='blob:' && u.origin===location.origin && a.hasAttribute('download');
+      if(u.protocol!=='https:' && u.protocol!=='http:' && !ownBlob){
         ev.preventDefault();
         alert('已阻擋不安全的連結。');
       }
@@ -2980,6 +2983,190 @@ html[data-fs="2"]{
     document.head.appendChild(st);
   }
 })();
+/* ===== SWSI Learning Backup 2026-12-13 =====
+   Learning records live in this browser's localStorage only. On iPhone the
+   Safari tab and the Home Screen app keep separate storage, so a student who
+   installs the app starts empty. This adds a file backup/restore on 「我的」.
+   Restore merges: it never deletes or overwrites existing records. */
+(function(){
+  'use strict';
+  var FORMAT='swsi-learning-backup';
+  var FORMAT_VERSION=1;
+  var HISTORY_KEY='swsi_v2_history';
+  var REVIEW_KEY='swsi_review_v2';
+  var CAUSE_KEY='swsi_wrong_cause_v1';
+  var EXAM_KEY='swsi_target_exam_date_v1';
+  var DRAFT_PREFIX='essay_draft_';
+  var HISTORY_MAX=8000;
+  var MAX_FILE_BYTES=8*1024*1024;
+
+  function readJSON(key,fallback){try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(_e){return fallback;}}
+  function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
+  function validHistoryRow(r){return isObj(r)&&typeof r.id==='string'&&!!r.id.trim()&&typeof r.correct==='boolean'&&Number.isFinite(Number(r.ts))&&Number(r.ts)>=0;}
+  function optNum(v){return v===undefined||v===null||(Number.isFinite(Number(v))&&Number(v)>=0);}
+  // Same contract as 60.storage-durability, so a restored item can never make
+  // the durable loader quarantine the whole review state.
+  function validReviewItem(key,it){
+    if(!isObj(it)||typeof it.id!=='string'||!it.id.trim()||it.id!==key)return false;
+    if(['streak','wrongCount','correctCount','dueAt','lastAt','masteredAt','maintenanceStep'].some(function(n){return !optNum(it[n]);}))return false;
+    if(it.mastered!==undefined&&typeof it.mastered!=='boolean')return false;
+    if(it.maintenanceDone!==undefined&&typeof it.maintenanceDone!=='boolean')return false;
+    return it.lastResult===undefined||it.lastResult==='wrong'||it.lastResult==='correct';
+  }
+
+  function collect(){
+    var drafts={};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(DRAFT_PREFIX)===0){var v=localStorage.getItem(k)||'';if(v.trim())drafts[k.slice(DRAFT_PREFIX.length)]=v;}}}catch(_e){}
+    var hist=readJSON(HISTORY_KEY,[]);if(!Array.isArray(hist))hist=[];
+    var review=readJSON(REVIEW_KEY,null);
+    var causes=readJSON(CAUSE_KEY,{});
+    var exam='';try{exam=localStorage.getItem(EXAM_KEY)||'';}catch(_e){}
+    return {format:FORMAT,version:FORMAT_VERSION,exportedAt:new Date().toISOString(),
+      data:{history:hist.filter(validHistoryRow),review:isObj(review)&&isObj(review.items)?review:null,causes:isObj(causes)?causes:{},examDate:exam,drafts:drafts}};
+  }
+
+  function summary(d){
+    return {history:(d.history||[]).length,review:d.review&&d.review.items?Object.keys(d.review.items).length:0,drafts:Object.keys(d.drafts||{}).length};
+  }
+
+  function fileName(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};return 'SWSI學習紀錄_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'.json';}
+
+  // 「我的」 is re-rendered on many DOM changes; keep the last message so a
+  // rebuilt card still tells the student what happened.
+  var lastStatus=null;
+  function paintStatus(){var el=document.querySelector('[data-swsi-backup-status]');if(!el||!lastStatus)return;if(el.textContent!==lastStatus.msg)el.textContent=lastStatus.msg;el.classList.toggle('is-error',lastStatus.err);}
+  function status(msg,isError){lastStatus={msg:String(msg),err:!!isError,at:Date.now()};paintStatus();}
+
+  async function exportBackup(){
+    var payload=collect(),s=summary(payload.data);
+    if(!s.history&&!s.review&&!s.drafts){status('這個裝置目前還沒有學習紀錄可以匯出。',true);return;}
+    var text=JSON.stringify(payload);
+    var name=fileName();
+    var blob=new Blob([text],{type:'application/json'});
+    try{
+      if(typeof File==='function'&&navigator.canShare){
+        var file=new File([blob],name,{type:'application/json'});
+        if(navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'SWSI 學習紀錄備份'});
+          status('已匯出：作答 '+s.history+' 筆、複習 '+s.review+' 題、申論草稿 '+s.drafts+' 份。請存到「檔案」。');
+          return;
+        }
+      }
+    }catch(err){if(err&&err.name==='AbortError'){status('已取消匯出，紀錄沒有任何變動。');return;}}
+    try{
+      var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      status('已下載 '+name+'：作答 '+s.history+' 筆、複習 '+s.review+' 題、申論草稿 '+s.drafts+' 份。');
+    }catch(_e){status('這個瀏覽器無法下載檔案，請改用 Safari 或 Chrome 開啟後再匯出。',true);}
+  }
+
+  function parseBackup(text){
+    var obj=JSON.parse(text);
+    if(!isObj(obj)||obj.format!==FORMAT||!isObj(obj.data))throw new Error('format');
+    if(Number(obj.version)>FORMAT_VERSION)throw new Error('newer');
+    return obj.data;
+  }
+
+  function mergeHistory(cur,inc){
+    var seen={},out=[];
+    cur.concat(inc).forEach(function(r){if(!validHistoryRow(r))return;var k=r.id+'|'+Number(r.ts)+'|'+r.correct;if(seen[k])return;seen[k]=1;out.push(r);});
+    out.sort(function(a,b){return Number(a.ts)-Number(b.ts);});
+    return {rows:out.length>HISTORY_MAX?out.slice(out.length-HISTORY_MAX):out,added:out.length-cur.length};
+  }
+
+  function mergeReview(cur,inc){
+    var base=isObj(cur)&&cur.version===2&&isObj(cur.items)?cur:{version:2,migratedFromHistory:false,items:{}};
+    var added=0;
+    if(isObj(inc)&&isObj(inc.items)){
+      Object.keys(inc.items).forEach(function(k){
+        var it=inc.items[k];if(!validReviewItem(k,it))return;
+        var mine=base.items[k];
+        if(!mine){base.items[k]=it;added++;return;}
+        if(Number(it.lastAt||0)>Number(mine.lastAt||0))base.items[k]=it;
+      });
+    }
+    return {state:base,added:added};
+  }
+
+  function importData(d){
+    var curHist=readJSON(HISTORY_KEY,[]);if(!Array.isArray(curHist)||!curHist.every(validHistoryRow))throw new Error('local-history');
+    var h=mergeHistory(curHist,Array.isArray(d.history)?d.history:[]);
+    var curReview=readJSON(REVIEW_KEY,null);
+    if(curReview!==null&&!(isObj(curReview)&&curReview.version===2&&isObj(curReview.items)))throw new Error('local-history');
+    var rv=mergeReview(curReview,d.review);
+    var causes=readJSON(CAUSE_KEY,{});if(!isObj(causes))causes={};
+    if(isObj(d.causes))Object.keys(d.causes).forEach(function(k){if(!(k in causes))causes[k]=d.causes[k];});
+    var draftsAdded=0,draftsKept=0,drafts=isObj(d.drafts)?d.drafts:{};
+    // Write everything; any quota error aborts before claiming success.
+    localStorage.setItem(HISTORY_KEY,JSON.stringify(h.rows));
+    localStorage.setItem(REVIEW_KEY,JSON.stringify(rv.state));
+    localStorage.setItem(CAUSE_KEY,JSON.stringify(causes));
+    try{if(!localStorage.getItem(EXAM_KEY)&&typeof d.examDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.examDate))localStorage.setItem(EXAM_KEY,d.examDate);}catch(_e){}
+    Object.keys(drafts).forEach(function(id){
+      var v=drafts[id];if(typeof v!=='string'||!v.trim()||!/^[A-Za-z0-9_.-]{1,80}$/.test(id))return;
+      var key=DRAFT_PREFIX+id,mine=localStorage.getItem(key)||'';
+      if(!mine.trim()){localStorage.setItem(key,v);draftsAdded++;}else if(mine!==v)draftsKept++;
+    });
+    return {history:Math.max(0,h.added),review:rv.added,drafts:draftsAdded,kept:draftsKept};
+  }
+
+  function importFile(file){
+    if(!file)return;
+    if(file.size>MAX_FILE_BYTES){status('檔案太大，看起來不是 SWSI 的備份檔。',true);return;}
+    var reader=new FileReader();
+    reader.onerror=function(){status('讀取檔案失敗，請重新選擇一次。',true);};
+    reader.onload=function(){
+      var d;
+      try{d=parseBackup(String(reader.result||''));}
+      catch(err){status(err&&err.message==='newer'?'這個備份檔來自較新的版本，請先重新整理頁面再試。':'這不是 SWSI 的學習紀錄備份檔，原本的紀錄沒有變動。',true);return;}
+      var r;
+      try{r=importData(d);}
+      catch(err){status(err&&err.message==='local-history'?'這個裝置原本的紀錄格式異常，為了保護資料先不匯入。':'儲存空間不足或瀏覽器拒絕寫入，匯入沒有完成。',true);return;}
+      var msg='已合併：新增作答 '+r.history+' 筆、複習 '+r.review+' 題、申論草稿 '+r.drafts+' 份。';
+      if(r.kept)msg+=' 有 '+r.kept+' 份草稿這裡已經有不同內容，保留這台裝置的版本。';
+      status(msg+' 原本的紀錄都還在。');
+      try{if(typeof render==='function')setTimeout(function(){try{render();}catch(_e){}},1200);}catch(_e){}
+    };
+    reader.readAsText(file);
+  }
+
+  function ensureStyle(){
+    if(document.getElementById('swsi-learning-backup-style'))return;
+    var st=document.createElement('style');st.id='swsi-learning-backup-style';
+    st.textContent='.swsi-backup{margin-top:12px;padding:14px 16px;border-radius:var(--r-lg,14px);background:var(--paper2,#F6F4EF)}'
+      +'.swsi-backup h3{margin:0 0 4px;font:700 16px/1.45 var(--swsi-font,"Noto Sans TC",sans-serif);color:var(--ink,#1d2320)}'
+      +'.swsi-backup p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ink-2,#4a524e)}'
+      +'.swsi-backup-actions{display:flex;gap:8px;flex-wrap:wrap}'
+      +'.swsi-backup-actions button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line,#d9ddd9);background:#fff;font:600 15px/1 var(--swsi-font,"Noto Sans TC",sans-serif);color:var(--ink,#1d2320);cursor:pointer}'
+      +'.swsi-backup-actions button:active{transform:scale(.97)}'
+      +'.swsi-backup-status{margin-top:8px;font-size:14px;line-height:1.55;color:#2f6b4f}.swsi-backup-status.is-error{color:#9a3b1c}'
+      +'.swsi-backup-status:empty{display:none}';
+    document.head.appendChild(st);
+  }
+
+  function ensureCard(){
+    var anchor=document.querySelector('#app .swsi-myhub-feedback');
+    if(!anchor||anchor.parentNode.querySelector('.swsi-backup'))return;
+    ensureStyle();
+    var box=document.createElement('section');box.className='swsi-backup';box.setAttribute('aria-label','學習紀錄備份');
+    box.innerHTML='<h3>換手機或改用主畫面 App？</h3>'
+      +'<p>學習紀錄只存在這個瀏覽器。iPhone 的 Safari 和主畫面 App 紀錄不互通，換之前先在這裡匯出，到新的地方再匯入。匯入只會合併，不會刪掉原本的紀錄。</p>'
+      +'<div class="swsi-backup-actions"><button type="button" data-swsi-backup-export>匯出學習紀錄</button><button type="button" data-swsi-backup-import>匯入備份檔</button>'
+      +'<input type="file" accept=".json,application/json" data-swsi-backup-file hidden></div>'
+      +'<div class="swsi-backup-status" role="status" aria-live="polite" data-swsi-backup-status></div>';
+    anchor.parentNode.insertBefore(box,anchor.nextSibling);
+    if(lastStatus&&Date.now()-lastStatus.at<120000)paintStatus();
+    box.querySelector('[data-swsi-backup-export]').addEventListener('click',exportBackup);
+    var input=box.querySelector('[data-swsi-backup-file]');
+    box.querySelector('[data-swsi-backup-import]').addEventListener('click',function(){input.value='';input.click();});
+    input.addEventListener('change',function(){importFile(input.files&&input.files[0]);});
+  }
+
+  function start(){
+    ensureCard();
+    try{var pending=false;new MutationObserver(function(){if(pending)return;pending=true;Promise.resolve().then(function(){pending=false;ensureCard();});}).observe(document.body,{childList:true,subtree:true});}catch(_e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 
 /* SWSI Launch Guidance + Exam Countdown V2 2026-08-29
    Compact first-use help and local-only exam countdown inside Learning Center.
@@ -4432,7 +4619,7 @@ html[data-fs="2"]{
               <li>回到手機桌面，找到 SWSI 圖示，之後點它就能開啟。</li>
             </ol>
             <div class="swsi-public-info-note">用 iPhone 的 Chrome 也可以：點網址列旁的分享按鈕，再點「加入主畫面」。找不到這個選項時，改用 Safari 最穩。</div>
-            <div class="swsi-public-info-note">提醒：iPhone 的主畫面圖示和 Safari 是<b>分開存資料</b>的。在 Safari 做過的錯題、紀錄，通常不會自動帶到主畫面圖示裡。建議安裝好之後，固定從圖示開啟練習。</div>
+            <div class="swsi-public-info-note">提醒：iPhone 的主畫面圖示和 Safari 是<b>分開存資料</b>的。在 Safari 做過的錯題、紀錄，通常不會自動帶到主畫面圖示裡。想把紀錄帶過去：先在 Safari 的「我的」按「匯出學習紀錄」存到「檔案」，再從主畫面圖示打開，到「我的」按「匯入備份檔」。之後固定從圖示開啟練習。</div>
           </section>
           <section data-install-panel="android">
             <h3>Android（用 Chrome）</h3>
@@ -4703,7 +4890,9 @@ html[data-fs="2"]{
   function copyInstallUrl(btn){
     var url=location.origin+location.pathname;
     var ok=function(){btn.textContent='已複製，請貼到瀏覽器網址列';};
-    var fail=function(){btn.textContent='請長按網址列手動複製';};
+    // LINE/FB in-app browsers often hide the address bar and deny clipboard
+    // access; show the URL itself so it can still be long-pressed and copied.
+    var fail=function(){btn.textContent='請長按選取這個網址複製：'+url;btn.style.userSelect='text';btn.style.webkitUserSelect='text';btn.style.wordBreak='break-all';};
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fail);return;}}catch(_e){}
     try{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():fail();}catch(_e){fail();}
   }
@@ -4712,7 +4901,7 @@ html[data-fs="2"]{
     var os=t.closest('[data-install-os]');if(os){ev.preventDefault();showInstallOs(os.getAttribute('data-install-os'));return;}
     var cp=t.closest('[data-install-copy]');if(cp){ev.preventDefault();copyInstallUrl(cp);return;}
     var pr=t.closest('[data-install-prompt]');
-    if(pr&&deferredInstall){ev.preventDefault();var e=deferredInstall;deferredInstall=null;e.prompt();if(e.userChoice)e.userChoice.then(function(){syncInstallPrompt();},function(){});syncInstallPrompt();}
+    if(pr&&deferredInstall){ev.preventDefault();var e=deferredInstall;deferredInstall=null;try{var pp=e.prompt();if(pp&&pp.catch)pp.catch(function(){});}catch(_e){}if(e.userChoice)e.userChoice.then(function(){syncInstallPrompt();},function(){});syncInstallPrompt();}
   });
 
   function openInfo(key,opener){
@@ -4983,9 +5172,19 @@ html[data-fs="2"]{
     };
     try{
       var client=(typeof window.swsiGetClientId==='function')?window.swsiGetClientId():('swsi_feedback_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
-      var res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-SWSI-Client-ID':client},body:JSON.stringify(payload)});
+      // Time out instead of leaving 「送出中…」 forever on a stalled network.
+      var ctrl=(typeof AbortController==='function')?new AbortController():null;
+      var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+      var res;
+      try{res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-SWSI-Client-ID':client},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined});}
+      catch(netErr){throw new Error(netErr&&netErr.name==='AbortError'?'連線逾時，回報沒有送出。請確認網路後再按一次。':'網路連不上，回報沒有送出。請確認網路後再按一次。');}
+      finally{if(timer)clearTimeout(timer);}
       var data={};try{data=await res.json();}catch(_e){}
       if(!res.ok)throw new Error(data&&data.error&&data.error.message?data.error.message:'回報暫時無法送出，請稍後再試。');
+      // Only a stored report carries ok:true and a report number. A 2xx page
+      // from Wi-Fi login portals or proxies must not look like success.
+      var reportNo=Number(data&&data.report_no);
+      if(!data||data.ok!==true||!Number.isInteger(reportNo)||reportNo<=0)throw new Error('伺服器沒有確認收到這筆回報，請稍後再按一次。');
       var dialog=ov.querySelector('.swsi-report-dialog');
       dialog.innerHTML='<div class="swsi-report-receipt"><div class="check">✓</div><h3>收到</h3><p>'+H(data.message||'我們會核對這個問題。你可以繼續作答。')+'</p>'+(data.report_no?'<div class="no">回報編號 #'+H(data.report_no)+'</div>':'')+'<button class="swsi-report-done" type="button" onclick="swsiCloseReport()">繼續使用 SWSI</button></div>';
     }catch(err){

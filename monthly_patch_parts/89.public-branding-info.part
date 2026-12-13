@@ -159,7 +159,7 @@
               <li>回到手機桌面，找到 SWSI 圖示，之後點它就能開啟。</li>
             </ol>
             <div class="swsi-public-info-note">用 iPhone 的 Chrome 也可以：點網址列旁的分享按鈕，再點「加入主畫面」。找不到這個選項時，改用 Safari 最穩。</div>
-            <div class="swsi-public-info-note">提醒：iPhone 的主畫面圖示和 Safari 是<b>分開存資料</b>的。在 Safari 做過的錯題、紀錄，通常不會自動帶到主畫面圖示裡。建議安裝好之後，固定從圖示開啟練習。</div>
+            <div class="swsi-public-info-note">提醒：iPhone 的主畫面圖示和 Safari 是<b>分開存資料</b>的。在 Safari 做過的錯題、紀錄，通常不會自動帶到主畫面圖示裡。想把紀錄帶過去：先在 Safari 的「我的」按「匯出學習紀錄」存到「檔案」，再從主畫面圖示打開，到「我的」按「匯入備份檔」。之後固定從圖示開啟練習。</div>
           </section>
           <section data-install-panel="android">
             <h3>Android（用 Chrome）</h3>
@@ -430,7 +430,9 @@
   function copyInstallUrl(btn){
     var url=location.origin+location.pathname;
     var ok=function(){btn.textContent='已複製，請貼到瀏覽器網址列';};
-    var fail=function(){btn.textContent='請長按網址列手動複製';};
+    // LINE/FB in-app browsers often hide the address bar and deny clipboard
+    // access; show the URL itself so it can still be long-pressed and copied.
+    var fail=function(){btn.textContent='請長按選取這個網址複製：'+url;btn.style.userSelect='text';btn.style.webkitUserSelect='text';btn.style.wordBreak='break-all';};
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fail);return;}}catch(_e){}
     try{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():fail();}catch(_e){fail();}
   }
@@ -439,7 +441,7 @@
     var os=t.closest('[data-install-os]');if(os){ev.preventDefault();showInstallOs(os.getAttribute('data-install-os'));return;}
     var cp=t.closest('[data-install-copy]');if(cp){ev.preventDefault();copyInstallUrl(cp);return;}
     var pr=t.closest('[data-install-prompt]');
-    if(pr&&deferredInstall){ev.preventDefault();var e=deferredInstall;deferredInstall=null;e.prompt();if(e.userChoice)e.userChoice.then(function(){syncInstallPrompt();},function(){});syncInstallPrompt();}
+    if(pr&&deferredInstall){ev.preventDefault();var e=deferredInstall;deferredInstall=null;try{var pp=e.prompt();if(pp&&pp.catch)pp.catch(function(){});}catch(_e){}if(e.userChoice)e.userChoice.then(function(){syncInstallPrompt();},function(){});syncInstallPrompt();}
   });
 
   function openInfo(key,opener){

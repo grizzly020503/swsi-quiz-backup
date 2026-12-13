@@ -39,6 +39,10 @@ on:
       - 'scripts/theory_trust_batch2_smoke.js'
       - 'scripts/theory_trust_final_smoke.js'
       - 'scripts/feedback_smoke.js'
+      - 'scripts/feedback_failure_smoke.js'
+      - 'scripts/service_worker_icon_refresh_smoke.js'
+      - 'cdn/sw.js'
+      - 'scripts/learning_backup_smoke.js'
       - 'scripts/knowledge_catalog_audit.js'
       - 'scripts/netlify_ignore.py'
       - 'netlify.toml'
@@ -80,6 +84,10 @@ on:
       - 'scripts/theory_trust_batch2_smoke.js'
       - 'scripts/theory_trust_final_smoke.js'
       - 'scripts/feedback_smoke.js'
+      - 'scripts/feedback_failure_smoke.js'
+      - 'scripts/service_worker_icon_refresh_smoke.js'
+      - 'cdn/sw.js'
+      - 'scripts/learning_backup_smoke.js'
       - 'scripts/knowledge_catalog_audit.js'
       - 'scripts/netlify_ignore.py'
       - 'netlify.toml'
@@ -129,6 +137,7 @@ jobs:
           node --check scripts/service_worker_upgrade_smoke.js
           node --check scripts/shard_integrity_browser_smoke.js
           node --check scripts/service_worker_update_smoke.js
+          node --check scripts/service_worker_icon_refresh_smoke.js
           node --check scripts/cloudflare_worker_smoke.js
           node --check scripts/supabase_contract_smoke.js
           node --check scripts/moex_importer_integrity_smoke.js
@@ -140,6 +149,8 @@ jobs:
           node --check scripts/theory_trust_batch2_smoke.js
           node --check scripts/theory_trust_final_smoke.js
           node --check scripts/feedback_smoke.js
+          node --check scripts/feedback_failure_smoke.js
+          node --check scripts/learning_backup_smoke.js
           node --check scripts/knowledge_catalog_audit.js
 
       - name: P0 frontend preflight
@@ -350,4 +361,7 @@ jobs:
           node scripts/theory_trust_batch2_smoke.js http://127.0.0.1:4173/
           node scripts/theory_trust_final_smoke.js http://127.0.0.1:4173/
           node scripts/feedback_smoke.js http://127.0.0.1:4173/
+          node scripts/feedback_failure_smoke.js http://127.0.0.1:4173/
+          node scripts/learning_backup_smoke.js http://127.0.0.1:4173/
           node scripts/service_worker_upgrade_smoke.js
+          node scripts/service_worker_icon_refresh_smoke.js
