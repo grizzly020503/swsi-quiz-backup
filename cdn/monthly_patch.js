@@ -4671,7 +4671,6 @@ html[data-fs="2"]{
       standalone:!!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)
     };
   }
-  window.swsiInstallDevice=installDevice;
   function syncInstallPrompt(){
     var b=document.querySelector('[data-install-prompt]');
     if(b)b.hidden=!deferredInstall;
