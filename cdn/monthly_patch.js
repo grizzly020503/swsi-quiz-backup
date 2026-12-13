@@ -4293,6 +4293,7 @@ html[data-fs="2"]{
       .swsi-public-footer-links button:focus-visible{color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px}@media(hover:hover) and (pointer:fine){.swsi-public-footer-links button:hover{color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px}}
       .swsi-public-footer-links button:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
       .swsi-public-footer-legal{font-size:14px;line-height:1.6;color:var(--ink-3)}
+      @media(max-width:520px){header .logo small{display:none}}
       @media(max-width:370px){.swsi-public-footer-links{column-gap:7px}.swsi-public-footer-links button+button:before{margin-right:8px}}
       .swsi-public-info-backdrop{position:fixed;inset:0;z-index:990;background:rgba(29,27,24,.4);display:flex;align-items:flex-end;justify-content:center;padding:14px 10px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(2px)}
       .swsi-public-info-dialog{width:min(100%,540px);max-height:min(86vh,760px);max-height:min(86dvh,760px);overflow:auto;background:var(--paper2);border:0;border-radius:20px;box-shadow:0 22px 60px rgba(29,27,24,.18);padding:22px 20px;color:var(--ink);font-family:var(--swsi-font);overscroll-behavior:contain}
@@ -4307,8 +4308,9 @@ html[data-fs="2"]{
       .swsi-public-info-body ul{margin:5px 0 11px 20px;padding:0}
       .swsi-public-info-body li{margin:3px 0}
       .swsi-public-info-note{background:var(--paper);border-left:3px solid var(--brand);border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0;color:var(--ink-soft)}
-      .swsi-public-info-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin:0 0 14px}
-      .swsi-public-info-nav button{border:0;background:var(--fill);color:var(--ink-soft);border-radius:999px;min-height:44px;font:500 15px/1.3 var(--swsi-font);cursor:pointer;padding:6px 3px}
+      .swsi-public-info-nav{display:flex;flex-wrap:nowrap;gap:5px;margin:0 -4px 14px;padding:0 4px 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.swsi-public-info-nav::-webkit-scrollbar{display:none}
+      .swsi-public-info-nav button{flex:0 0 auto;border:0;background:var(--fill);color:var(--ink-soft);border-radius:999px;min-height:44px;font:500 14px/1.3 var(--swsi-font);cursor:pointer;padding:0 11px;white-space:nowrap}
+      .swsi-public-info-more{margin-top:14px;color:var(--ink-soft);font-size:15px}.swsi-public-info-more button{border:0;background:none;color:var(--brand);font:600 15px/1.6 var(--swsi-font);padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:block}
       .swsi-public-info-nav button.on{background:var(--brand);color:#fff}
       .swsi-monitor-summary{border:1px solid #D7E0DB;border-radius:14px;padding:12px 13px;background:#F7FAF8;margin-bottom:12px}
       .swsi-monitor-summary strong{display:block;font-size:15px;color:var(--pine-deep);margin-bottom:3px}
@@ -4345,7 +4347,7 @@ html[data-fs="2"]{
       .swsi-install-home small{display:block;font-size:15px;line-height:1.5;color:var(--ink-3)}
       .swsi-install-home .go{margin-left:auto;color:var(--ink-3);font-size:18px}
       @media(min-width:620px){.swsi-public-info-backdrop{align-items:center}.swsi-public-info-dialog{border-radius:18px}}
-      @media(max-width:370px){.swsi-public-info-nav{grid-template-columns:1fr 1fr}.swsi-public-info-dialog{padding:16px 14px}}
+      @media(max-width:370px){.swsi-public-info-dialog{padding:16px 14px}}
     `;
     document.head.appendChild(st);
   }
@@ -4362,6 +4364,7 @@ html[data-fs="2"]{
         <h3>如何維護？</h3>
         <p>產品方向、需求整理、功能取捨、實際測試與迭代由個人專案持續維護；程式實作主要透過生成式 AI 協作完成，並搭配自動 QA、版本控制與部署流程。</p>
         <div class="swsi-public-info-note">SWSI 並非考選部、學校或補習班官方網站，也不代表任何補習班或教育機構。</div>
+        <p class="swsi-public-info-more">想看題庫、法規與系統目前是否正常？<button type="button" data-swsi-info-nav="monitor">查看平台監測狀態</button></p>
       `
     },
     sources:{
@@ -4455,7 +4458,8 @@ html[data-fs="2"]{
         <h3>學習紀錄</h3>
         <p>部分刷題、錯題、設定與草稿資料會儲存在使用者自己的瀏覽器／裝置中，讓學習功能可以持續使用。</p>
         <h3>問題回報</h3>
-        <p>使用「回報問題／提供建議」時，平台可能保存回報類型、文字內容、所在頁面或題目脈絡、應用版本、瀏覽器資訊，以及你<b>自願填寫</b>的聯絡方式。平台使用匿名化的 client identifier 雜湊協助防止濫用；回報資料表不設計成公開資料來源。</p>
+        <p>你送出回報時，我們會收到：你選的回報類型、你寫的內容、你當時在看哪一題或哪一頁，以及網站版本和瀏覽器種類，方便我們找到問題。聯絡方式只有你<b>自己願意填</b>才會收到。</p>
+        <p>為了避免有人大量灌回報，系統會用一組匿名編號辨認同一台裝置，但這組編號不會知道你是誰。回報內容只給維護者看，不會公開。</p>
         <h3>AI 功能</h3>
         <p>使用 AI 批改或 AI 回饋時，為完成該功能，你提交的文字或影像內容會經平台的 AI 代理服務傳送至模型服務供應商處理。請不要輸入密碼、身分證字號、醫療紀錄或其他不必要的敏感個資。</p>
         <h3>匿名使用統計</h3>
@@ -4497,7 +4501,7 @@ html[data-fs="2"]{
         <button type="button" data-swsi-public-info="privacy">隱私</button>
         <button type="button" data-swsi-public-info="terms">使用條款</button>
       </div>
-      <div class="swsi-public-footer-legal">© 2026 SWSI · 正式考題以考選部為準，AI 回饋供參考</div>
+      <div class="swsi-public-footer-legal">© 2026 SWSI · <span style="white-space:nowrap">正式考題以考選部為準</span>，<span style="white-space:nowrap">AI 回饋僅供參考</span></div>
     `;
     while(f.firstChild)f.removeChild(f.firstChild);
     f.appendChild(box);
@@ -4514,7 +4518,7 @@ html[data-fs="2"]{
 
   function renderInfo(key){
     var info=INFO[key]||INFO.about;
-    var nav=Object.keys(INFO).map(function(k){
+    var nav=Object.keys(INFO).filter(function(k){return k!=='monitor'||key==='monitor';}).map(function(k){
       var label={about:'關於',sources:'資料來源',monitor:'監測',install:'安裝',privacy:'隱私',terms:'使用條款'}[k];
       return '<button type="button" data-swsi-info-nav="'+k+'" class="'+(k===key?'on':'')+'">'+label+'</button>';
     }).join('');
