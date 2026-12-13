@@ -49,6 +49,28 @@
       .swsi-monitor-links{display:grid;gap:5px;margin-top:7px}
       .swsi-monitor-links a{color:var(--pine-deep);font-size:11.5px;line-height:1.5;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
       .swsi-monitor-cadence{display:flex;gap:5px 9px;flex-wrap:wrap;margin:8px 0 2px;color:var(--ink-soft);font-size:10.8px;line-height:1.5}
+      .swsi-install-device{display:flex;gap:6px;margin:4px 0 14px}
+      .swsi-install-device button{flex:1;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-soft);border-radius:999px;min-height:44px;font:600 16px/1.3 var(--swsi-font);cursor:pointer}
+      .swsi-install-device button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+      .swsi-install-steps{margin:6px 0 12px;padding:0;list-style:none;counter-reset:swsi-step}
+      .swsi-install-steps li{counter-increment:swsi-step;position:relative;padding:0 0 12px 40px;margin:0}
+      .swsi-install-steps li:before{content:counter(swsi-step);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font:700 15px/28px var(--swsi-font);text-align:center}
+      .swsi-install-key{display:inline-block;border:1px solid var(--line-2);background:var(--paper);border-radius:7px;padding:0 7px;font-weight:700;white-space:nowrap}
+      .swsi-install-alert{background:#FFF6E5;border-left:3px solid #D18B16;border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 14px;color:var(--ink)}
+      .swsi-install-done{background:#EAF5EF;border-left:3px solid #16845B;border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 14px;color:var(--ink)}
+      .swsi-install-action{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:700 17px/1.3 var(--swsi-font);cursor:pointer;margin:2px 0 14px}
+      .swsi-install-action.ghost{background:var(--paper);color:var(--brand-deep);border:1px solid var(--brand)}
+      .swsi-install-action:active{transform:scale(.98)}
+      .swsi-install-action:focus-visible,.swsi-install-device button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+      .swsi-install-home{margin:18px 0 4px}
+      .swsi-install-home button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line-2);background:var(--paper);border-radius:16px;padding:14px 16px;min-height:64px;cursor:pointer;color:var(--ink);font:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+      .swsi-install-home button:active{transform:scale(.98)}
+      .swsi-install-home button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+      .swsi-install-home .ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--fill);color:var(--brand)}
+      .swsi-install-home .ico svg{width:22px;height:22px}
+      .swsi-install-home b{display:block;font-size:17px;line-height:1.4}
+      .swsi-install-home small{display:block;font-size:15px;line-height:1.5;color:var(--ink-3)}
+      .swsi-install-home .go{margin-left:auto;color:var(--ink-3);font-size:18px}
       @media(min-width:620px){.swsi-public-info-backdrop{align-items:center}.swsi-public-info-dialog{border-radius:18px}}
       @media(max-width:370px){.swsi-public-info-nav{grid-template-columns:1fr 1fr}.swsi-public-info-dialog{padding:16px 14px}}
     `;
@@ -102,6 +124,54 @@
           <button type="button" class="swsi-monitor-refresh" data-swsi-monitor-refresh>重新檢查</button>
           <div id="swsi-monitor-time" class="swsi-monitor-meta">尚未執行檢查。</div>
           <div class="swsi-public-info-note">新聞來源是考試時事雷達，不等於官方考試答案；法規與正式考題仍以官方資料為最高依據。監測發現異常只產生警示，不自動修改題目、答案、法規解讀或權限。</div>
+        </div>
+      `
+    },
+    install:{
+      title:'安裝到手機',
+      sub:'加到主畫面後，點圖示就能直接刷題，不用每次找網址',
+      html:`
+        <div id="swsi-install-guide">
+          <div class="swsi-install-done" data-install-standalone hidden>你現在就是從主畫面開啟的 SWSI，已經安裝好了。</div>
+          <div class="swsi-install-alert" data-install-inapp hidden>
+            <b>你現在是在 LINE、IG 或 FB 裡面開啟網頁，這裡沒辦法安裝。</b><br>
+            請先點右上角（或右下角）的選單，選「用瀏覽器開啟」：iPhone 選 Safari，Android 選 Chrome。也可以先複製網址，再貼到瀏覽器。
+            <button type="button" class="swsi-install-action ghost" data-install-copy style="margin:10px 0 0">複製網址</button>
+          </div>
+          <div class="swsi-install-device" role="group" aria-label="選擇手機類型">
+            <button type="button" data-install-os="ios" aria-pressed="false">iPhone／iPad</button>
+            <button type="button" data-install-os="android" aria-pressed="false">Android</button>
+          </div>
+          <section data-install-panel="ios">
+            <h3>iPhone／iPad（用 Safari）</h3>
+            <ol class="swsi-install-steps">
+              <li>用 <b>Safari</b> 打開 SWSI 網站。</li>
+              <li>點網址列旁的 <span class="swsi-install-key">⋯</span>，再點「分享」。<br>舊版 iOS 是直接點畫面下方的分享按鈕（方框加向上箭頭）。iPad 的按鈕在右上角。</li>
+              <li>往下滑，點 <span class="swsi-install-key">加入主畫面</span>。</li>
+              <li>如果看到「以網頁 App 開啟」的開關，請保持<b>打開</b>（綠色）。名稱可以不改，點右上角的 <span class="swsi-install-key">加入</span>。</li>
+              <li>回到手機桌面，找到 SWSI 圖示，之後點它就能開啟。</li>
+            </ol>
+            <div class="swsi-public-info-note">用 iPhone 的 Chrome 也可以：點網址列旁的分享按鈕，再點「加入主畫面」。找不到這個選項時，改用 Safari 最穩。</div>
+            <div class="swsi-public-info-note">提醒：iPhone 的主畫面圖示和 Safari 是<b>分開存資料</b>的。在 Safari 做過的錯題、紀錄，通常不會自動帶到主畫面圖示裡。建議安裝好之後，固定從圖示開啟練習。</div>
+          </section>
+          <section data-install-panel="android">
+            <h3>Android（用 Chrome）</h3>
+            <button type="button" class="swsi-install-action" data-install-prompt hidden>直接安裝到手機</button>
+            <ol class="swsi-install-steps">
+              <li>用 <b>Chrome</b> 打開 SWSI 網站。</li>
+              <li>點網址列右邊的 <span class="swsi-install-key">⋮</span>（三個點）。網址列設在畫面下方的手機，⋮ 在右下角。</li>
+              <li>在選單裡點 <span class="swsi-install-key">安裝並建立捷徑</span>。<br>舊版 Chrome 叫「加到主畫面」，有些手機會直接顯示「安裝應用程式」，點哪一個都可以。</li>
+              <li>跳出視窗後點 <span class="swsi-install-key">安裝</span>。如果同時看到「安裝」和「建立捷徑」，選「安裝」。</li>
+              <li>回到手機桌面或應用程式列表，找到 SWSI 圖示，之後點它就能開啟。</li>
+            </ol>
+            <div class="swsi-public-info-note">選單裡找不到上面任何一個選項時：先把 Chrome 更新到最新版，重新整理頁面再打開選單。三星手機內建的「網際網路」瀏覽器選單不一樣，建議直接改用 Chrome 照上面步驟做。</div>
+          </section>
+          <h3>安裝後要注意</h3>
+          <ul>
+            <li>不用去 App Store 或 Google Play 下載，也不用付費。</li>
+            <li>題庫更新時，重新開啟就會讀到新版本，不用重新安裝。</li>
+            <li>想移除時，像刪除一般 App 一樣，長按圖示刪除即可。</li>
+          </ul>
         </div>
       `
     },
@@ -172,7 +242,7 @@
   function renderInfo(key){
     var info=INFO[key]||INFO.about;
     var nav=Object.keys(INFO).map(function(k){
-      var label={about:'關於',sources:'資料來源',monitor:'監測',privacy:'隱私',terms:'使用條款'}[k];
+      var label={about:'關於',sources:'資料來源',monitor:'監測',install:'安裝',privacy:'隱私',terms:'使用條款'}[k];
       return '<button type="button" data-swsi-info-nav="'+k+'" class="'+(k===key?'on':'')+'">'+label+'</button>';
     }).join('');
     return '<div class="swsi-public-info-dialog" role="dialog" aria-modal="true" aria-labelledby="swsi-public-info-title">'+
@@ -316,6 +386,54 @@
   }
   window.swsiRunPublicMonitor=runPublicMonitor;
 
+  // Install-to-phone guide: detect the device, handle in-app browsers, and
+  // offer Chrome's own install prompt when the browser provides one.
+  var deferredInstall=null;
+  window.addEventListener('beforeinstallprompt',function(ev){ev.preventDefault();deferredInstall=ev;syncInstallPrompt();});
+  window.addEventListener('appinstalled',function(){deferredInstall=null;syncInstallPrompt();});
+  function installDevice(){
+    var ua=navigator.userAgent||'';
+    var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+    return {
+      os:ios?'ios':(/Android/i.test(ua)?'android':''),
+      inApp:/Line\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger/i.test(ua),
+      standalone:!!((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)
+    };
+  }
+  function syncInstallPrompt(){
+    var b=document.querySelector('[data-install-prompt]');
+    if(b)b.hidden=!deferredInstall;
+  }
+  function showInstallOs(os){
+    var root=document.getElementById('swsi-install-guide');
+    if(!root)return;
+    root.querySelectorAll('[data-install-os]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-install-os')===os));});
+    root.querySelectorAll('[data-install-panel]').forEach(function(p){p.hidden=p.getAttribute('data-install-panel')!==os;});
+  }
+  function setupInstallGuide(){
+    var root=document.getElementById('swsi-install-guide');
+    if(!root)return;
+    var d=installDevice();
+    var done=root.querySelector('[data-install-standalone]');if(done)done.hidden=!d.standalone;
+    var inApp=root.querySelector('[data-install-inapp]');if(inApp)inApp.hidden=!d.inApp;
+    showInstallOs(d.os||'ios');
+    syncInstallPrompt();
+  }
+  function copyInstallUrl(btn){
+    var url=location.origin+location.pathname;
+    var ok=function(){btn.textContent='已複製，請貼到瀏覽器網址列';};
+    var fail=function(){btn.textContent='請長按網址列手動複製';};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fail);return;}}catch(_e){}
+    try{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():fail();}catch(_e){fail();}
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target&&ev.target.closest?ev.target:null;if(!t)return;
+    var os=t.closest('[data-install-os]');if(os){ev.preventDefault();showInstallOs(os.getAttribute('data-install-os'));return;}
+    var cp=t.closest('[data-install-copy]');if(cp){ev.preventDefault();copyInstallUrl(cp);return;}
+    var pr=t.closest('[data-install-prompt]');
+    if(pr&&deferredInstall){ev.preventDefault();var e=deferredInstall;deferredInstall=null;e.prompt();if(e.userChoice)e.userChoice.then(function(){syncInstallPrompt();},function(){});syncInstallPrompt();}
+  });
+
   function openInfo(key,opener){
     closeInfo();
     lastOpener=opener||document.activeElement;
@@ -329,6 +447,7 @@
     var close=ov.querySelector('.swsi-public-info-close');
     if(close)close.focus();
     if(key==='monitor')setTimeout(runPublicMonitor,0);
+    if(key==='install')setupInstallGuide();
   }
   window.swsiOpenPublicInfo=openInfo;
 
@@ -341,13 +460,27 @@
     if(nav){
       var monitorKey=nav.getAttribute('data-swsi-info-nav');
       var ov=document.getElementById('swsi-public-info-backdrop');
-      if(ov){ov.innerHTML=renderInfo(monitorKey);var c=ov.querySelector('.swsi-public-info-close');if(c)c.focus();if(monitorKey==='monitor')setTimeout(runPublicMonitor,0);}
+      if(ov){ov.innerHTML=renderInfo(monitorKey);var c=ov.querySelector('.swsi-public-info-close');if(c)c.focus();if(monitorKey==='monitor')setTimeout(runPublicMonitor,0);if(monitorKey==='install')setupInstallGuide();}
     }
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&document.getElementById('swsi-public-info-backdrop'))closeInfo();});
 
+  // Home entry for the install guide, after the optional study tools; hidden
+  // when SWSI is already opened from the home screen.
+  function ensureHomeInstall(){
+    var tools=document.querySelector('#app .swsi-v4-tools');
+    if(!tools||document.querySelector('#app .swsi-install-home'))return;
+    if(installDevice().standalone)return;
+    var box=document.createElement('section');
+    box.className='swsi-install-home';
+    box.setAttribute('aria-label','安裝到手機');
+    box.innerHTML='<button type="button" data-swsi-public-info="install"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"></path></svg></span><span><b>安裝到手機</b><small>iPhone、Android 都有步驟</small></span><span class="go" aria-hidden="true">→</span></button>';
+    tools.parentNode.insertBefore(box,tools.nextSibling);
+  }
+
   ensureFooterBrand();
-  var obs=new MutationObserver(function(){ensureFooterBrand();});
+  ensureHomeInstall();
+  var obs=new MutationObserver(function(){ensureFooterBrand();ensureHomeInstall();});
   obs.observe(document.body,{childList:true,subtree:true});
 
   window.SWSI_PUBLIC_INFO={version:'2026-09-01.monitoring-v2',marker:'SWSI Public Branding / Monitoring Center V2 2026-09-01'};
