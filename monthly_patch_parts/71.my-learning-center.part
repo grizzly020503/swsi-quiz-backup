@@ -103,6 +103,9 @@
       +row(swsiIcon('essay'),'我要練申論',drafts?('申論練習：這台裝置有 '+drafts+' 份草稿可接著寫'):'申論練習：歷屆申論與 AI 回饋',"swsiLearningAction('essay')",'', 'data-swsi-scenario="essay"')
       +row(swsiIcon('review'),'我要複習錯題',rv.due?('錯題複習：今天 '+rv.due+' 題到期'):(rv.active?('錯題複習：尚有 '+rv.active+' 題未熟練'):'錯題複習：目前沒有待複習題'),"swsiLearningAction('review')",'', 'data-swsi-scenario="review"')
       +'</div></div>'
+      +'<div class="swsi-myhub-list swsi-myhub-feedback">'
+      +row('旗','回報問題／提供建議','題目有錯、網站壞掉或有建議都可以告訴我們',"SWSI_FEEDBACK.openGeneral(this)")
+      +'</div>'
       +'<details class="swsi-myhub-more"><summary>更多與平台資訊</summary><div class="swsi-myhub-list">'
       +'<button type="button" class="swsi-myhub-row admin" data-swsi-admin-entry hidden onclick="swsiOpenAdminCenter()"><span class="ico">'+swsiIcon('chart')+'</span><span class="copy"><span class="label">管理中心</span><span class="meta">管理者專用</span></span><span class="arrow">'+swsiIcon('arrow')+'</span></button>'
       +row(swsiIcon('arrow'),'分享 SWSI','分享官方公開網址','swsiSharePlatform()')
@@ -110,7 +113,6 @@
       +row(swsiIcon('papers'),'資料來源','正式考題以官方資料為準',"swsiOpenPublicInfo('sources',this)")
       +row(swsiIcon('mine'),'隱私說明','了解平台保存哪些資料',"swsiOpenPublicInfo('privacy',this)")
       +row(swsiIcon('law'),'使用條款','免費分享與商業使用邊界',"swsiOpenPublicInfo('terms',this)")
-      +row('旗','回報問題／提供建議','協助改善網站或題目內容',"SWSI_FEEDBACK.openGeneral(this)")
       +'<button type="button" class="swsi-myhub-row admin-login" data-swsi-admin-login onclick="swsiOpenAdminCenter()"><span class="ico">'+swsiIcon('mine')+'</span><span class="copy"><span class="label">管理者入口</span><span class="meta">僅管理者使用</span></span><span class="arrow">'+swsiIcon('arrow')+'</span></button>'
       +'</div></details></section>';
   }
