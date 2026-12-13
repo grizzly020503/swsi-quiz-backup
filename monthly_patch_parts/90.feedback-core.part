@@ -236,7 +236,8 @@
 
   function ensureHomeReport(){
     var tools=document.querySelector('#app .swsi-v4-tools');if(!tools||document.querySelector('#app .swsi-report-home'))return;
-    var anchor=document.querySelector('#app .swsi-install-home')||tools;
+    var bottomInstall=document.querySelector('#app .swsi-install-home:not(.is-top)');
+    var anchor=bottomInstall||tools;
     var box=document.createElement('section');box.className='swsi-report-home';box.setAttribute('aria-label','回報問題');
     box.innerHTML='<span><b>發現題目錯誤或網站問題？</b>也歡迎提供建議，我們會逐一查看。</span>';
     var b=document.createElement('button');b.type='button';b.textContent='⚑ 回報問題';b.setAttribute('aria-label','回報網站問題或提供建議');
