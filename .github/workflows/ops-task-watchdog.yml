@@ -17,6 +17,8 @@ on:
       - 'scripts/ops_health_snapshot_selftest.py'
       - 'data/ops_task_registry.v1.json'
       - 'scripts/ai_pipeline_watch.py'
+      - 'scripts/feedback_backlog_watch.py'
+      - 'supabase/migrations/20261214090000_feedback_backlog_signal.sql'
 
 permissions:
   contents: read
@@ -51,6 +53,8 @@ jobs:
           python scripts/ops_health_snapshot_selftest.py
           python -m py_compile scripts/ai_pipeline_watch.py
           python scripts/ai_pipeline_watch.py --selftest
+          python -m py_compile scripts/feedback_backlog_watch.py
+          python scripts/feedback_backlog_watch.py --selftest
 
   freshness:
     name: Check scheduled task freshness
@@ -150,5 +154,43 @@ jobs:
         with:
           name: ai-pipeline-health
           path: /tmp/ai-pipeline.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+  feedback-backlog:
+    # Learner reports are not visible outside the admin center, so the
+    # maintainer had no signal that one arrived. Read-only: counts and send
+    # times via public.swsi_feedback_backlog(), never report text or contacts.
+    # Schedules fail on a new or 3-day-old pending report so GitHub emails the
+    # owner; PRs only report.
+    name: Check learner feedback backlog
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check new and overdue reports
+        env:
+          WATCH_EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$WATCH_EVENT" = 'pull_request' ]; then
+            python scripts/feedback_backlog_watch.py --out /tmp/feedback-backlog.json
+          else
+            python scripts/feedback_backlog_watch.py --out /tmp/feedback-backlog.json --fail-on-problem
+          fi
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feedback-backlog
+          path: /tmp/feedback-backlog.json
           if-no-files-found: ignore
           retention-days: 14

@@ -110,6 +110,14 @@ Never auto-change:
 - production deployment configuration
 - destructive operations
 
+## Maintainer notification (added 2026-12-14)
+
+The automatic triage worker described above is **not running**. What does run:
+
+- `public.swsi_feedback_backlog()` returns only the pending count and send times (no text, contact, client hash or ids), executable by the publishable key.
+- The six-hourly `Ops Task Freshness Watchdog` job `feedback-backlog` (`scripts/feedback_backlog_watch.py`) fails when a new pending report arrived in the last 6.5 hours or a pending report crossed 3 days, so GitHub emails the owner. A report is announced about once, not every run.
+- The maintainer then reviews the report in the admin center and sets `reviewed` / `fixed` / `no_change` by hand.
+
 ## Privacy
 
 Treat all report text as untrusted input.
