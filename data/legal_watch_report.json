@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "checked_at": "2026-11-30T12:14:54Z",
+  "checked_at": "2026-12-14T17:57:45Z",
   "baseline": false,
   "official_sources": [
     {
@@ -14,8 +14,8 @@
   "watch_count": 81,
   "matched_count": 81,
   "missing_count": 0,
-  "changed_count": 1,
-  "article_scoped_change_count": 1,
+  "changed_count": 2,
+  "article_scoped_change_count": 2,
   "article_fingerprint_version": "sha256-v2-law-body",
   "lookup_error_count": 0,
   "lookup_errors": [],
@@ -176,14 +176,24 @@
       "found": true,
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014",
-      "official_modified_date": "2023-08-16",
+      "official_modified_date": "2026-12-02",
       "previous_modified_date": "2023-08-16",
-      "changed": false,
+      "changed": true,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
-      "article_count": 50,
+      "article_count": 52,
       "article_diff_available": true,
-      "changed_articles": []
+      "changed_articles": [
+        "2",
+        "3",
+        "15",
+        "16",
+        "16-1",
+        "17",
+        "21",
+        "23-1",
+        "40"
+      ]
     },
     {
       "canonical_name": "特殊境遇家庭扶助條例",
@@ -371,14 +381,33 @@
       "found": true,
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021",
-      "official_modified_date": "2022-01-12",
+      "official_modified_date": "2026-12-02",
       "previous_modified_date": "2022-01-12",
-      "changed": false,
+      "changed": true,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
-      "article_count": 47,
+      "article_count": 51,
       "article_diff_available": true,
-      "changed_articles": []
+      "changed_articles": [
+        "3",
+        "4",
+        "5",
+        "9",
+        "9-1",
+        "10",
+        "11",
+        "12",
+        "17",
+        "18",
+        "19-2",
+        "19-3",
+        "20",
+        "25",
+        "32",
+        "32-1",
+        "34",
+        "38-1"
+      ]
     },
     {
       "canonical_name": "消除對婦女一切形式歧視公約施行法",
@@ -537,12 +566,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030057",
       "official_modified_date": "2019-05-22",
-      "previous_modified_date": null,
+      "previous_modified_date": "2019-05-22",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 123,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -552,12 +581,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
       "official_modified_date": "2024-07-31",
-      "previous_modified_date": null,
+      "previous_modified_date": "2024-07-31",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 98,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -572,7 +601,7 @@
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 109,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -582,12 +611,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030020",
       "official_modified_date": "2019-05-15",
-      "previous_modified_date": null,
+      "previous_modified_date": "2019-05-15",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 69,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -657,12 +686,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0040043",
       "official_modified_date": "2023-01-13",
-      "previous_modified_date": null,
+      "previous_modified_date": "2023-01-13",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 87,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -672,12 +701,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340003",
       "official_modified_date": "2026-09-11",
-      "previous_modified_date": null,
+      "previous_modified_date": "2026-09-11",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 198,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -687,16 +716,13 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
       "official_modified_date": "2026-11-20",
-      "previous_modified_date": "2026-07-22",
-      "changed": true,
+      "previous_modified_date": "2026-11-20",
+      "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 422,
       "article_diff_available": true,
-      "changed_articles": [
-        "185-2",
-        "185-3"
-      ]
+      "changed_articles": []
     },
     {
       "canonical_name": "人民團體法",
@@ -705,12 +731,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050091",
       "official_modified_date": "2023-02-08",
-      "previous_modified_date": null,
+      "previous_modified_date": "2023-02-08",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 69,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -720,12 +746,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050010",
       "official_modified_date": "2020-02-20",
-      "previous_modified_date": null,
+      "previous_modified_date": "2020-02-20",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 28,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -750,12 +776,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001",
       "official_modified_date": "2025-01-20",
-      "previous_modified_date": null,
+      "previous_modified_date": "2025-01-20",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 85,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -770,7 +796,7 @@
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 19,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -795,12 +821,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0010001",
       "official_modified_date": "2023-11-29",
-      "previous_modified_date": null,
+      "previous_modified_date": "2023-11-29",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 800,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -825,12 +851,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080067",
       "official_modified_date": "2025-06-11",
-      "previous_modified_date": null,
+      "previous_modified_date": "2025-06-11",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 95,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -840,12 +866,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0320015",
       "official_modified_date": "2025-12-03",
-      "previous_modified_date": null,
+      "previous_modified_date": "2025-12-03",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 44,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -900,12 +926,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070062",
       "official_modified_date": "2022-12-21",
-      "previous_modified_date": null,
+      "previous_modified_date": "2022-12-21",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 63,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -915,12 +941,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070073",
       "official_modified_date": "2026-09-23",
-      "previous_modified_date": null,
+      "previous_modified_date": "2026-09-23",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 24,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -945,12 +971,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0070001",
       "official_modified_date": "2024-01-03",
-      "previous_modified_date": null,
+      "previous_modified_date": "2024-01-03",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 52,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -960,12 +986,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0010001",
       "official_modified_date": "2026-05-13",
-      "previous_modified_date": null,
+      "previous_modified_date": "2026-05-13",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 712,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1005,12 +1031,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090007",
       "official_modified_date": "2026-01-02",
-      "previous_modified_date": null,
+      "previous_modified_date": "2026-01-02",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 18,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1020,12 +1046,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080069",
       "official_modified_date": "2024-03-06",
-      "previous_modified_date": null,
+      "previous_modified_date": "2024-03-06",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 41,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1050,12 +1076,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050192",
       "official_modified_date": "2017-12-05",
-      "previous_modified_date": null,
+      "previous_modified_date": "2017-12-05",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 30,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1065,12 +1091,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0020058",
       "official_modified_date": "2024-06-24",
-      "previous_modified_date": null,
+      "previous_modified_date": "2024-06-24",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 106,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1095,12 +1121,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050038",
       "official_modified_date": "2009-11-19",
-      "previous_modified_date": null,
+      "previous_modified_date": "2009-11-19",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 16,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1130,7 +1156,7 @@
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 8,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1140,12 +1166,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0010053",
       "official_modified_date": "2024-05-21",
-      "previous_modified_date": null,
+      "previous_modified_date": "2024-05-21",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 24,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1170,12 +1196,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050187",
       "official_modified_date": "2015-05-20",
-      "previous_modified_date": null,
+      "previous_modified_date": "2015-05-20",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 101,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1185,12 +1211,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=F0120008",
       "official_modified_date": "2019-04-03",
-      "previous_modified_date": null,
+      "previous_modified_date": "2019-04-03",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 243,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1200,12 +1226,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070048",
       "official_modified_date": "2023-06-01",
-      "previous_modified_date": null,
+      "previous_modified_date": "2023-06-01",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 16,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1220,7 +1246,7 @@
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 22,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     },
     {
@@ -1230,12 +1256,12 @@
       "source_type": "law_moj_direct",
       "official_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0060042",
       "official_modified_date": "2021-06-16",
-      "previous_modified_date": null,
+      "previous_modified_date": "2021-06-16",
       "changed": false,
       "abandon_note": null,
       "article_fingerprint_version": "sha256-v2-law-body",
       "article_count": 39,
-      "article_diff_available": false,
+      "article_diff_available": true,
       "changed_articles": []
     }
   ]
