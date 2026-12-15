@@ -115,6 +115,9 @@ on:
       - 'audit/legal_status_batch35_20261126.json'
       - 'scripts/legal_status_batch36_release_guard.py'
       - 'audit/legal_status_batch36_20261127.json'
+      - 'scripts/legal_status_batch37_release_guard.py'
+      - 'audit/legal_status_batch37_20261215.json'
+      - 'audit/legal_status_batch37_20261215.sql'
       - 'scripts/legal_live_transitions.py'
       - 'data/legal_watch_names.json'
       - 'supabase/functions/sync-legal-watch/index.ts'
@@ -262,6 +265,9 @@ on:
       - 'audit/legal_status_batch35_20261126.json'
       - 'scripts/legal_status_batch36_release_guard.py'
       - 'audit/legal_status_batch36_20261127.json'
+      - 'scripts/legal_status_batch37_release_guard.py'
+      - 'audit/legal_status_batch37_20261215.json'
+      - 'audit/legal_status_batch37_20261215.sql'
       - 'scripts/legal_live_transitions.py'
       - 'data/legal_watch_names.json'
       - 'supabase/functions/sync-legal-watch/index.ts'
@@ -376,8 +382,9 @@ jobs:
         run: |
           python -m py_compile scripts/official_two_source_owner_release_guard.py
           python scripts/official_two_source_owner_release_guard.py
-          python -m py_compile scripts/official_source_repair_release_guard.py scripts/official_source_repair_release_b_guard.py scripts/official_essay_source_release_guard.py scripts/legal_status_batch1_release_guard.py scripts/legal_status_batch2_release_guard.py scripts/legal_status_batch3_release_guard.py scripts/legal_status_batch4_release_guard.py scripts/legal_status_batch5_release_guard.py scripts/legal_status_batch6_release_guard.py scripts/legal_status_batch7_release_guard.py scripts/legal_status_batch8_release_guard.py scripts/legal_status_batch9_release_guard.py scripts/legal_status_batch10_release_guard.py scripts/legal_status_batch11_release_guard.py scripts/legal_status_batch12_release_guard.py scripts/legal_status_batch13_release_guard.py scripts/legal_status_batch14_release_guard.py scripts/legal_status_batch15_release_guard.py scripts/legal_status_batch16_release_guard.py scripts/legal_status_batch17_release_guard.py scripts/legal_status_batch18_release_guard.py scripts/legal_status_batch19_release_guard.py scripts/legal_status_batch20_release_guard.py scripts/legal_status_batch21_release_guard.py scripts/legal_status_batch22_release_guard.py scripts/legal_status_batch23_release_guard.py scripts/legal_status_batch24_release_guard.py scripts/legal_status_batch25_release_guard.py scripts/legal_status_batch26_release_guard.py scripts/legal_status_batch27_release_guard.py scripts/legal_status_batch28_release_guard.py scripts/legal_status_batch29_release_guard.py scripts/legal_status_batch30_release_guard.py scripts/legal_status_batch31_release_guard.py scripts/legal_status_batch32_release_guard.py scripts/legal_status_batch33_release_guard.py scripts/legal_status_batch34_release_guard.py scripts/legal_status_batch35_release_guard.py scripts/legal_status_batch36_release_guard.py scripts/legal_live_transitions.py
-          python scripts/legal_status_batch36_release_guard.py --selftest
+          python -m py_compile scripts/official_source_repair_release_guard.py scripts/official_source_repair_release_b_guard.py scripts/official_essay_source_release_guard.py scripts/legal_status_batch1_release_guard.py scripts/legal_status_batch2_release_guard.py scripts/legal_status_batch3_release_guard.py scripts/legal_status_batch4_release_guard.py scripts/legal_status_batch5_release_guard.py scripts/legal_status_batch6_release_guard.py scripts/legal_status_batch7_release_guard.py scripts/legal_status_batch8_release_guard.py scripts/legal_status_batch9_release_guard.py scripts/legal_status_batch10_release_guard.py scripts/legal_status_batch11_release_guard.py scripts/legal_status_batch12_release_guard.py scripts/legal_status_batch13_release_guard.py scripts/legal_status_batch14_release_guard.py scripts/legal_status_batch15_release_guard.py scripts/legal_status_batch16_release_guard.py scripts/legal_status_batch17_release_guard.py scripts/legal_status_batch18_release_guard.py scripts/legal_status_batch19_release_guard.py scripts/legal_status_batch20_release_guard.py scripts/legal_status_batch21_release_guard.py scripts/legal_status_batch22_release_guard.py scripts/legal_status_batch23_release_guard.py scripts/legal_status_batch24_release_guard.py scripts/legal_status_batch25_release_guard.py scripts/legal_status_batch26_release_guard.py scripts/legal_status_batch27_release_guard.py scripts/legal_status_batch28_release_guard.py scripts/legal_status_batch29_release_guard.py scripts/legal_status_batch30_release_guard.py scripts/legal_status_batch31_release_guard.py scripts/legal_status_batch32_release_guard.py scripts/legal_status_batch33_release_guard.py scripts/legal_status_batch34_release_guard.py scripts/legal_status_batch35_release_guard.py scripts/legal_status_batch36_release_guard.py scripts/legal_status_batch37_release_guard.py scripts/legal_live_transitions.py
+          # batch 37 replays batch 36 (and the whole earlier chain) before its own checks
+          python scripts/legal_status_batch37_release_guard.py --selftest
           python scripts/legal_live_transitions.py --selftest
 
       - name: Preserve the original read-only 37-column transaction preflight evidence
@@ -428,6 +435,7 @@ jobs:
           python scripts/legal_status_batch34_release_guard.py --live
           python scripts/legal_status_batch35_release_guard.py --live
           python scripts/legal_status_batch36_release_guard.py --live
+          python scripts/legal_status_batch37_release_guard.py --live
 
       - name: Prevent wrong-subject historic MOEX sources in rebuilt shards
         run: python scripts/historical_source_url_guard_selftest.py
