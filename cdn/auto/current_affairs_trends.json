@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T18:03:27Z",
+  "generated_at": "2026-12-15T10:00:32Z",
   "event_count": 4,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -668,14 +668,13 @@
         "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
       ],
       "trend_state": "one-off",
-      "trend_score": 3.0,
+      "trend_score": 2.6,
       "why": [
-        "2 個來源交叉確認",
         "歷屆同概念／事件詞關聯 9 題，跨 8 個年度；強 0／中 9／概念 0",
         "最近相關題為 115 年（距題庫最新年度 0 年）"
       ],
       "factors": {
-        "cross_source": 0.55,
+        "cross_source": 0.0,
         "official_evidence": 0.0,
         "policy_change": 0.0,
         "historical_frequency": 0.84,
@@ -688,7 +687,7 @@
         "mcq_density": 0.0,
         "recency": 1.0
       },
-      "source_count": 2,
+      "source_count": 1,
       "official_source_count": 0,
       "observation_count": 1,
       "first_seen": "2026-12-14T08:31:21Z",
@@ -796,13 +795,6 @@
           "source_type": "news",
           "published_at": "2026-12-14T10:28:40Z",
           "item_id": "d18a007c6f0d78645431b7f40bdb193e"
-        },
-        {
-          "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5672466",
-          "source_type": "news",
-          "published_at": "2026-12-14T08:31:21Z",
-          "item_id": "007f840a26ca8da447af48b53d136917"
         }
       ]
     }

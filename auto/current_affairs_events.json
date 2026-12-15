@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T18:03:27Z",
-  "source_item_count": 5,
+  "generated_at": "2026-12-15T10:00:32Z",
+  "source_item_count": 4,
   "event_count": 4,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
   "events": [
@@ -712,11 +712,10 @@
       ],
       "agency_keys": [],
       "fact_keys": [],
-      "source_count": 2,
+      "source_count": 1,
       "official_source_count": 0,
       "sources": [
-        "中天新聞社會",
-        "自由時報社會"
+        "中天新聞社會"
       ],
       "evidence": [
         {
@@ -725,13 +724,6 @@
           "source_type": "news",
           "published_at": "2026-12-14T10:28:40Z",
           "item_id": "d18a007c6f0d78645431b7f40bdb193e"
-        },
-        {
-          "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5672466",
-          "source_type": "news",
-          "published_at": "2026-12-14T08:31:21Z",
-          "item_id": "007f840a26ca8da447af48b53d136917"
         }
       ],
       "first_seen": "2026-12-14T08:31:21Z",
