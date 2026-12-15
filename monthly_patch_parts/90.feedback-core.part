@@ -19,9 +19,10 @@
       .swsi-report-mini{border:0;background:transparent;color:#68736E;font-family:'Noto Sans TC',sans-serif;font-size:11.5px;font-weight:700;line-height:1.3;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:none;white-space:nowrap}
       .swsi-report-mini:focus-visible{color:var(--pine-deep);text-decoration:underline;text-underline-offset:3px}@media(hover:hover) and (pointer:fine){.swsi-report-mini:hover{color:var(--pine-deep);text-decoration:underline;text-underline-offset:3px}}
       .qmeta>.swsi-report-mini{margin:-6px 0 -6px auto}
-      .qcard .qmeta>.swsi-report-mini,.swsi-report-after .swsi-report-mini{font-size:13.5px;color:#3F5A4C;border:1px solid #C9D3CD;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;gap:4px}
-      @media(hover:hover) and (pointer:fine){.qcard .qmeta>.swsi-report-mini:hover,.swsi-report-after .swsi-report-mini:hover{border-color:#3F5A4C;text-decoration:none}}
-      .qcard .qmeta>.swsi-report-mini:active,.swsi-report-after .swsi-report-mini:active{transform:scale(.97)}
+      #app .qcard .qmeta:has(>.swsi-report-mini){position:relative;padding-right:58px}.qcard .qmeta>.swsi-report-mini{position:absolute;top:50%;right:-6px;transform:translateY(-50%);margin:0;font-size:13px;color:#68736E;border:0;background:transparent;border-radius:8px;padding:0 6px;min-height:44px;gap:3px;white-space:nowrap}.qcard .qmeta>.swsi-report-mini:active{transform:translateY(-50%) scale(.97)}
+      .swsi-report-after .swsi-report-mini{font-size:13.5px;color:#3F5A4C;border:1px solid #C9D3CD;background:#fff;border-radius:999px;padding:0 14px;min-height:40px;gap:4px}
+      @media(hover:hover) and (pointer:fine){.qcard .qmeta>.swsi-report-mini:hover{color:var(--pine-deep)}.swsi-report-after .swsi-report-mini:hover{border-color:#3F5A4C;text-decoration:none}}
+      .swsi-report-after .swsi-report-mini:active{transform:scale(.97)}
       .swsi-report-after{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:12px 14px;border:1px dashed #C9D3CD;border-radius:14px;background:rgba(255,255,255,.6)}
       .swsi-report-after>span{font-family:'Noto Sans TC',sans-serif;font-size:14.5px;color:#3B4540;line-height:1.5}
       .swsi-report-home{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 6px;padding:14px 16px;border-radius:16px;border:1px solid #DCE4DF;background:#fff}
@@ -231,7 +232,7 @@
   function ensureContextButton(){
     var c=currentContext(),key=contextKey(c);lastContextKey=key;
     if(c.context_type==='mcq'){
-      var meta=document.querySelector('#app .qcard .qmeta');if(meta&&!meta.querySelector('.swsi-report-mini'))meta.appendChild(makeMini());
+      var meta=document.querySelector('#app .qcard .qmeta');if(meta&&!meta.querySelector('.swsi-report-mini')){var mb=makeMini();mb.textContent='⚑ 回報';mb.setAttribute('aria-label','回報這題的問題');meta.appendChild(mb);}
       var exp=document.querySelector('#app .qcard .exp');
       if(exp&&!exp.querySelector(':scope > .swsi-report-after')){var after=document.createElement('div');after.className='swsi-report-after';var t=document.createElement('span');t.textContent='覺得答案或解析怪怪的？';var ab=makeMini();ab.textContent='⚑ 回報這題';ab.setAttribute('aria-label','回報這題的答案或解析');after.appendChild(t);after.appendChild(ab);exp.appendChild(after);}
       return;
