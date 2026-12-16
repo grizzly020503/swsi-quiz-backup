@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:54:11Z",
-  "event_count": 7,
+  "generated_at": "2026-12-16T17:06:14Z",
+  "event_count": 6,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
   "trends": [
@@ -1015,7 +1015,7 @@
     },
     {
       "canonical_event_id": "fd446e80e87a746ff1dd964e",
-      "title": "涉下藥性侵3女、棄保逃加拿大 前台大醫鄭文芳二審減刑判5年6月",
+      "title": "涉下藥性侵3女！ 台大前名醫鄭文芳二審獲減刑 判決理由出爐",
       "category": "家暴與性暴力",
       "subjects": [
         "社會工作直接服務",
@@ -1098,7 +1098,7 @@
         "recent_exam_support": 0.28,
         "historical_subject_breadth": 0.25,
         "law_relevance": 0.0,
-        "persistence": 0.0,
+        "persistence": 0.01,
         "essay_value": 0.55,
         "mcq_density": 0.0,
         "recency": 1.0
@@ -1107,7 +1107,7 @@
       "official_source_count": 0,
       "observation_count": 1,
       "first_seen": "2026-12-16T04:07:45Z",
-      "last_seen": "2026-12-16T04:07:45Z",
+      "last_seen": "2026-12-16T07:22:24Z",
       "related_laws": [],
       "related_policy_instruments": [],
       "law_link_status": "unresolved",
@@ -1213,148 +1213,10 @@
       "evidence": [
         {
           "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5674262",
+          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5674573",
           "source_type": "news",
-          "published_at": "2026-12-16T04:07:45Z",
-          "item_id": "c9ba15778581eb933b230e346385e31f"
-        }
-      ]
-    },
-    {
-      "canonical_event_id": "36283529e8c3b54d69a49459",
-      "title": "新莊傳虐童家長提告 保母稱不小心造成瘀青",
-      "category": "兒少保護",
-      "subjects": [
-        "社會工作",
-        "社會工作直接服務",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "兒少保護風險評估",
-          "家庭評估與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "兒童發展、依附與創傷",
-          "家庭系統與風險保護因子"
-        ],
-        "社會政策與社會立法": [
-          "兒少福利與保護法制",
-          "責任通報與保護體系"
-        ],
-        "社會工作": [
-          "專業倫理與兒童最佳利益",
-          "權利倡導與社會正義"
-        ]
-      },
-      "knowledge_topics": [
-        "兒少保護",
-        "虐童",
-        "保母"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
-      ],
-      "trend_state": "one-off",
-      "trend_score": 1.2,
-      "why": [
-        "目前證據仍偏單次事件"
-      ],
-      "factors": {
-        "cross_source": 0.0,
-        "official_evidence": 0.0,
-        "policy_change": 0.0,
-        "historical_frequency": 0.0,
-        "historical_year_breadth": 0.0,
-        "recent_exam_support": 0.0,
-        "historical_subject_breadth": 0.0,
-        "law_relevance": 0.0,
-        "persistence": 0.0,
-        "essay_value": 0.55,
-        "mcq_density": 0.0,
-        "recency": 1.0
-      },
-      "source_count": 1,
-      "official_source_count": 0,
-      "observation_count": 1,
-      "first_seen": "2026-12-15T14:39:33Z",
-      "last_seen": "2026-12-15T14:39:33Z",
-      "related_laws": [],
-      "related_policy_instruments": [],
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "historical_question_count": 0,
-      "historical_weighted_match_count": 0.0,
-      "historical_match_breakdown": {
-        "strong": 0,
-        "medium": 0,
-        "concept": 0
-      },
-      "historical_exam_years": [],
-      "latest_related_exam_year": null,
-      "corpus_latest_exam_year": 115,
-      "years_since_last_related_exam": null,
-      "historical_subject_counts": {},
-      "historical_subject_count": 0,
-      "historical_law_match_count": 0,
-      "historical_law_match_years": [],
-      "historical_high_confidence_match_count": 0,
-      "historical_stats_method": "max-quality-member-plus-year-union-v2.2",
-      "related_exam_questions": [],
-      "essay_direction": "可從「兒少最佳利益、責任通報、跨網絡合作與制度漏洞」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "虐童",
-        "保母"
-      ],
-      "evidence": [
-        {
-          "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5673883",
-          "source_type": "news",
-          "published_at": "2026-12-15T14:39:33Z",
-          "item_id": "9672aec57baf5ecc619359eb1a7ff36d"
+          "published_at": "2026-12-16T07:22:24Z",
+          "item_id": "6ece67d55b5941c1820000ab460d85d4"
         }
       ]
     }

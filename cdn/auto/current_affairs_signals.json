@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:54:10Z",
-  "item_count": 7,
+  "generated_at": "2026-12-16T17:06:14Z",
+  "item_count": 6,
   "questions_loaded": 4800,
   "question_source": "cdn/question-shards",
   "law_link_rules_schema": 1,
@@ -947,12 +947,12 @@
       }
     },
     {
-      "id": "c9ba15778581eb933b230e346385e31f",
-      "title": "涉下藥性侵3女、棄保逃加拿大 前台大醫鄭文芳二審減刑判5年6月",
-      "summary": "前台大醫院婦產科名醫鄭文芳，被控於2020、2021年間，分別邀約3名金融保險業女業務員餐敘，趁機在酒中下藥，企圖性侵或猥褻得逞，遭台北地檢署起訴後，竟棄保潛逃加拿大，去年10...…",
+      "id": "6ece67d55b5941c1820000ab460d85d4",
+      "title": "涉下藥性侵3女！ 台大前名醫鄭文芳二審獲減刑 判決理由出爐",
+      "summary": "前台大醫院婦產科名醫鄭文芳，被控於2020、2021年間，分別邀約3名金融保險業女業務員餐敘，趁機在紅酒中下藥，企圖性侵或猥褻，遭起訴後更棄保潛逃加拿大，去年10月遭逮捕押解返...…",
       "source_name": "自由時報社會",
-      "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5674262",
-      "published_at": "2026-12-16T04:07:45Z",
+      "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5674573",
+      "published_at": "2026-12-16T07:22:24Z",
       "region": "taiwan",
       "category": "家暴與性暴力",
       "relevance_score": 5,
@@ -1030,7 +1030,7 @@
       "mcq_fact_density": "low",
       "signal_confidence": "low",
       "signal_score": 5,
-      "exam_point_summary": "涉下藥性侵3女、棄保逃加拿大 前台大醫鄭文芳二審減刑判5年6月。尚未見明確制度變動，先作事件與專業議題觀察；申論可從危險評估、保護令、創傷知情與跨網絡合作切入。此為命題訊號，非命題保證。",
+      "exam_point_summary": "涉下藥性侵3女！ 台大前名醫鄭文芳二審獲減刑 判決理由出爐。尚未見明確制度變動，先作事件與專業議題觀察；申論可從危險評估、保護令、創傷知情與跨網絡合作切入。此為命題訊號，非命題保證。",
       "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
       "mcq_focus": [
         "2021年",
@@ -1132,132 +1132,6 @@
           "社會政策與社會立法": 162
         },
         "subject_count": 2,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 0,
-        "matching_method": "event-evidence-v2.2"
-      }
-    },
-    {
-      "id": "9672aec57baf5ecc619359eb1a7ff36d",
-      "title": "新莊傳虐童家長提告 保母稱不小心造成瘀青",
-      "summary": "新北市新莊區傳出1名1歲男童疑遭葉姓保母虐待瘀傷，幸無生命危險，警方帶回保母偵訊，新莊警方帶回嫌疑人保母至派出所釐清案情，男童父親也對葉姓保母提出傷害告訴，但社政單位、警方清查...…",
-      "source_name": "自由時報社會",
-      "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5673883",
-      "published_at": "2026-12-15T14:39:33Z",
-      "region": "taiwan",
-      "category": "兒少保護",
-      "relevance_score": 6,
-      "exam_tags": [
-        "虐童",
-        "保母"
-      ],
-      "subjects": [
-        "社會工作直接服務",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "兒少保護風險評估",
-          "家庭評估與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "兒童發展、依附與創傷",
-          "家庭系統與風險保護因子"
-        ],
-        "社會政策與社會立法": [
-          "兒少福利與保護法制",
-          "責任通報與保護體系"
-        ],
-        "社會工作": [
-          "專業倫理與兒童最佳利益",
-          "權利倡導與社會正義"
-        ]
-      },
-      "knowledge_topics": [
-        "兒少保護",
-        "虐童",
-        "保母"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
-      ],
-      "policy_signal": "low",
-      "essay_value": "medium",
-      "mcq_fact_density": "low",
-      "signal_confidence": "low",
-      "signal_score": 4,
-      "exam_point_summary": "新莊傳虐童家長提告 保母稱不小心造成瘀青。尚未見明確制度變動，先作事件與專業議題觀察；申論可從兒少最佳利益、責任通報、跨網絡合作與制度漏洞切入。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「兒少最佳利益、責任通報、跨網絡合作與制度漏洞」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "虐童",
-        "保母"
-      ],
-      "related_laws": [],
-      "related_policy_instruments": [],
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "related_exam_questions": [],
-      "historical_exam_stats": {
-        "matched_question_count": 0,
-        "weighted_match_count": 0.0,
-        "match_breakdown": {
-          "strong": 0,
-          "medium": 0,
-          "concept": 0
-        },
-        "matched_year_count": 0,
-        "matched_years": [],
-        "earliest_exam_year": null,
-        "latest_exam_year": null,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": null,
-        "subject_counts": {},
-        "subject_count": 0,
         "law_match_count": 0,
         "law_match_year_count": 0,
         "law_match_years": [],
