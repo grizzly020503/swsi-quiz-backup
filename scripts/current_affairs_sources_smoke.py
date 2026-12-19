@@ -160,7 +160,7 @@ def unicef_html_adapter_contract() -> None:
 
     def fake_urlopen(request, timeout=12):
         calls["count"] += 1
-        assert request.full_url == "https://www.unicef.org/media/press-releases"
+        assert request.full_url == "https://www.unicef.org/media/press-centre"
         if calls["count"] == 1:
             raise OSError("temporary UNICEF page failure")
         return FakeResponse()
@@ -171,7 +171,7 @@ def unicef_html_adapter_contract() -> None:
         parsed, error = watch.parse_unicef_press_with_retry(
             {
                 "name": "UNICEF Press Releases",
-                "url": "https://www.unicef.org/media/press-releases",
+                "url": "https://www.unicef.org/media/press-centre",
                 "source_format": "unicef_press_html",
             },
             attempts=3,
@@ -187,6 +187,34 @@ def unicef_html_adapter_contract() -> None:
     finally:
         watch.urlopen = original_urlopen
         watch.time.sleep = original_sleep
+
+    # Since 2026-12-17 /media/press-releases renders an empty client-side
+    # search shell (results load from a JS search corpus), so the registry
+    # points at /media/press-centre, which still lists press releases in HTML.
+    # The empty shell must keep parsing to zero entries so it fails closed.
+    empty_shell = """
+    <section class="decoupled-search">
+      <div class="decoupled-search__results view-content" data-decoupled-search-results></div>
+      <nav class="pager" data-decoupled-search-pager></nav>
+      <a href="/media/press-centre">Press centre</a>
+    </section>
+    """
+    assert watch.parse_unicef_press_html(empty_shell) == []
+
+    press_centre = """
+    <div class="card"><span>Remarks</span><span>18 December 2026</span>
+      <a href="/press-releases/girls-face-impossible-odds">Girls face impossible odds</a>
+      <a href="/press-releases/girls-face-impossible-odds">Read now</a></div>
+    <div class="card"><span>Press release</span><span>11 December 2026</span>
+      <a href="/press-releases/fast-facts-80-years">FAST FACTS: 80 years for children</a></div>
+    """
+    centre_entries = watch.parse_unicef_press_html(press_centre)
+    assert [entry.title for entry in centre_entries] == [
+        "Girls face impossible odds",
+        "FAST FACTS: 80 years for children",
+    ], centre_entries
+    assert centre_entries[0].published_parsed[:3] == (2026, 12, 18)
+    assert centre_entries[1].published_parsed[:3] == (2026, 12, 11)
 
 
 def ilo_html_adapter_contract() -> None:
@@ -523,7 +551,7 @@ def main() -> int:
 
     unicef_news = by_name.get("UNICEF Press Releases")
     assert unicef_news, "missing source: UNICEF Press Releases"
-    assert unicef_news.get("url") == "https://www.unicef.org/media/press-releases"
+    assert unicef_news.get("url") == "https://www.unicef.org/media/press-centre"
     assert unicef_news.get("region") == "international"
     assert unicef_news.get("source_type") == "official"
     assert unicef_news.get("source_format") == "unicef_press_html"
