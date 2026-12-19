@@ -88,7 +88,7 @@ def main() -> int:
         "https://www.moj.gov.tw/2204/2795/2796/rss",
         "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
         "https://www.who.int/api/newsroom/newsitems",
-        "https://www.unicef.org/media/press-releases",
+        "https://www.unicef.org/media/press-centre",
         "https://www.ilo.org/resource/news/all-news-recent",
     }
     assert required_official.issubset(set(source_urls)), "new official feeds missing from registry"
