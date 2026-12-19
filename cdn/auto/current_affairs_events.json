@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T05:43:34Z",
-  "source_item_count": 7,
-  "event_count": 7,
+  "generated_at": "2026-12-19T02:55:31Z",
+  "source_item_count": 5,
+  "event_count": 4,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
   "events": [
     {
@@ -301,7 +301,6 @@
         "制度",
         "性別平等",
         "托育",
-        "政策",
         "育兒"
       ],
       "related_laws": [
@@ -312,11 +311,10 @@
       ],
       "agency_keys": [],
       "fact_keys": [],
-      "source_count": 2,
-      "official_source_count": 2,
+      "source_count": 1,
+      "official_source_count": 1,
       "sources": [
-        "勞動部新聞稿",
-        "行政院本院新聞"
+        "勞動部新聞稿"
       ],
       "evidence": [
         {
@@ -324,14 +322,7 @@
           "source_url": "https://www.mol.gov.tw/1607/1632/1633/101248/",
           "source_type": "official",
           "published_at": "2026-12-10T15:19:22Z",
-          "item_id": "topic:9999f5547f49ac8248859e6e57b884c7"
-        },
-        {
-          "source_name": "行政院本院新聞",
-          "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91//a9416b6d-8e62-4367-8ad3-af34edf07613",
-          "source_type": "official",
-          "published_at": "2026-11-26T09:11:20Z",
-          "item_id": "topic:9999f5547f49ac8248859e6e57b884c7"
+          "item_id": "9999f5547f49ac8248859e6e57b884c7"
         }
       ],
       "first_seen": "2026-11-26T09:11:20Z",
@@ -415,891 +406,9 @@
       "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。"
     },
     {
-      "canonical_event_id": "b7fbfd1745237d9d27e3ebbd",
-      "title": "因應投保薪資(月提繳)分級表修正，勞保局主動辦理投保薪資及提繳工資逕調作業",
-      "summary": "配合最低工資自116年1月1日起調整至3萬900元，勞動部同步修正「勞工保險投保薪資分級表」、「勞工職業災害保險投保薪資分級表」及「勞工退休金月提繳分級表」，並自是日起適用。為落實簡政便民，勞工保險局（下稱勞保局）將主動辦理投保薪資及提繳工資逕調作業，投保(提繳)單位毋須另外提出申報。 新修正之「勞工保險投保薪資分級表」及「勞工職業災害保險投保薪資分級表」第1級月投保薪資由2萬9,500元修正為3萬900元，原第2級之月投保薪資3萬300元則予以刪除，其餘金額未修正，投保薪資等級依序遞移。此外，「勞工保險投保薪資分級表」備註欄第2項，有關職業訓練機構受訓",
-      "category": "勞動與社會保障",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會政策與社會立法": [
-          "社會保險、就業安全與勞動政策"
-        ],
-        "社會工作": [
-          "勞動權益、社會正義與弱勢支持"
-        ]
-      },
-      "knowledge_topics": [
-        "勞動與社會保障",
-        "勞保",
-        "職業災害",
-        "勞工權益",
-        "最低工資",
-        "勞退",
-        "修正",
-        "權益",
-        "保險"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
-      ],
-      "exam_tags": [
-        "保險",
-        "修正",
-        "勞保",
-        "勞工權益",
-        "勞退",
-        "最低工資",
-        "權益",
-        "職業災害"
-      ],
-      "related_laws": [],
-      "concept_keys": [
-        "disability_rights",
-        "labor_rights"
-      ],
-      "agency_keys": [],
-      "fact_keys": [
-        "num:20000",
-        "num:30000"
-      ],
-      "source_count": 1,
-      "official_source_count": 1,
-      "sources": [
-        "勞動部新聞稿"
-      ],
-      "evidence": [
-        {
-          "source_name": "勞動部新聞稿",
-          "source_url": "https://www.mol.gov.tw/1607/1632/1633/101409/",
-          "source_type": "official",
-          "published_at": "2026-11-27T13:50:16Z",
-          "item_id": "fe730cc7d03d754271b00129787bdd60"
-        }
-      ],
-      "first_seen": "2026-11-27T13:50:16Z",
-      "last_seen": "2026-11-27T13:50:16Z",
-      "observation_count": 1,
-      "observation_dates": [
-        "2026-11-27"
-      ],
-      "policy_signal": "high",
-      "essay_value": "low",
-      "mcq_fact_density": "high",
-      "signal_confidence": "high",
-      "signal_score": 8,
-      "exam_point_summary": "因應投保薪資(月提繳)分級表修正，勞保局主動辦理投保薪資及提繳工資逕調作業。制度或給付已有明確變動；含較具體數字、日期或法規事實，利於選擇題。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「社會保險、就業安全、勞動權益與弱勢就業支持」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "勞動部",
-        "勞保",
-        "職業災害",
-        "勞工權益",
-        "最低工資",
-        "勞退",
-        "修正",
-        "保險"
-      ],
-      "related_exam_questions": [
-        {
-          "id": "SP114-1-13",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第一次",
-          "qno": "13",
-          "major": "社會保險",
-          "topic": "國民年金法 > 保險人",
-          "match_reason": "事件詞：保險、勞保；同義考點：勞工保險",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP105-2-28",
-          "subject": "社會政策與社會立法",
-          "year": "105",
-          "round": "第二次",
-          "qno": "28",
-          "major": "社會保險",
-          "topic": "年金制度 > 勞保與國保老年年金",
-          "match_reason": "事件詞：保險、勞保；同義考點：勞工保險",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP104-1-06",
-          "subject": "社會政策與社會立法",
-          "year": "104",
-          "round": "第一次",
-          "qno": "6",
-          "major": "社會政策過程與決策",
-          "topic": "決策模式 > 菁英論與多元論",
-          "match_reason": "事件詞：保險；同義考點：勞工保險",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP109-2-17",
-          "subject": "社會政策與社會立法",
-          "year": "109",
-          "round": "第二次",
-          "qno": "17",
-          "major": "社會保險",
-          "topic": "社會保險 > 職業災害保險特性",
-          "match_reason": "事件詞：保險、職業災害",
-          "match_score": 4.2
-        },
-        {
-          "id": "SP108-2-03",
-          "subject": "社會政策與社會立法",
-          "year": "108",
-          "round": "第二次",
-          "qno": "3",
-          "major": "社會政策過程與決策",
-          "topic": "社會政策起源 > 德國社會政策發源",
-          "match_reason": "事件詞：保險；題幹情境：勞工保險",
-          "match_score": 3.0
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 176,
-        "weighted_match_count": 5.0,
-        "match_breakdown": {
-          "strong": 3,
-          "medium": 2,
-          "concept": 171
-        },
-        "matched_year_count": 12,
-        "matched_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "earliest_exam_year": 104,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會工作": 10,
-          "社會政策與社會立法": 166
-        },
-        "subject_count": 2,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 3,
-        "matching_method": "event-evidence-v2.2",
-        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
-      },
-      "related_policy_instruments": [],
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。"
-    },
-    {
-      "canonical_event_id": "3459b47d6ea3915c1710052f",
-      "title": "高雄女子被男友抓髮拖行 警獲報依家暴法通報",
-      "summary": "高市警局接獲檢舉指逢甲路疑有家暴情事，鼓山分局迅速到場，了解當事人安全無虞，依社會秩序維護法裁處，仍依家庭暴力防治法相關規定，逕行完成家暴案件通報。 鼓山分局（17）...…",
-      "category": "家暴與性暴力",
-      "subjects": [
-        "社會工作直接服務",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "危險評估與安全計畫",
-          "創傷知情與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "創傷反應與家庭互動"
-        ],
-        "社會政策與社會立法": [
-          "家暴與性暴力防治制度",
-          "保護令與被害人權益"
-        ],
-        "社會工作": [
-          "被害人權利與專業倫理"
-        ]
-      },
-      "knowledge_topics": [
-        "家暴與性暴力",
-        "家暴",
-        "家庭暴力",
-        "通報"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動"
-      ],
-      "exam_tags": [
-        "家庭暴力",
-        "家暴",
-        "通報"
-      ],
-      "related_laws": [
-        "家庭暴力防治法"
-      ],
-      "concept_keys": [
-        "gender_violence"
-      ],
-      "agency_keys": [],
-      "fact_keys": [],
-      "source_count": 1,
-      "official_source_count": 0,
-      "sources": [
-        "自由時報社會"
-      ],
-      "evidence": [
-        {
-          "source_name": "自由時報社會",
-          "source_url": "https://news.ltn.com.tw/news/society/breakingnews/5675447",
-          "source_type": "news",
-          "published_at": "2026-12-17T03:36:05Z",
-          "item_id": "89e20a2c45064aabb848a0cff29870e9"
-        }
-      ],
-      "first_seen": "2026-12-17T03:36:05Z",
-      "last_seen": "2026-12-17T03:36:05Z",
-      "observation_count": 1,
-      "observation_dates": [
-        "2026-12-17"
-      ],
-      "policy_signal": "low",
-      "essay_value": "high",
-      "mcq_fact_density": "low",
-      "signal_confidence": "medium",
-      "signal_score": 7,
-      "exam_point_summary": "高雄女子被男友抓髮拖行 警獲報依家暴法通報。涉及「家庭暴力防治法」。尚未見明確制度變動，先作事件與專業議題觀察；申論可從危險評估、保護令、創傷知情與跨網絡合作切入。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，並結合「家庭暴力防治法」的制度與實務影響分析；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "家庭暴力防治法",
-        "家暴",
-        "家庭暴力",
-        "通報"
-      ],
-      "related_exam_questions": [
-        {
-          "id": "SP114-1-30",
-          "subject": "社會政策與社會立法",
-          "year": "114",
-          "round": "第一次",
-          "qno": "30",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 責任通報人員",
-          "match_reason": "事件詞：家庭暴力、家暴、通報；共同概念：性別暴力；同法規「家庭暴力防治法」",
-          "match_score": 7.2
-        },
-        {
-          "id": "SP113-1-29",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "29",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 責任通報時限",
-          "match_reason": "事件詞：家庭暴力、家暴、通報；共同概念：性別暴力；同法規「家庭暴力防治法」",
-          "match_score": 7.2
-        },
-        {
-          "id": "SP104-1-24",
-          "subject": "社會政策與社會立法",
-          "year": "104",
-          "round": "第一次",
-          "qno": "24",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 責任通報",
-          "match_reason": "事件詞：家庭暴力、家暴、通報；共同概念：性別暴力；同法規「家庭暴力防治法」",
-          "match_score": 7.2
-        },
-        {
-          "id": "SP115-1-11",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "11",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 保護令聲請",
-          "match_reason": "事件詞：家庭暴力、家暴；共同概念：性別暴力；同法規「家庭暴力防治法」",
-          "match_score": 5.2
-        },
-        {
-          "id": "SP115-1-24",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "24",
-          "major": "其他社會立法與人權公約",
-          "topic": "家暴防治法 > 家暴基金來源",
-          "match_reason": "事件詞：家庭暴力、家暴；共同概念：性別暴力；同法規「家庭暴力防治法」",
-          "match_score": 5.2
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 89,
-        "weighted_match_count": 10.5,
-        "match_breakdown": {
-          "strong": 50,
-          "medium": 3,
-          "concept": 36
-        },
-        "matched_year_count": 12,
-        "matched_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "earliest_exam_year": 104,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會工作直接服務": 5,
-          "社會政策與社會立法": 84
-        },
-        "subject_count": 2,
-        "law_match_count": 60,
-        "law_match_year_count": 12,
-        "law_match_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "high_confidence_match_count": 50,
-        "matching_method": "event-evidence-v2.2",
-        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
-      },
-      "related_policy_instruments": [],
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "law_link_status": "law_linked",
-      "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。"
-    },
-    {
-      "canonical_event_id": "96c807465684d6d337b1f3cc",
-      "title": "影/新北新莊驚傳「1歲男童身上多處瘀青」 警帶走疑似涉虐保母",
-      "summary": "新北市新莊區1名1歲大的男童驚傳遭保母不當對待，男童家屬日前帶回男童時，發現男童雙臂、大腿有多處瘀青，新莊分局獲報啟動兒少保護機制，並到現場帶走疑似涉案的保母，該名保母也被新北市政府衛生局勒令暫停收托幼兒。",
-      "category": "兒少保護",
-      "subjects": [
-        "社會工作",
-        "社會工作直接服務",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "兒少保護風險評估",
-          "家庭評估與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "兒童發展、依附與創傷",
-          "家庭系統與風險保護因子"
-        ],
-        "社會政策與社會立法": [
-          "兒少福利與保護法制",
-          "責任通報與保護體系"
-        ],
-        "社會工作": [
-          "專業倫理與兒童最佳利益",
-          "權利倡導與社會正義"
-        ]
-      },
-      "knowledge_topics": [
-        "兒少保護",
-        "保母",
-        "兒少",
-        "保護"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
-      ],
-      "exam_tags": [
-        "保母",
-        "保護",
-        "兒少",
-        "兒少保護"
-      ],
-      "related_laws": [],
-      "concept_keys": [
-        "child_protection"
-      ],
-      "agency_keys": [],
-      "fact_keys": [],
-      "source_count": 1,
-      "official_source_count": 0,
-      "sources": [
-        "中天新聞社會"
-      ],
-      "evidence": [
-        {
-          "source_name": "中天新聞社會",
-          "source_url": "https://ctinews.com/news/items/4OaZ6A6Na6",
-          "source_type": "news",
-          "published_at": "2026-12-15T13:25:58Z",
-          "item_id": "6a076412a301e199e40468f7436a9724"
-        }
-      ],
-      "first_seen": "2026-12-15T13:25:58Z",
-      "last_seen": "2026-12-15T13:25:58Z",
-      "observation_count": 1,
-      "observation_dates": [
-        "2026-12-15"
-      ],
-      "policy_signal": "low",
-      "essay_value": "high",
-      "mcq_fact_density": "low",
-      "signal_confidence": "medium",
-      "signal_score": 6,
-      "exam_point_summary": "影/新北新莊驚傳「1歲男童身上多處瘀青」 警帶走疑似涉虐保母。尚未見明確制度變動，先作事件與專業議題觀察；申論可從兒少最佳利益、責任通報、跨網絡合作與制度漏洞切入。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「兒少最佳利益、責任通報、跨網絡合作與制度漏洞」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "兒少保護",
-        "保母",
-        "兒少"
-      ],
-      "related_exam_questions": [
-        {
-          "id": "SP115-1-20",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "20",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 出生通報",
-          "match_reason": "事件詞：兒少",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP115-1-21",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "21",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 居家式托育服務",
-          "match_reason": "事件詞：兒少",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP-115-2-022",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第二次",
-          "qno": "22",
-          "major": "兒少福利法規",
-          "topic": "兒童及少年福利與權益保障法 > 收養程序與媒合",
-          "match_reason": "事件詞：兒少",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP-115-2-023",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第二次",
-          "qno": "23",
-          "major": "兒少福利法規",
-          "topic": "兒童及少年福利與權益保障法 > 調查統計機制",
-          "match_reason": "事件詞：兒少",
-          "match_score": 2.2
-        },
-        {
-          "id": "SP115-1-29",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "29",
-          "major": "兒少福利法規",
-          "topic": "兒少性剝削防制條例 > 親職教育輔導時數",
-          "match_reason": "事件詞：兒少",
-          "match_score": 2.2
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 168,
-        "weighted_match_count": 1.0,
-        "match_breakdown": {
-          "strong": 0,
-          "medium": 0,
-          "concept": 168
-        },
-        "matched_year_count": 12,
-        "matched_years": [
-          104,
-          105,
-          106,
-          107,
-          108,
-          109,
-          110,
-          111,
-          112,
-          113,
-          114,
-          115
-        ],
-        "earliest_exam_year": 104,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會工作": 57,
-          "社會工作直接服務": 4,
-          "社會政策與社會立法": 107
-        },
-        "subject_count": 3,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 0,
-        "matching_method": "event-evidence-v2.2",
-        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
-      },
-      "related_policy_instruments": [],
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。"
-    },
-    {
-      "canonical_event_id": "7b9462c3d0a19bee550bd633",
-      "title": "剴剴案惡保母姊妹再爆虐童！庭外民眾怒吼：不得好死",
-      "summary": "剴剴案保母劉彩萱、劉若琳姊妹，因共同虐待1歲男童剴剴致死，分別遭判處無期徒刑及18年徒刑，判決已經定讞。兩人另被控在托育期間虐待其他2名幼童致傷，台北地院今（14）日開庭審理，庭外有聲援剴剴的民眾聚集，高喊重判及勿忘剴剴等口號，甚至朝劉氏姊妹咒罵「不得好死」等語，表達對案件的不滿。",
-      "category": "兒少保護",
-      "subjects": [
-        "社會工作",
-        "社會工作直接服務",
-        "社會政策與社會立法"
-      ],
-      "knowledge_root": "社會工作管理",
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
-        "倫理與權利保障"
-      ],
-      "exam_subject_axes": [
-        "社會工作直接服務",
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "兒少保護風險評估",
-          "家庭評估與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "兒童發展、依附與創傷",
-          "家庭系統與風險保護因子"
-        ],
-        "社會政策與社會立法": [
-          "兒少福利與保護法制",
-          "責任通報與保護體系"
-        ],
-        "社會工作": [
-          "專業倫理與兒童最佳利益",
-          "權利倡導與社會正義"
-        ]
-      },
-      "knowledge_topics": [
-        "兒少保護",
-        "虐童",
-        "保母"
-      ],
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 專業倫理與兒童最佳利益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 權利倡導與社會正義",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 兒少保護風險評估",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭評估與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 兒少福利與保護法制",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 責任通報與保護體系",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
-      ],
-      "exam_tags": [
-        "保母",
-        "虐童"
-      ],
-      "related_laws": [],
-      "concept_keys": [
-        "child_protection",
-        "family_policy"
-      ],
-      "agency_keys": [],
-      "fact_keys": [],
-      "source_count": 1,
-      "official_source_count": 0,
-      "sources": [
-        "中天新聞社會"
-      ],
-      "evidence": [
-        {
-          "source_name": "中天新聞社會",
-          "source_url": "https://ctinews.com/news/items/4OaZ6KjGa6",
-          "source_type": "news",
-          "published_at": "2026-12-14T10:28:40Z",
-          "item_id": "d18a007c6f0d78645431b7f40bdb193e"
-        }
-      ],
-      "first_seen": "2026-12-14T08:31:21Z",
-      "last_seen": "2026-12-14T10:28:40Z",
-      "observation_count": 1,
-      "observation_dates": [
-        "2026-12-14"
-      ],
-      "policy_signal": "low",
-      "essay_value": "medium",
-      "mcq_fact_density": "low",
-      "signal_confidence": "low",
-      "signal_score": 5,
-      "exam_point_summary": "剴剴案惡保母姊妹再爆虐童！庭外民眾怒吼：不得好死。尚未見明確制度變動，先作事件與專業議題觀察；申論可從兒少最佳利益、責任通報、跨網絡合作與制度漏洞切入。此為命題訊號，非命題保證。",
-      "essay_direction": "可從「兒少最佳利益、責任通報、跨網絡合作與制度漏洞」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
-      "mcq_focus": [
-        "虐童",
-        "保母"
-      ],
-      "related_exam_questions": [
-        {
-          "id": "SP115-1-21",
-          "subject": "社會政策與社會立法",
-          "year": "115",
-          "round": "第一次",
-          "qno": "21",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 居家式托育服務",
-          "match_reason": "同義考點：托育",
-          "match_score": 3.2
-        },
-        {
-          "id": "SP113-1-24",
-          "subject": "社會政策與社會立法",
-          "year": "113",
-          "round": "第一次",
-          "qno": "24",
-          "major": "兒少福利法規",
-          "topic": "兒童及少年福利與權益保障法 > 居家式托育服務提供者資格",
-          "match_reason": "同義考點：托育",
-          "match_score": 3.2
-        },
-        {
-          "id": "SP112-1-23",
-          "subject": "社會政策與社會立法",
-          "year": "112",
-          "round": "第一次",
-          "qno": "23",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 托嬰中心監視設備",
-          "match_reason": "同義考點：托育",
-          "match_score": 3.2
-        },
-        {
-          "id": "SP110-2-28",
-          "subject": "社會政策與社會立法",
-          "year": "110",
-          "round": "第二次",
-          "qno": "28",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 居家式托育服務",
-          "match_reason": "同義考點：托育",
-          "match_score": 3.2
-        },
-        {
-          "id": "SP109-1-22",
-          "subject": "社會政策與社會立法",
-          "year": "109",
-          "round": "第一次",
-          "qno": "22",
-          "major": "兒少福利法規",
-          "topic": "兒少權法 > 居家托育服務資格",
-          "match_reason": "同義考點：托育",
-          "match_score": 3.2
-        }
-      ],
-      "historical_exam_stats": {
-        "matched_question_count": 9,
-        "weighted_match_count": 3.0,
-        "match_breakdown": {
-          "strong": 0,
-          "medium": 9,
-          "concept": 0
-        },
-        "matched_year_count": 8,
-        "matched_years": [
-          104,
-          105,
-          107,
-          109,
-          110,
-          112,
-          113,
-          115
-        ],
-        "earliest_exam_year": 104,
-        "latest_exam_year": 115,
-        "corpus_latest_year": 115,
-        "years_since_last_exam": 0,
-        "subject_counts": {
-          "社會政策與社會立法": 9
-        },
-        "subject_count": 1,
-        "law_match_count": 0,
-        "law_match_year_count": 0,
-        "law_match_years": [],
-        "high_confidence_match_count": 0,
-        "matching_method": "event-evidence-v2.2",
-        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
-      },
-      "related_policy_instruments": [],
-      "law_link_basis": [],
-      "law_link_rules_schema": 1,
-      "law_link_status": "unresolved",
-      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。"
-    },
-    {
       "canonical_event_id": "8d83b3e7026f15cd09028ecd",
-      "title": "ILO calls for action to make social protection a reality for Nepali migrant workers",
-      "summary": "Press Release Ahead of International Migrants Day, the ILO calls for stronger social protection, improved access to benefits and greater cross-border cooperation to safeguard the rights of migrant workers and their families.",
+      "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
+      "summary": "International Migrants Day 2026 On International Migrants Day, the ILO calls for renewed commitment to international labour standards to protect migrant workers’ rights and presents new global guidance to strengthen fair recruitment through bilateral labour migration agreements.",
       "category": "移工與新住民",
       "subjects": [
         "社會工作",
@@ -1369,7 +478,8 @@
         "social_protection"
       ],
       "agency_keys": [
-        "ilo"
+        "ilo",
+        "un"
       ],
       "fact_keys": [],
       "source_count": 1,
@@ -1380,6 +490,13 @@
       "evidence": [
         {
           "source_name": "ILO Newsroom",
+          "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
+          "source_type": "official",
+          "published_at": "2026-12-18T00:00:00Z",
+          "item_id": "44edc57d7319ae293048b2e326734f44"
+        },
+        {
+          "source_name": "ILO Newsroom",
           "source_url": "https://www.ilo.org/resource/news/ilo-calls-action-make-social-protection-reality-nepali-migrant-workers",
           "source_type": "official",
           "published_at": "2026-12-16T00:00:00Z",
@@ -1387,21 +504,21 @@
         }
       ],
       "first_seen": "2026-12-16T00:00:00Z",
-      "last_seen": "2026-12-16T00:00:00Z",
-      "observation_count": 1,
+      "last_seen": "2026-12-18T00:00:00Z",
+      "observation_count": 2,
       "observation_dates": [
-        "2026-12-16"
+        "2026-12-16",
+        "2026-12-18"
       ],
       "policy_signal": "low",
       "essay_value": "low",
       "mcq_fact_density": "low",
       "signal_confidence": "low",
       "signal_score": 4,
-      "exam_point_summary": "ILO calls for action to make social protection a…。尚未見明確制度變動，先作事件與專業議題觀察。此為命題訊號，非命題保證。",
+      "exam_point_summary": "ILO calls for strengthened implementation of lab…。尚未見明確制度變動，先作事件與專業議題觀察。此為命題訊號，非命題保證。",
       "essay_direction": "可從「文化能力、勞動與社會權益、反歧視」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
       "mcq_focus": [
-        "移民與難民",
-        "社會保障"
+        "移民與難民"
       ],
       "related_exam_questions": [
         {
@@ -1412,8 +529,8 @@
           "qno": "32",
           "major": "社會救助",
           "topic": "社會救助法 > 責任通報人員",
-          "match_reason": "共同概念：移民與難民、社會保障",
-          "match_score": 3.2
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
         },
         {
           "id": "SW-115-2-017",
@@ -1458,6 +575,39 @@
           "topic": "社會救助法 > 低收入戶福利",
           "match_reason": "共同概念：社會保障",
           "match_score": 2.2
+        },
+        {
+          "id": "SW-114-2-34",
+          "subject": "社會工作",
+          "year": "114",
+          "round": "第二次",
+          "qno": "34",
+          "major": "多元文化能力",
+          "topic": "移民服務 > 倡導者角色",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP113-1-29",
+          "subject": "社會政策與社會立法",
+          "year": "113",
+          "round": "第一次",
+          "qno": "29",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 責任通報時限",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SW-113-2-32",
+          "subject": "社會工作",
+          "year": "113",
+          "round": "第二次",
+          "qno": "32",
+          "major": "多元文化能力",
+          "topic": "移民服務 > 移民適應方式",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
         }
       ],
       "historical_exam_stats": {
@@ -1490,6 +640,209 @@
         "subject_counts": {
           "社會工作": 18,
           "社會政策與社會立法": 79
+        },
+        "subject_count": 2,
+        "law_match_count": 0,
+        "law_match_year_count": 0,
+        "law_match_years": [],
+        "high_confidence_match_count": 0,
+        "matching_method": "event-evidence-v2.2",
+        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
+      },
+      "related_policy_instruments": [],
+      "law_link_basis": [],
+      "law_link_rules_schema": 1,
+      "law_link_status": "unresolved",
+      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。"
+    },
+    {
+      "canonical_event_id": "98143aa5be09f7942d917aba",
+      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+      "summary": "International Migrants Day celebration highlights the contributions and voices of Myanmar migrant workers, while calling for better protection of their labour rights and dignity.",
+      "category": "移工與新住民",
+      "subjects": [
+        "社會工作",
+        "社會政策與社會立法"
+      ],
+      "knowledge_root": "社會工作管理",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "management_domains": [
+        "倫理與權利保障",
+        "服務輸送與跨網絡",
+        "規劃與政策執行"
+      ],
+      "exam_subject_axes": [
+        "社會工作",
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "primary_exam_subject_axes": [
+        "社會工作"
+      ],
+      "supporting_exam_subject_axes": [
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "subject_topics": {
+        "社會工作": [
+          "文化能力、反歧視與權利倡導"
+        ],
+        "社會政策與社會立法": [
+          "移民、勞動與社會權益制度"
+        ],
+        "社會工作直接服務": [
+          "跨文化評估與資源連結"
+        ],
+        "人類行為與社會環境": [
+          "遷移、適應與家庭社會環境"
+        ]
+      },
+      "knowledge_topics": [
+        "移工與新住民",
+        "勞動權益",
+        "移民與難民"
+      ],
+      "knowledge_paths": [
+        "社會工作管理 > 倫理與權利保障",
+        "社會工作管理 > 服務輸送與跨網絡",
+        "社會工作管理 > 規劃與政策執行",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 文化能力、反歧視與權利倡導",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 跨文化評估與資源連結",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 遷移、適應與家庭社會環境",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 跨文化評估與資源連結",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 文化能力、反歧視與權利倡導",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
+        "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導"
+      ],
+      "exam_tags": [
+        "勞動權益",
+        "移民與難民"
+      ],
+      "related_laws": [],
+      "concept_keys": [
+        "labor_rights",
+        "refugees_migration"
+      ],
+      "agency_keys": [
+        "ilo"
+      ],
+      "fact_keys": [],
+      "source_count": 1,
+      "official_source_count": 1,
+      "sources": [
+        "ILO Newsroom"
+      ],
+      "evidence": [
+        {
+          "source_name": "ILO Newsroom",
+          "source_url": "https://www.ilo.org/resource/news/ilo-calls-stronger-protection-myanmar-migrant-workers%E2%80%99-rights-international",
+          "source_type": "official",
+          "published_at": "2026-12-18T00:00:00Z",
+          "item_id": "1ce1d4db9c15600204cece5f052f04fe"
+        }
+      ],
+      "first_seen": "2026-12-18T00:00:00Z",
+      "last_seen": "2026-12-18T00:00:00Z",
+      "observation_count": 1,
+      "observation_dates": [
+        "2026-12-18"
+      ],
+      "policy_signal": "low",
+      "essay_value": "low",
+      "mcq_fact_density": "low",
+      "signal_confidence": "low",
+      "signal_score": 4,
+      "exam_point_summary": "ILO calls for stronger protection of Myanmar mig…。尚未見明確制度變動，先作事件與專業議題觀察。此為命題訊號，非命題保證。",
+      "essay_direction": "可從「文化能力、勞動與社會權益、反歧視」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
+      "mcq_focus": [
+        "勞動權益",
+        "移民與難民"
+      ],
+      "related_exam_questions": [
+        {
+          "id": "SW-115-2-017",
+          "subject": "社會工作",
+          "year": "115",
+          "round": "第二次",
+          "qno": "17",
+          "major": "社會工作理論",
+          "topic": "優勢觀點 > 優勢分類",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP114-2-32",
+          "subject": "社會政策與社會立法",
+          "year": "114",
+          "round": "第二次",
+          "qno": "32",
+          "major": "社會救助",
+          "topic": "社會救助法 > 責任通報人員",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SW-114-2-34",
+          "subject": "社會工作",
+          "year": "114",
+          "round": "第二次",
+          "qno": "34",
+          "major": "多元文化能力",
+          "topic": "移民服務 > 倡導者角色",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP113-1-29",
+          "subject": "社會政策與社會立法",
+          "year": "113",
+          "round": "第一次",
+          "qno": "29",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 責任通報時限",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        },
+        {
+          "id": "SW-113-2-32",
+          "subject": "社會工作",
+          "year": "113",
+          "round": "第二次",
+          "qno": "32",
+          "major": "多元文化能力",
+          "topic": "移民服務 > 移民適應方式",
+          "match_reason": "共同概念：移民與難民",
+          "match_score": 2.2
+        }
+      ],
+      "historical_exam_stats": {
+        "matched_question_count": 8,
+        "weighted_match_count": 1.0,
+        "match_breakdown": {
+          "strong": 0,
+          "medium": 0,
+          "concept": 8
+        },
+        "matched_year_count": 6,
+        "matched_years": [
+          108,
+          110,
+          111,
+          113,
+          114,
+          115
+        ],
+        "earliest_exam_year": 108,
+        "latest_exam_year": 115,
+        "corpus_latest_year": 115,
+        "years_since_last_exam": 0,
+        "subject_counts": {
+          "社會工作": 5,
+          "社會政策與社會立法": 3
         },
         "subject_count": 2,
         "law_match_count": 0,
