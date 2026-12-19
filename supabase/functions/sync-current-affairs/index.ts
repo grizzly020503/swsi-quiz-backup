@@ -39,7 +39,7 @@ const SOURCE_POLICY_JSON = String.raw`{
   "法務部新聞發布":{"feed":"https://www.moj.gov.tw/2204/2795/2796/rss","region":"taiwan","source_type":"official","article_hosts":["moj.gov.tw"]},
   "UN News English":{"feed":"https://news.un.org/feed/subscribe/en/news/all/rss.xml","region":"international","source_type":"official","article_hosts":["un.org"]},
   "WHO Newsroom":{"feed":"https://www.who.int/api/newsroom/newsitems","region":"international","source_type":"official","article_hosts":["who.int"]},
-  "UNICEF Press Releases":{"feed":"https://www.unicef.org/media/press-releases","region":"international","source_type":"official","article_hosts":["unicef.org"]},
+  "UNICEF Press Releases":{"feed":"https://www.unicef.org/media/press-centre","region":"international","source_type":"official","article_hosts":["unicef.org"]},
   "ILO Newsroom":{"feed":"https://www.ilo.org/resource/news/all-news-recent","region":"international","source_type":"official","article_hosts":["ilo.org"]},
   "TVBS新聞社會":{"feed":"https://news.tvbs.com.tw/realtime/local","region":"taiwan","source_type":"news","article_hosts":["tvbs.com.tw"]},
   "中天新聞社會":{"feed":"https://ctinews.com/rss/google-society.xml","region":"taiwan","source_type":"news","article_hosts":["ctinews.com"]},
