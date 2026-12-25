@@ -5,90 +5,6 @@
   "optional_feed_error_count": 0,
   "items": [
     {
-      "summary": "為因應《性別平等工作法》 (下稱性工法) 及《就業保險法》(下稱就保法)修正案，勞動部115年12月3日預告相關配套子法，期讓新制順利於116年上路，全面提升受僱者從懷孕、生產到育兒階段之友善職場保障。增修重點說明如下： 一、有關「 性別平等工作法施行細則 」部分 配合本次性工法修法，將流產產假及分娩產假提前銷假回復工作之申請程序與申請應記載事項；未休畢產檢假合併產假請休，應於產假期間屆滿後之工作日一次請畢；產假提前銷假不得再申請未請畢產檢假以及賸餘產假；陪產之請假不僅配偶分娩，包含流產前後也可申請，並應於配偶分娩或流產當日及其前後合計 60日期間內為之",
-      "id": "843a4db7c5f71ca1193e4222436b6a48",
-      "knowledge_paths": [
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策",
-        "社會工作管理 > 規劃與政策執行 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 勞動權益、社會正義與弱勢支持",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
-      ],
-      "source_type": "official",
-      "concept_keys": [
-        "family_policy"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會工作"
-      ],
-      "relevance_score": 6,
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "category": "勞動與社會保障",
-      "knowledge_topics": [
-        "勞動與社會保障",
-        "就業保險",
-        "育嬰留職停薪",
-        "性別平等工作法",
-        "修法",
-        "修正",
-        "施行細則"
-      ],
-      "title": "為推行育兒友善職場新制，勞動部預告《性別平等工作法》及《就業保險法》相關子法修正草案。",
-      "region": "taiwan",
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "subject_topics": {
-        "社會政策與社會立法": [
-          "社會保險、就業安全與勞動政策"
-        ],
-        "社會工作": [
-          "勞動權益、社會正義與弱勢支持"
-        ]
-      },
-      "agency_keys": [],
-      "source_url": "https://www.mol.gov.tw/1607/1632/1633/102456/",
-      "fact_keys": [],
-      "knowledge_root": "社會工作管理",
-      "subjects": [
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "published_at": "2026-12-04T14:24:13Z",
-      "source_name": "勞動部新聞稿",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
-      "exam_tags": [
-        "就業保險",
-        "育嬰留職停薪",
-        "性別平等工作法",
-        "修法",
-        "修正",
-        "施行細則"
-      ],
-      "source_count": 1,
-      "article_count": 1,
-      "sources": [
-        {
-          "source_name": "勞動部新聞稿",
-          "source_url": "https://www.mol.gov.tw/1607/1632/1633/102456/",
-          "source_type": "official",
-          "published_at": "2026-12-04T14:24:13Z",
-          "title": "為推行育兒友善職場新制，勞動部預告《性別平等工作法》及《就業保險法》相關子法修正草案。"
-        }
-      ],
-      "clustered": false
-    },
-    {
-      "summary": "最低工資調升 為保障勞工基本生活，自2027年1月1日起，每月最低工資調升為新臺幣（下同）30,900元，每小時最低工資調升為205元，約220萬名本國勞工受惠。這是最低工資(基本工資)連續11年調漲，月薪總漲幅為54.4%；時薪總漲幅為70.8%。 此外，配合2027年每小時最低工資由新臺幣196元調升至205元之調升比率，已公告自2027年1月1日起，外送員每筆訂單基本報酬之保障金額，由現行45元調升至47.1元，以保障外送員短程訂單之合理報酬。 人口對策新戰略─育兒友善職場新制系列 性別平等工作法（以下簡稱性工法）新制從懷孕、生產到育兒階段，全面升",
-      "id": "5a4735ed87acd0863bcc6bd281acadf4",
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
         "社會工作管理 > 倫理與權利保障",
@@ -100,29 +16,10 @@
         "社會工作管理 > 方案與資源管理 > 社會工作 > 勞動權益、社會正義與弱勢支持",
         "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
-      "source_type": "official",
-      "concept_keys": [
-        "family_policy"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會工作"
-      ],
-      "relevance_score": 5,
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "category": "勞動與社會保障",
-      "knowledge_topics": [
-        "勞動與社會保障",
-        "性別平等工作法",
-        "最低工資",
-        "修法",
-        "補助",
-        "給付"
-      ],
-      "title": "2027年勞動新制上路，持續守護勞工！",
-      "region": "taiwan",
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作"
+      "management_domains": [
+        "規劃與政策執行",
+        "倫理與權利保障",
+        "方案與資源管理"
       ],
       "subject_topics": {
         "社會政策與社會立法": [
@@ -132,28 +29,34 @@
           "勞動權益、社會正義與弱勢支持"
         ]
       },
-      "agency_keys": [],
       "source_url": "https://www.mol.gov.tw/1607/1632/1633/102791/",
+      "source_name": "勞動部新聞稿",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "knowledge_topics": [
+        "勞動與社會保障",
+        "性別平等工作法",
+        "最低工資",
+        "修法",
+        "補助",
+        "給付"
+      ],
+      "published_at": "2026-12-23T15:30:39Z",
+      "agency_keys": [],
+      "primary_exam_subject_axes": [
+        "社會政策與社會立法"
+      ],
+      "concept_keys": [
+        "family_policy"
+      ],
+      "relevance_score": 5,
+      "summary": "最低工資調升 為保障勞工基本生活，自2027年1月1日起，每月最低工資調升為新臺幣（下同）30,900元，每小時最低工資調升為205元，約220萬名本國勞工受惠。這是最低工資(基本工資)連續11年調漲，月薪總漲幅為54.4%；時薪總漲幅為70.8%。 此外，配合2027年每小時最低工資由新臺幣196元調升至205元之調升比率，已公告自2027年1月1日起，外送員每筆訂單基本報酬之保障金額，由現行45元調升至47.1元，以保障外送員短程訂單之合理報酬。 人口對策新戰略─育兒友善職場新制系列 性別平等工作法（以下簡稱性工法）新制從懷孕、生產到育兒階段，全面升",
       "fact_keys": [
         "num:2200000",
         "pct:54.4",
         "pct:70.8"
       ],
-      "knowledge_root": "社會工作管理",
-      "subjects": [
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "published_at": "2026-12-23T15:30:39Z",
-      "source_name": "勞動部新聞稿",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障",
-        "方案與資源管理"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
+      "source_type": "official",
+      "category": "勞動與社會保障",
       "exam_tags": [
         "性別平等工作法",
         "最低工資",
@@ -161,6 +64,21 @@
         "補助",
         "給付"
       ],
+      "exam_subject_axes": [
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "supporting_exam_subject_axes": [
+        "社會工作"
+      ],
+      "region": "taiwan",
+      "subjects": [
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "id": "5a4735ed87acd0863bcc6bd281acadf4",
+      "title": "2027年勞動新制上路，持續守護勞工！",
+      "knowledge_root": "社會工作管理",
       "source_count": 1,
       "article_count": 1,
       "sources": [
@@ -175,8 +93,6 @@
       "clustered": false
     },
     {
-      "summary": "International Migrants Day 2026 On International Migrants Day, the ILO calls for renewed commitment to international labour standards to protect migrant workers’ rights and presents new global guidance to strengthen fair recruitment through bilateral labour migration agreements.",
-      "id": "44edc57d7319ae293048b2e326734f44",
       "knowledge_paths": [
         "社會工作管理 > 倫理與權利保障",
         "社會工作管理 > 服務輸送與跨網絡",
@@ -191,29 +107,10 @@
         "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
         "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導"
       ],
-      "source_type": "official",
-      "concept_keys": [
-        "refugees_migration"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
-      ],
-      "relevance_score": 5,
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "category": "移工與新住民",
-      "knowledge_topics": [
-        "移工與新住民",
-        "移民與難民"
-      ],
-      "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
-      "region": "international",
-      "exam_subject_axes": [
-        "社會工作",
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
+      "management_domains": [
+        "倫理與權利保障",
+        "服務輸送與跨網絡",
+        "規劃與政策執行"
       ],
       "subject_topics": {
         "社會工作": [
@@ -229,29 +126,50 @@
           "遷移、適應與家庭社會環境"
         ]
       },
-      "agency_keys": [
-        "ilo"
-      ],
       "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
-      "fact_keys": [],
-      "knowledge_root": "社會工作管理",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
+      "source_name": "ILO Newsroom",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "knowledge_topics": [
+        "移工與新住民",
+        "移民與難民"
       ],
       "published_at": "2026-12-18T00:00:00Z",
-      "source_name": "ILO Newsroom",
-      "management_domains": [
-        "倫理與權利保障",
-        "服務輸送與跨網絡",
-        "規劃與政策執行"
+      "agency_keys": [
+        "ilo"
       ],
       "primary_exam_subject_axes": [
         "社會工作"
       ],
+      "concept_keys": [
+        "refugees_migration"
+      ],
+      "relevance_score": 5,
+      "summary": "International Migrants Day 2026 On International Migrants Day, the ILO calls for renewed commitment to international labour standards to protect migrant workers’ rights and presents new global guidance to strengthen fair recruitment through bilateral labour migration agreements.",
+      "fact_keys": [],
+      "source_type": "official",
+      "category": "移工與新住民",
       "exam_tags": [
         "移民與難民"
       ],
+      "exam_subject_axes": [
+        "社會工作",
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "supporting_exam_subject_axes": [
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "region": "international",
+      "subjects": [
+        "社會工作",
+        "社會政策與社會立法"
+      ],
+      "id": "44edc57d7319ae293048b2e326734f44",
+      "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
+      "knowledge_root": "社會工作管理",
       "source_count": 1,
       "article_count": 1,
       "sources": [
@@ -266,8 +184,6 @@
       "clustered": false
     },
     {
-      "summary": "International Migrants Day celebration highlights the contributions and voices of Myanmar migrant workers, while calling for better protection of their labour rights and dignity.",
-      "id": "1ce1d4db9c15600204cece5f052f04fe",
       "knowledge_paths": [
         "社會工作管理 > 倫理與權利保障",
         "社會工作管理 > 服務輸送與跨網絡",
@@ -282,31 +198,10 @@
         "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
         "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導"
       ],
-      "source_type": "official",
-      "concept_keys": [
-        "labor_rights",
-        "refugees_migration"
-      ],
-      "supporting_exam_subject_axes": [
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
-      ],
-      "relevance_score": 5,
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "category": "移工與新住民",
-      "knowledge_topics": [
-        "移工與新住民",
-        "勞動權益",
-        "移民與難民"
-      ],
-      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
-      "region": "international",
-      "exam_subject_axes": [
-        "社會工作",
-        "社會政策與社會立法",
-        "社會工作直接服務",
-        "人類行為與社會環境"
+      "management_domains": [
+        "倫理與權利保障",
+        "服務輸送與跨網絡",
+        "規劃與政策執行"
       ],
       "subject_topics": {
         "社會工作": [
@@ -322,30 +217,53 @@
           "遷移、適應與家庭社會環境"
         ]
       },
-      "agency_keys": [
-        "ilo"
-      ],
       "source_url": "https://www.ilo.org/resource/news/ilo-calls-stronger-protection-myanmar-migrant-workers%E2%80%99-rights-international",
-      "fact_keys": [],
-      "knowledge_root": "社會工作管理",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
+      "source_name": "ILO Newsroom",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "knowledge_topics": [
+        "移工與新住民",
+        "勞動權益",
+        "移民與難民"
       ],
       "published_at": "2026-12-18T00:00:00Z",
-      "source_name": "ILO Newsroom",
-      "management_domains": [
-        "倫理與權利保障",
-        "服務輸送與跨網絡",
-        "規劃與政策執行"
+      "agency_keys": [
+        "ilo"
       ],
       "primary_exam_subject_axes": [
         "社會工作"
       ],
+      "concept_keys": [
+        "labor_rights",
+        "refugees_migration"
+      ],
+      "relevance_score": 5,
+      "summary": "International Migrants Day celebration highlights the contributions and voices of Myanmar migrant workers, while calling for better protection of their labour rights and dignity.",
+      "fact_keys": [],
+      "source_type": "official",
+      "category": "移工與新住民",
       "exam_tags": [
         "勞動權益",
         "移民與難民"
       ],
+      "exam_subject_axes": [
+        "社會工作",
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "supporting_exam_subject_axes": [
+        "社會政策與社會立法",
+        "社會工作直接服務",
+        "人類行為與社會環境"
+      ],
+      "region": "international",
+      "subjects": [
+        "社會工作",
+        "社會政策與社會立法"
+      ],
+      "id": "1ce1d4db9c15600204cece5f052f04fe",
+      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+      "knowledge_root": "社會工作管理",
       "source_count": 1,
       "article_count": 1,
       "sources": [
@@ -360,8 +278,6 @@
       "clustered": false
     },
     {
-      "summary": "勞動部今(17)日發布《 友善職場育兒彈性工作安排措施獎勵及補助要點 》 (下稱本要點)，自116年1月1日起實施，推出獎勵補助企業給予育有12歲以下子女員工在職場所需彈性工作安排措施，包含補助企業育兒勞工減少一小時工作時間不扣薪之工資、發給職務代理勞工之職代津貼與新聘替代人力招募等三大補助，並加碼獎勵企業建立育兒友善職場相關措施，包含育兒減少工時制度、調整工時制度、職務代理津貼制度、電傳勞動或居家辦公制度、優於法令給予育兒親職活動假制度等五項制度，希望協助企業人力調度，讓代理同事有經濟回饋，並透過獎勵措施協助職場更彈性更具包容性。 勞動部表示，立法院於",
-      "id": "9999f5547f49ac8248859e6e57b884c7",
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
         "社會工作管理 > 倫理與權利保障",
@@ -378,34 +294,11 @@
         "社會工作管理 > 人力與督導 > 社會工作 > 性別平等、照顧正義與家庭支持",
         "社會工作管理 > 人力與督導 > 社會工作直接服務 > 家庭工作與照顧支持"
       ],
-      "source_type": "official",
-      "concept_keys": [
-        "family_policy"
-      ],
-      "supporting_exam_subject_axes": [
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
-      ],
-      "relevance_score": 5,
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "category": "性別與家庭政策",
-      "knowledge_topics": [
-        "性別與家庭政策",
-        "性別平等",
-        "育兒",
-        "托育",
-        "修法",
-        "修正",
-        "制度"
-      ],
-      "title": "勞動部推出【友善職場育兒彈性工作安排措施】，『三大補助』支持企業育兒勞工減時不扣薪、同事職務代理加津貼，輔以『五項建立制度獎勵』，鼓勵企業友善職場，116年元旦上路",
-      "region": "taiwan",
-      "exam_subject_axes": [
-        "社會政策與社會立法",
-        "人類行為與社會環境",
-        "社會工作",
-        "社會工作直接服務"
+      "management_domains": [
+        "規劃與政策執行",
+        "倫理與權利保障",
+        "方案與資源管理",
+        "人力與督導"
       ],
       "subject_topics": {
         "社會政策與社會立法": [
@@ -421,25 +314,31 @@
           "家庭工作與照顧支持"
         ]
       },
-      "agency_keys": [],
       "source_url": "https://www.mol.gov.tw/1607/1632/1633/101248/",
-      "fact_keys": [],
-      "knowledge_root": "社會工作管理",
-      "subjects": [
-        "社會政策與社會立法",
-        "社會工作"
+      "source_name": "勞動部新聞稿",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "knowledge_topics": [
+        "性別與家庭政策",
+        "性別平等",
+        "育兒",
+        "托育",
+        "修法",
+        "修正",
+        "制度"
       ],
       "published_at": "2026-12-10T15:19:22Z",
-      "source_name": "勞動部新聞稿",
-      "management_domains": [
-        "規劃與政策執行",
-        "倫理與權利保障",
-        "方案與資源管理",
-        "人力與督導"
-      ],
+      "agency_keys": [],
       "primary_exam_subject_axes": [
         "社會政策與社會立法"
       ],
+      "concept_keys": [
+        "family_policy"
+      ],
+      "relevance_score": 5,
+      "summary": "勞動部今(17)日發布《 友善職場育兒彈性工作安排措施獎勵及補助要點 》 (下稱本要點)，自116年1月1日起實施，推出獎勵補助企業給予育有12歲以下子女員工在職場所需彈性工作安排措施，包含補助企業育兒勞工減少一小時工作時間不扣薪之工資、發給職務代理勞工之職代津貼與新聘替代人力招募等三大補助，並加碼獎勵企業建立育兒友善職場相關措施，包含育兒減少工時制度、調整工時制度、職務代理津貼制度、電傳勞動或居家辦公制度、優於法令給予育兒親職活動假制度等五項制度，希望協助企業人力調度，讓代理同事有經濟回饋，並透過獎勵措施協助職場更彈性更具包容性。 勞動部表示，立法院於",
+      "fact_keys": [],
+      "source_type": "official",
+      "category": "性別與家庭政策",
       "exam_tags": [
         "性別平等",
         "育兒",
@@ -448,6 +347,25 @@
         "修正",
         "制度"
       ],
+      "exam_subject_axes": [
+        "社會政策與社會立法",
+        "人類行為與社會環境",
+        "社會工作",
+        "社會工作直接服務"
+      ],
+      "supporting_exam_subject_axes": [
+        "人類行為與社會環境",
+        "社會工作",
+        "社會工作直接服務"
+      ],
+      "region": "taiwan",
+      "subjects": [
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "id": "9999f5547f49ac8248859e6e57b884c7",
+      "title": "勞動部推出【友善職場育兒彈性工作安排措施】，『三大補助』支持企業育兒勞工減時不扣薪、同事職務代理加津貼，輔以『五項建立制度獎勵』，鼓勵企業友善職場，116年元旦上路",
+      "knowledge_root": "社會工作管理",
       "source_count": 1,
       "article_count": 1,
       "sources": [
