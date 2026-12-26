@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T12:53:53Z",
+  "generated_at": "2026-12-26T21:44:00Z",
   "event_count": 3,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
@@ -58,7 +58,7 @@
         "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
       "trend_state": "one-off",
-      "trend_score": 5.0,
+      "trend_score": 4.7,
       "why": [
         "1 個官方來源",
         "涉及 2 項法規／公約",
@@ -78,7 +78,7 @@
         "persistence": 0.0,
         "essay_value": 0.0,
         "mcq_density": 0.9,
-        "recency": 1.0
+        "recency": 0.6
       },
       "source_count": 1,
       "official_source_count": 1,
