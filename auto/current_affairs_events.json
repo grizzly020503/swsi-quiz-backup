@@ -1,10 +1,239 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:10:50Z",
-  "source_item_count": 4,
-  "event_count": 3,
+  "generated_at": "2026-12-28T10:25:01Z",
+  "source_item_count": 5,
+  "event_count": 4,
   "note": "SWSI 時事事件聚類；同事件多來源只算一個事件。命題訊號不代表命題保證。",
   "events": [
+    {
+      "canonical_event_id": "fc4aef23d7cc8afb1cd1feb0",
+      "title": "殺人性侵少年不得塗銷前科 新北割頸案楊承勳爸提11訴求",
+      "summary": "新北割頸案發生已逾三年，被害人楊承勳的父親楊先生出席立法院司法及法制委員會的少年事件處理法修法公聽會，提出涵蓋犯罪紀錄、被害人權益與少年保護的11點訴求。他主張五年以上重罪少年應回歸一般刑罰，殺人、惡意性侵等重罪少年的前科紀錄不得塗銷。",
+      "category": "家暴與性暴力",
+      "subjects": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "knowledge_root": "社會工作管理",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "management_domains": [
+        "品質與風險管理",
+        "服務輸送與跨網絡",
+        "倫理與權利保障",
+        "規劃與政策執行"
+      ],
+      "exam_subject_axes": [
+        "社會工作直接服務",
+        "人類行為與社會環境",
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "primary_exam_subject_axes": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "supporting_exam_subject_axes": [
+        "人類行為與社會環境",
+        "社會工作"
+      ],
+      "subject_topics": {
+        "社會工作直接服務": [
+          "危險評估與安全計畫",
+          "創傷知情與危機介入"
+        ],
+        "人類行為與社會環境": [
+          "創傷反應與家庭互動"
+        ],
+        "社會政策與社會立法": [
+          "家暴與性暴力防治制度",
+          "保護令與被害人權益"
+        ],
+        "社會工作": [
+          "被害人權利與專業倫理"
+        ]
+      },
+      "knowledge_topics": [
+        "家暴與性暴力",
+        "性侵",
+        "修法",
+        "權益",
+        "保護"
+      ],
+      "knowledge_paths": [
+        "社會工作管理 > 品質與風險管理",
+        "社會工作管理 > 服務輸送與跨網絡",
+        "社會工作管理 > 倫理與權利保障",
+        "社會工作管理 > 規劃與政策執行",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 保護令與被害人權益"
+      ],
+      "exam_tags": [
+        "保護",
+        "修法",
+        "性侵",
+        "權益"
+      ],
+      "related_laws": [
+        "少年事件處理法"
+      ],
+      "concept_keys": [
+        "gender_violence"
+      ],
+      "agency_keys": [],
+      "fact_keys": [],
+      "source_count": 1,
+      "official_source_count": 0,
+      "sources": [
+        "中天新聞社會"
+      ],
+      "evidence": [
+        {
+          "source_name": "中天新聞社會",
+          "source_url": "https://ctinews.com/news/items/rPnvM4L9xY",
+          "source_type": "news",
+          "published_at": "2026-12-28T07:35:28Z",
+          "item_id": "6221ef88eb7f2f4aa1d2ed212d33ae86"
+        }
+      ],
+      "first_seen": "2026-12-28T07:35:28Z",
+      "last_seen": "2026-12-28T07:35:28Z",
+      "observation_count": 1,
+      "observation_dates": [
+        "2026-12-28"
+      ],
+      "policy_signal": "high",
+      "essay_value": "high",
+      "mcq_fact_density": "low",
+      "signal_confidence": "high",
+      "signal_score": 9,
+      "exam_point_summary": "殺人性侵少年不得塗銷前科 新北割頸案楊承勳爸提11訴求。涉及「少年事件處理法」。制度或給付已有明確變動；申論可從危險評估、保護令、創傷知情與跨網絡合作切入。此為命題訊號，非命題保證。",
+      "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，並結合「少年事件處理法」的制度與實務影響分析；此為練習方向，不代表命題保證。",
+      "mcq_focus": [
+        "少年事件處理法",
+        "性侵",
+        "修法"
+      ],
+      "related_exam_questions": [
+        {
+          "id": "SP115-1-11",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "11",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 保護令聲請",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        },
+        {
+          "id": "DS-115-2-011",
+          "subject": "社會工作直接服務",
+          "year": "115",
+          "round": "第二次",
+          "qno": "11",
+          "major": "專業關係",
+          "topic": "情感反轉移的處理原則",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP115-1-24",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "24",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 家暴基金來源",
+          "match_reason": "事件詞：性侵；共同概念：性別暴力",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP115-1-25",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "25",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 家庭成員定義",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        },
+        {
+          "id": "SP-115-2-026",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第二次",
+          "qno": "26",
+          "major": "其他社會立法與人權公約",
+          "topic": "家庭暴力防治法 > 家庭暴力定義與相關名詞解釋",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        }
+      ],
+      "historical_exam_stats": {
+        "matched_question_count": 76,
+        "weighted_match_count": 1.0,
+        "match_breakdown": {
+          "strong": 0,
+          "medium": 0,
+          "concept": 76
+        },
+        "matched_year_count": 12,
+        "matched_years": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "earliest_exam_year": 104,
+        "latest_exam_year": 115,
+        "corpus_latest_year": 115,
+        "years_since_last_exam": 0,
+        "subject_counts": {
+          "社會工作直接服務": 2,
+          "社會政策與社會立法": 74
+        },
+        "subject_count": 2,
+        "law_match_count": 4,
+        "law_match_year_count": 4,
+        "law_match_years": [
+          106,
+          107,
+          108,
+          109
+        ],
+        "high_confidence_match_count": 0,
+        "matching_method": "event-evidence-v2.2",
+        "aggregation_method": "max-quality-member-plus-year-union-v2.2"
+      },
+      "related_policy_instruments": [],
+      "law_link_basis": [],
+      "law_link_rules_schema": 1,
+      "law_link_status": "law_linked",
+      "law_link_note": "事件已連到具體法律；相關法律表示制度關聯，不代表本事件發生修法。"
+    },
     {
       "canonical_event_id": "40ab806417c029652dabca9b",
       "title": "勞動部推出【友善職場育兒彈性工作安排措施】，『三大補助』支持企業育兒勞工減時不扣薪、同事職務代理加津貼，輔以『五項建立制度獎勵』，鼓勵企業友善職場，116年元旦上路",
