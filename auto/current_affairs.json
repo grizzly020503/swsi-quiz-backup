@@ -2,28 +2,45 @@
   "schema_version": 2,
   "source_feed_count": 23,
   "feed_error_count": 0,
-  "optional_feed_error_count": 1,
+  "optional_feed_error_count": 0,
   "items": [
     {
       "region": "taiwan",
-      "published_at": "2026-12-31T11:22:35Z",
-      "exam_tags": [
-        "虐童",
-        "保母",
-        "兒童"
-      ],
-      "category": "兒少保護",
       "exam_subject_axes": [
         "社會工作直接服務",
         "人類行為與社會環境",
         "社會政策與社會立法",
         "社會工作"
       ],
+      "source_name": "中央社社會",
+      "knowledge_root": "社會工作管理",
+      "knowledge_topics": [
+        "兒少保護",
+        "虐童",
+        "保母",
+        "兒童"
+      ],
+      "exam_tags": [
+        "虐童",
+        "保母",
+        "兒童"
+      ],
       "source_type": "news",
+      "id": "5403740bc85516a334fa0b07b3756010",
+      "subjects": [
+        "社會工作直接服務",
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "published_at": "2026-12-31T11:22:35Z",
       "management_domains": [
         "品質與風險管理",
         "服務輸送與跨網絡",
         "倫理與權利保障"
+      ],
+      "relevance_score": 6,
+      "concept_keys": [
+        "child_protection"
       ],
       "subject_topics": {
         "社會工作直接服務": [
@@ -44,21 +61,18 @@
         ]
       },
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "title": "高雄合格保母疑虐童 社會局發現新事證加重裁罰",
-      "source_url": "https://www.cna.com.tw/news/asoc/202612310282.aspx",
-      "knowledge_topics": [
-        "兒少保護",
-        "虐童",
-        "保母",
-        "兒童"
-      ],
-      "relevance_score": 6,
-      "concept_keys": [
-        "child_protection"
+      "fact_keys": [
+        "num:180000",
+        "num:360000"
       ],
       "agency_keys": [],
-      "source_name": "中央社社會",
-      "id": "5403740bc85516a334fa0b07b3756010",
+      "primary_exam_subject_axes": [
+        "社會工作直接服務"
+      ],
+      "title": "高雄合格保母疑虐童 社會局發現新事證加重裁罰",
+      "category": "兒少保護",
+      "summary": "（中央社記者洪學廣高雄31日電）高雄三民區發生合格保母疑似虐童案，許姓保母遭控對孩子掌摑、拉扯頭髮與踢踹，社會局原開罰18萬元，今天發現獨留兒童在家中等新事證，加重裁罰為36萬7000元，並擴大行政調查。",
+      "source_url": "https://www.cna.com.tw/news/asoc/202612310282.aspx",
       "knowledge_paths": [
         "社會工作管理 > 品質與風險管理",
         "社會工作管理 > 服務輸送與跨網絡",
@@ -81,22 +95,8 @@
         "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 責任通報與保護體系",
         "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 兒童發展、依附與創傷"
       ],
-      "knowledge_root": "社會工作管理",
       "supporting_exam_subject_axes": [
         "人類行為與社會環境",
-        "社會政策與社會立法",
-        "社會工作"
-      ],
-      "fact_keys": [
-        "num:180000",
-        "num:360000"
-      ],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務"
-      ],
-      "summary": "（中央社記者洪學廣高雄31日電）高雄三民區發生合格保母疑似虐童案，許姓保母遭控對孩子掌摑、拉扯頭髮與踢踹，社會局原開罰18萬元，今天發現獨留兒童在家中等新事證，加重裁罰為36萬7000元，並擴大行政調查。",
-      "subjects": [
-        "社會工作直接服務",
         "社會政策與社會立法",
         "社會工作"
       ],
@@ -115,111 +115,122 @@
     },
     {
       "region": "taiwan",
-      "published_at": "2026-12-31T09:21:51Z",
-      "exam_tags": [
-        "家暴",
-        "津貼",
-        "衛福部"
-      ],
-      "category": "家暴與性暴力",
       "exam_subject_axes": [
-        "社會工作直接服務",
+        "社會政策與社會立法",
         "人類行為與社會環境",
+        "社會工作",
+        "社會工作直接服務"
+      ],
+      "source_name": "勞動部新聞稿",
+      "knowledge_root": "社會工作管理",
+      "knowledge_topics": [
+        "性別與家庭政策",
+        "性別平等",
+        "育兒",
+        "托育",
+        "修正",
+        "補助",
+        "給付"
+      ],
+      "exam_tags": [
+        "性別平等",
+        "育兒",
+        "托育",
+        "修正",
+        "補助",
+        "給付"
+      ],
+      "source_type": "official",
+      "id": "7610ed0bd14678437d6b37fdfbf8dd7b",
+      "subjects": [
         "社會政策與社會立法",
         "社會工作"
       ],
-      "source_type": "news",
+      "published_at": "2027-01-01T09:58:39Z",
       "management_domains": [
-        "品質與風險管理",
-        "服務輸送與跨網絡",
+        "規劃與政策執行",
         "倫理與權利保障",
-        "規劃與政策執行"
-      ],
-      "subject_topics": {
-        "社會工作直接服務": [
-          "危險評估與安全計畫",
-          "創傷知情與危機介入"
-        ],
-        "人類行為與社會環境": [
-          "創傷反應與家庭互動"
-        ],
-        "社會政策與社會立法": [
-          "家暴與性暴力防治制度",
-          "保護令與被害人權益"
-        ],
-        "社會工作": [
-          "被害人權利與專業倫理"
-        ]
-      },
-      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "title": "兒少成長津貼須雙親共同申請 若配偶失蹤家暴等6情況可例外",
-      "source_url": "https://www.cna.com.tw/news/ahel/202612310234.aspx",
-      "knowledge_topics": [
-        "家暴與性暴力",
-        "家暴",
-        "津貼",
-        "衛福部"
+        "方案與資源管理",
+        "品質與風險管理"
       ],
       "relevance_score": 5,
       "concept_keys": [
-        "gender_violence"
+        "family_policy"
       ],
+      "subject_topics": {
+        "社會政策與社會立法": [
+          "家庭政策、托育與性別制度"
+        ],
+        "人類行為與社會環境": [
+          "家庭系統、性別角色與生命歷程"
+        ],
+        "社會工作": [
+          "性別平等、照顧正義與家庭支持"
+        ],
+        "社會工作直接服務": [
+          "家庭工作與照顧支持"
+        ]
+      },
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "fact_keys": [],
       "agency_keys": [],
-      "source_name": "中央社生活",
-      "id": "0b86624adc59ee1ecf9f7be3fc8e95ac",
-      "knowledge_paths": [
-        "社會工作管理 > 品質與風險管理",
-        "社會工作管理 > 服務輸送與跨網絡",
-        "社會工作管理 > 倫理與權利保障",
-        "社會工作管理 > 規劃與政策執行",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
-        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
-        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家暴與性暴力防治制度",
-        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 保護令與被害人權益"
+      "primary_exam_subject_axes": [
+        "社會政策與社會立法"
       ],
-      "knowledge_root": "社會工作管理",
+      "title": "新年快樂！勞動部挺企業打造育兒友善職場，訂定發布「托兒設施或托兒措施支出加成減除辦法」及修正發布「哺集乳室與托兒設施措施設置標準及經費補助辦法」，租稅優惠及加碼補助",
+      "category": "性別與家庭政策",
+      "summary": "為鼓勵企業投入托育資源，營造友善育兒職場環境，勞動部配合《性別平等工作法》增訂第23條之1，會同財政部訂定「托兒設施或托兒措施支出加成減除辦法」，明定租稅優惠適用對象、支出範圍及申請方式；另同步推出「企業托育再升級」方案，修正經費補助辦法，加碼托兒設施設備費及人事費補助，兩項措施均自116年1月1日起施行。未來企業提供托育服務，除可申請政府經費補助，也能享有租稅優惠，透過「經費補助＋租稅優惠」雙軌支持，鼓勵更多企業投入托育服務，讓員工安心工作、放心育兒。 勞動部表示，依《性別平等工作法》第23條之1規定，雇主提供托兒設施或托兒措施，得就其支出金額之百分之",
+      "source_url": "https://www.mol.gov.tw/1607/1632/1633/103009/",
+      "knowledge_paths": [
+        "社會工作管理 > 規劃與政策執行",
+        "社會工作管理 > 倫理與權利保障",
+        "社會工作管理 > 方案與資源管理",
+        "社會工作管理 > 品質與風險管理",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 規劃與政策執行 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 家庭工作與照顧支持",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 家庭系統、性別角色與生命歷程",
+        "社會工作管理 > 方案與資源管理 > 社會工作 > 性別平等、照顧正義與家庭支持",
+        "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 家庭政策、托育與性別制度",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 家庭工作與照顧支持",
+        "社會工作管理 > 品質與風險管理 > 社會工作 > 性別平等、照顧正義與家庭支持"
+      ],
       "supporting_exam_subject_axes": [
         "人類行為與社會環境",
-        "社會工作"
-      ],
-      "fact_keys": [],
-      "primary_exam_subject_axes": [
-        "社會工作直接服務",
-        "社會政策與社會立法"
-      ],
-      "summary": "（中央社記者沈佩瑤台北31日電）每名兒少月領5000元「0至18歲成長津貼」，116年1月4日起開放申請。依衛福部公布申辦規定，須由雙親共同提出，若遇配偶失蹤、服刑、家暴等6種情況，可檢附證明，由1人申請。",
-      "subjects": [
-        "社會工作直接服務",
-        "社會政策與社會立法"
+        "社會工作",
+        "社會工作直接服務"
       ],
       "source_count": 1,
       "article_count": 1,
       "sources": [
         {
-          "source_name": "中央社生活",
-          "source_url": "https://www.cna.com.tw/news/ahel/202612310234.aspx",
-          "source_type": "news",
-          "published_at": "2026-12-31T09:21:51Z",
-          "title": "兒少成長津貼須雙親共同申請 若配偶失蹤家暴等6情況可例外"
+          "source_name": "勞動部新聞稿",
+          "source_url": "https://www.mol.gov.tw/1607/1632/1633/103009/",
+          "source_type": "official",
+          "published_at": "2027-01-01T09:58:39Z",
+          "title": "新年快樂！勞動部挺企業打造育兒友善職場，訂定發布「托兒設施或托兒措施支出加成減除辦法」及修正發布「哺集乳室與托兒設施措施設置標準及經費補助辦法」，租稅優惠及加碼補助"
         }
       ],
       "clustered": false
     },
     {
       "region": "taiwan",
-      "published_at": "2026-12-23T15:30:39Z",
+      "exam_subject_axes": [
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "source_name": "勞動部新聞稿",
+      "knowledge_root": "社會工作管理",
+      "knowledge_topics": [
+        "勞動與社會保障",
+        "性別平等工作法",
+        "最低工資",
+        "修法",
+        "補助",
+        "給付"
+      ],
       "exam_tags": [
         "性別平等工作法",
         "最低工資",
@@ -227,16 +238,21 @@
         "補助",
         "給付"
       ],
-      "category": "勞動與社會保障",
-      "exam_subject_axes": [
+      "source_type": "official",
+      "id": "5a4735ed87acd0863bcc6bd281acadf4",
+      "subjects": [
         "社會政策與社會立法",
         "社會工作"
       ],
-      "source_type": "official",
+      "published_at": "2026-12-23T15:30:39Z",
       "management_domains": [
         "規劃與政策執行",
         "倫理與權利保障",
         "方案與資源管理"
+      ],
+      "relevance_score": 5,
+      "concept_keys": [
+        "family_policy"
       ],
       "subject_topics": {
         "社會政策與社會立法": [
@@ -247,23 +263,19 @@
         ]
       },
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "title": "2027年勞動新制上路，持續守護勞工！",
-      "source_url": "https://www.mol.gov.tw/1607/1632/1633/102791/",
-      "knowledge_topics": [
-        "勞動與社會保障",
-        "性別平等工作法",
-        "最低工資",
-        "修法",
-        "補助",
-        "給付"
-      ],
-      "relevance_score": 5,
-      "concept_keys": [
-        "family_policy"
+      "fact_keys": [
+        "num:2200000",
+        "pct:54.4",
+        "pct:70.8"
       ],
       "agency_keys": [],
-      "source_name": "勞動部新聞稿",
-      "id": "5a4735ed87acd0863bcc6bd281acadf4",
+      "primary_exam_subject_axes": [
+        "社會政策與社會立法"
+      ],
+      "title": "2027年勞動新制上路，持續守護勞工！",
+      "category": "勞動與社會保障",
+      "summary": "最低工資調升 為保障勞工基本生活，自2027年1月1日起，每月最低工資調升為新臺幣（下同）30,900元，每小時最低工資調升為205元，約220萬名本國勞工受惠。這是最低工資(基本工資)連續11年調漲，月薪總漲幅為54.4%；時薪總漲幅為70.8%。 此外，配合2027年每小時最低工資由新臺幣196元調升至205元之調升比率，已公告自2027年1月1日起，外送員每筆訂單基本報酬之保障金額，由現行45元調升至47.1元，以保障外送員短程訂單之合理報酬。 人口對策新戰略─育兒友善職場新制系列 性別平等工作法（以下簡稱性工法）新制從懷孕、生產到育兒階段，全面升",
+      "source_url": "https://www.mol.gov.tw/1607/1632/1633/102791/",
       "knowledge_paths": [
         "社會工作管理 > 規劃與政策執行",
         "社會工作管理 > 倫理與權利保障",
@@ -275,21 +287,7 @@
         "社會工作管理 > 方案與資源管理 > 社會工作 > 勞動權益、社會正義與弱勢支持",
         "社會工作管理 > 方案與資源管理 > 社會政策與社會立法 > 社會保險、就業安全與勞動政策"
       ],
-      "knowledge_root": "社會工作管理",
       "supporting_exam_subject_axes": [
-        "社會工作"
-      ],
-      "fact_keys": [
-        "num:2200000",
-        "pct:54.4",
-        "pct:70.8"
-      ],
-      "primary_exam_subject_axes": [
-        "社會政策與社會立法"
-      ],
-      "summary": "最低工資調升 為保障勞工基本生活，自2027年1月1日起，每月最低工資調升為新臺幣（下同）30,900元，每小時最低工資調升為205元，約220萬名本國勞工受惠。這是最低工資(基本工資)連續11年調漲，月薪總漲幅為54.4%；時薪總漲幅為70.8%。 此外，配合2027年每小時最低工資由新臺幣196元調升至205元之調升比率，已公告自2027年1月1日起，外送員每筆訂單基本報酬之保障金額，由現行45元調升至47.1元，以保障外送員短程訂單之合理報酬。 人口對策新戰略─育兒友善職場新制系列 性別平等工作法（以下簡稱性工法）新制從懷孕、生產到育兒階段，全面升",
-      "subjects": [
-        "社會政策與社會立法",
         "社會工作"
       ],
       "source_count": 1,
@@ -307,22 +305,36 @@
     },
     {
       "region": "international",
-      "published_at": "2026-12-18T00:00:00Z",
-      "exam_tags": [
-        "移民與難民"
-      ],
-      "category": "移工與新住民",
       "exam_subject_axes": [
         "社會工作",
         "社會政策與社會立法",
         "社會工作直接服務",
         "人類行為與社會環境"
       ],
+      "source_name": "ILO Newsroom",
+      "knowledge_root": "社會工作管理",
+      "knowledge_topics": [
+        "移工與新住民",
+        "移民與難民"
+      ],
+      "exam_tags": [
+        "移民與難民"
+      ],
       "source_type": "official",
+      "id": "44edc57d7319ae293048b2e326734f44",
+      "subjects": [
+        "社會工作",
+        "社會政策與社會立法"
+      ],
+      "published_at": "2026-12-18T00:00:00Z",
       "management_domains": [
         "倫理與權利保障",
         "服務輸送與跨網絡",
         "規劃與政策執行"
+      ],
+      "relevance_score": 5,
+      "concept_keys": [
+        "refugees_migration"
       ],
       "subject_topics": {
         "社會工作": [
@@ -339,21 +351,17 @@
         ]
       },
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
-      "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
-      "knowledge_topics": [
-        "移工與新住民",
-        "移民與難民"
-      ],
-      "relevance_score": 5,
-      "concept_keys": [
-        "refugees_migration"
-      ],
+      "fact_keys": [],
       "agency_keys": [
         "ilo"
       ],
-      "source_name": "ILO Newsroom",
-      "id": "44edc57d7319ae293048b2e326734f44",
+      "primary_exam_subject_axes": [
+        "社會工作"
+      ],
+      "title": "ILO calls for strengthened implementation of labour standards to protect migrant workers",
+      "category": "移工與新住民",
+      "summary": "International Migrants Day 2026 On International Migrants Day, the ILO calls for renewed commitment to international labour standards to protect migrant workers’ rights and presents new global guidance to strengthen fair recruitment through bilateral labour migration agreements.",
+      "source_url": "https://www.ilo.org/resource/news/ilo-calls-strengthened-implementation-labour-standards-protect-migrant",
       "knowledge_paths": [
         "社會工作管理 > 倫理與權利保障",
         "社會工作管理 > 服務輸送與跨網絡",
@@ -368,20 +376,10 @@
         "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
         "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導"
       ],
-      "knowledge_root": "社會工作管理",
       "supporting_exam_subject_axes": [
         "社會政策與社會立法",
         "社會工作直接服務",
         "人類行為與社會環境"
-      ],
-      "fact_keys": [],
-      "primary_exam_subject_axes": [
-        "社會工作"
-      ],
-      "summary": "International Migrants Day 2026 On International Migrants Day, the ILO calls for renewed commitment to international labour standards to protect migrant workers’ rights and presents new global guidance to strengthen fair recruitment through bilateral labour migration agreements.",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
       ],
       "source_count": 1,
       "article_count": 1,
@@ -398,23 +396,39 @@
     },
     {
       "region": "international",
-      "published_at": "2026-12-18T00:00:00Z",
-      "exam_tags": [
-        "勞動權益",
-        "移民與難民"
-      ],
-      "category": "移工與新住民",
       "exam_subject_axes": [
         "社會工作",
         "社會政策與社會立法",
         "社會工作直接服務",
         "人類行為與社會環境"
       ],
+      "source_name": "ILO Newsroom",
+      "knowledge_root": "社會工作管理",
+      "knowledge_topics": [
+        "移工與新住民",
+        "勞動權益",
+        "移民與難民"
+      ],
+      "exam_tags": [
+        "勞動權益",
+        "移民與難民"
+      ],
       "source_type": "official",
+      "id": "1ce1d4db9c15600204cece5f052f04fe",
+      "subjects": [
+        "社會工作",
+        "社會政策與社會立法"
+      ],
+      "published_at": "2026-12-18T00:00:00Z",
       "management_domains": [
         "倫理與權利保障",
         "服務輸送與跨網絡",
         "規劃與政策執行"
+      ],
+      "relevance_score": 5,
+      "concept_keys": [
+        "labor_rights",
+        "refugees_migration"
       ],
       "subject_topics": {
         "社會工作": [
@@ -431,23 +445,17 @@
         ]
       },
       "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
-      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
-      "source_url": "https://www.ilo.org/resource/news/ilo-calls-stronger-protection-myanmar-migrant-workers%E2%80%99-rights-international",
-      "knowledge_topics": [
-        "移工與新住民",
-        "勞動權益",
-        "移民與難民"
-      ],
-      "relevance_score": 5,
-      "concept_keys": [
-        "labor_rights",
-        "refugees_migration"
-      ],
+      "fact_keys": [],
       "agency_keys": [
         "ilo"
       ],
-      "source_name": "ILO Newsroom",
-      "id": "1ce1d4db9c15600204cece5f052f04fe",
+      "primary_exam_subject_axes": [
+        "社會工作"
+      ],
+      "title": "ILO calls for stronger protection of Myanmar migrant workers’ rights on International Migrants Day",
+      "category": "移工與新住民",
+      "summary": "International Migrants Day celebration highlights the contributions and voices of Myanmar migrant workers, while calling for better protection of their labour rights and dignity.",
+      "source_url": "https://www.ilo.org/resource/news/ilo-calls-stronger-protection-myanmar-migrant-workers%E2%80%99-rights-international",
       "knowledge_paths": [
         "社會工作管理 > 倫理與權利保障",
         "社會工作管理 > 服務輸送與跨網絡",
@@ -462,20 +470,10 @@
         "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 移民、勞動與社會權益制度",
         "社會工作管理 > 規劃與政策執行 > 社會工作 > 文化能力、反歧視與權利倡導"
       ],
-      "knowledge_root": "社會工作管理",
       "supporting_exam_subject_axes": [
         "社會政策與社會立法",
         "社會工作直接服務",
         "人類行為與社會環境"
-      ],
-      "fact_keys": [],
-      "primary_exam_subject_axes": [
-        "社會工作"
-      ],
-      "summary": "International Migrants Day celebration highlights the contributions and voices of Myanmar migrant workers, while calling for better protection of their labour rights and dignity.",
-      "subjects": [
-        "社會工作",
-        "社會政策與社會立法"
       ],
       "source_count": 1,
       "article_count": 1,
