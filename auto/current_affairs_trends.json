@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T05:58:08Z",
-  "event_count": 3,
+  "generated_at": "2027-01-02T13:32:58Z",
+  "event_count": 4,
   "method": "deterministic-v2.2",
   "note": "SWSI 命題趨勢訊號；用於安排複習優先順序，不代表命題保證。",
   "trends": [
@@ -476,6 +476,224 @@
           "source_type": "official",
           "published_at": "2026-12-23T15:30:39Z",
           "item_id": "5a4735ed87acd0863bcc6bd281acadf4"
+        }
+      ]
+    },
+    {
+      "canonical_event_id": "74763a86afb872c335a9c754",
+      "title": "加強防範性侵犯任學生交通車駕駛 教育部預告修法",
+      "category": "家暴與性暴力",
+      "subjects": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "knowledge_root": "社會工作管理",
+      "knowledge_model": "management-hierarchy-over-five-exam-subjects-v3",
+      "management_domains": [
+        "品質與風險管理",
+        "服務輸送與跨網絡",
+        "倫理與權利保障",
+        "規劃與政策執行"
+      ],
+      "exam_subject_axes": [
+        "社會工作直接服務",
+        "人類行為與社會環境",
+        "社會政策與社會立法",
+        "社會工作"
+      ],
+      "primary_exam_subject_axes": [
+        "社會工作直接服務",
+        "社會政策與社會立法"
+      ],
+      "supporting_exam_subject_axes": [
+        "人類行為與社會環境",
+        "社會工作"
+      ],
+      "subject_topics": {
+        "社會工作直接服務": [
+          "危險評估與安全計畫",
+          "創傷知情與危機介入"
+        ],
+        "人類行為與社會環境": [
+          "創傷反應與家庭互動"
+        ],
+        "社會政策與社會立法": [
+          "家暴與性暴力防治制度",
+          "保護令與被害人權益"
+        ],
+        "社會工作": [
+          "被害人權利與專業倫理"
+        ]
+      },
+      "knowledge_topics": [
+        "家暴與性暴力",
+        "性侵",
+        "性騷擾",
+        "修法",
+        "修正",
+        "預告"
+      ],
+      "knowledge_paths": [
+        "社會工作管理 > 品質與風險管理",
+        "社會工作管理 > 服務輸送與跨網絡",
+        "社會工作管理 > 倫理與權利保障",
+        "社會工作管理 > 規劃與政策執行",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 品質與風險管理 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 品質與風險管理 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 服務輸送與跨網絡 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 社會工作 > 被害人權利與專業倫理",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 危險評估與安全計畫",
+        "社會工作管理 > 倫理與權利保障 > 社會工作直接服務 > 創傷知情與危機介入",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 倫理與權利保障 > 社會政策與社會立法 > 保護令與被害人權益",
+        "社會工作管理 > 倫理與權利保障 > 人類行為與社會環境 > 創傷反應與家庭互動",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 家暴與性暴力防治制度",
+        "社會工作管理 > 規劃與政策執行 > 社會政策與社會立法 > 保護令與被害人權益"
+      ],
+      "trend_state": "one-off",
+      "trend_score": 4.4,
+      "why": [
+        "有政策／制度訊號",
+        "歷屆同概念／事件詞關聯 157 題，跨 12 個年度；強 0／中 3／概念 154",
+        "最近相關題為 115 年（距題庫最新年度 0 年）",
+        "歷屆分布 2 個考科"
+      ],
+      "factors": {
+        "cross_source": 0.0,
+        "official_evidence": 0.0,
+        "policy_change": 1.8,
+        "historical_frequency": 0.7,
+        "historical_year_breadth": 0.52,
+        "recent_exam_support": 0.52,
+        "historical_subject_breadth": 0.25,
+        "law_relevance": 0.0,
+        "persistence": 0.0,
+        "essay_value": 0.55,
+        "mcq_density": 0.45,
+        "recency": 1.0
+      },
+      "source_count": 1,
+      "official_source_count": 0,
+      "observation_count": 1,
+      "first_seen": "2027-01-02T05:11:03Z",
+      "last_seen": "2027-01-02T05:11:03Z",
+      "related_laws": [],
+      "related_policy_instruments": [],
+      "law_link_status": "unresolved",
+      "law_link_note": "目前沒有足夠高信心的法規／制度連結；保留待來源核對，不為提高覆蓋率而硬配法規。",
+      "law_link_basis": [],
+      "law_link_rules_schema": 1,
+      "historical_question_count": 157,
+      "historical_weighted_match_count": 2.5,
+      "historical_match_breakdown": {
+        "strong": 0,
+        "medium": 3,
+        "concept": 154
+      },
+      "historical_exam_years": [
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "latest_related_exam_year": 115,
+      "corpus_latest_exam_year": 115,
+      "years_since_last_related_exam": 0,
+      "historical_subject_counts": {
+        "社會工作直接服務": 4,
+        "社會政策與社會立法": 153
+      },
+      "historical_subject_count": 2,
+      "historical_law_match_count": 0,
+      "historical_law_match_years": [],
+      "historical_high_confidence_match_count": 0,
+      "historical_stats_method": "max-quality-member-plus-year-union-v2.2",
+      "related_exam_questions": [
+        {
+          "id": "SP115-1-32",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "32",
+          "major": "婦女與性別法規",
+          "topic": "性侵害犯罪防治法 > 主管機關權責",
+          "match_reason": "事件詞：修正、性侵；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP105-1-03",
+          "subject": "社會政策與社會立法",
+          "year": "105",
+          "round": "第一次",
+          "qno": "3",
+          "major": "婦女與性別法規",
+          "topic": "性騷擾防治法 > 性騷擾防治措施",
+          "match_reason": "事件詞：修正、性騷擾",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP104-2-05",
+          "subject": "社會政策與社會立法",
+          "year": "104",
+          "round": "第二次",
+          "qno": "5",
+          "major": "婦女與性別法規",
+          "topic": "社會立法沿革 > 法案修正",
+          "match_reason": "事件詞：修正、性侵；共同概念：性別暴力",
+          "match_score": 4.2
+        },
+        {
+          "id": "SP115-1-11",
+          "subject": "社會政策與社會立法",
+          "year": "115",
+          "round": "第一次",
+          "qno": "11",
+          "major": "其他社會立法與人權公約",
+          "topic": "家暴防治法 > 保護令聲請",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        },
+        {
+          "id": "DS-115-2-011",
+          "subject": "社會工作直接服務",
+          "year": "115",
+          "round": "第二次",
+          "qno": "11",
+          "major": "專業關係",
+          "topic": "情感反轉移的處理原則",
+          "match_reason": "共同概念：性別暴力",
+          "match_score": 2.2
+        }
+      ],
+      "essay_direction": "可從「危險評估、保護令、創傷知情與跨網絡合作」切入，分析問題成因、社工角色、政策／服務回應與制度改善；此為練習方向，不代表命題保證。",
+      "mcq_focus": [
+        "教育部",
+        "性侵",
+        "性騷擾",
+        "修法",
+        "修正",
+        "預告"
+      ],
+      "evidence": [
+        {
+          "source_name": "中央社生活",
+          "source_url": "https://www.cna.com.tw/news/ahel/202701020087.aspx",
+          "source_type": "news",
+          "published_at": "2027-01-02T05:11:03Z",
+          "item_id": "2c9ee9c7f0779d7bf32cc06a9be5216c"
         }
       ]
     },
